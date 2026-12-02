@@ -1,0 +1,187 @@
+@layer pgm.components {
+  .root {
+    --_state-layer: 0;
+    --_state-color: var(--pgm-sys-color-on-surface);
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pgm-sys-space-150);
+    color: var(--pgm-sys-color-on-surface);
+    font-family: var(--pgm-sys-typescale-label-large-font);
+    font-size: var(--pgm-sys-typescale-label-large-size);
+    font-weight: var(--pgm-sys-typescale-label-large-weight);
+    line-height: var(--pgm-sys-typescale-label-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-label-large-tracking);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .labelStart {
+    flex-direction: row-reverse;
+  }
+
+  .track {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 52px;
+    height: 32px;
+    margin: var(--pgm-sys-space-100) 0;
+    border: 2px solid var(--pgm-switch-track-outline-color, var(--pgm-sys-color-outline));
+    border-radius: var(--pgm-sys-shape-corner-full);
+    background: var(--pgm-switch-track-color, var(--pgm-sys-color-surface-container-highest));
+    transition:
+      background-color var(--pgm-sys-motion-expressive-fast-effects-duration) var(--pgm-sys-motion-expressive-fast-effects-easing),
+      border-color var(--pgm-sys-motion-expressive-fast-effects-duration) var(--pgm-sys-motion-expressive-fast-effects-easing);
+  }
+
+  .track:has(.input:checked) {
+    --_state-color: var(--pgm-sys-color-primary);
+
+    border-color: var(--pgm-switch-selected-track-color, var(--pgm-sys-color-primary));
+    background: var(--pgm-switch-selected-track-color, var(--pgm-sys-color-primary));
+  }
+
+  .input {
+    position: absolute;
+    inset: -2px;
+    z-index: 1;
+    margin: 0;
+    border-radius: inherit;
+    opacity: 0;
+    appearance: none;
+    cursor: inherit;
+  }
+
+  .handle {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: var(--pgm-sys-shape-corner-full);
+    background: var(--pgm-switch-handle-color, var(--pgm-sys-color-outline));
+    transform: translate(-50%, -50%);
+    transition:
+      left var(--pgm-sys-motion-expressive-fast-spatial-duration) var(--pgm-sys-motion-expressive-fast-spatial-easing),
+      width var(--pgm-sys-motion-expressive-fast-spatial-duration) var(--pgm-sys-motion-expressive-fast-spatial-easing),
+      height var(--pgm-sys-motion-expressive-fast-spatial-duration) var(--pgm-sys-motion-expressive-fast-spatial-easing),
+      background-color var(--pgm-sys-motion-expressive-fast-effects-duration) var(--pgm-sys-motion-expressive-fast-effects-easing);
+  }
+
+  .handle::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--pgm-sys-shape-corner-full);
+    background: var(--_state-color);
+    opacity: var(--_state-layer);
+    transform: translate(-50%, -50%);
+    transition: opacity var(--pgm-sys-motion-expressive-fast-effects-duration) var(--pgm-sys-motion-expressive-fast-effects-easing);
+    pointer-events: none;
+  }
+
+  .withIcons .handle {
+    width: 24px;
+    height: 24px;
+  }
+
+  .input:checked + .handle {
+    left: 34px;
+    width: 24px;
+    height: 24px;
+    background: var(--pgm-switch-selected-handle-color, var(--pgm-sys-color-on-primary));
+  }
+
+  .root:hover:not(.disabled) {
+    --_state-layer: var(--pgm-sys-state-hover-opacity);
+  }
+
+  .root:hover:not(.disabled) .input:not(:checked) + .handle {
+    background: var(--pgm-sys-color-on-surface-variant);
+  }
+
+  .root:hover:not(.disabled) .input:checked + .handle {
+    background: var(--pgm-sys-color-primary-container);
+  }
+
+  .root:active:not(.disabled) {
+    --_state-layer: var(--pgm-sys-state-pressed-opacity);
+  }
+
+  .root:active:not(.disabled) .handle {
+    width: 28px;
+    height: 28px;
+  }
+
+  .track:has(.input:focus-visible) {
+    outline: 3px solid var(--pgm-sys-color-secondary);
+    outline-offset: 2px;
+  }
+
+  .track:has(.input:focus-visible) .handle {
+    --_state-layer: var(--pgm-sys-state-focus-opacity);
+  }
+
+  .icon {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .input:checked + .handle .on {
+    color: var(--pgm-sys-color-on-primary-container);
+    opacity: 1;
+  }
+
+  .input:not(:checked) + .handle .off {
+    color: var(--pgm-sys-color-surface-container-highest);
+    opacity: 1;
+  }
+
+  .disabled {
+    color: color-mix(in srgb, var(--pgm-sys-color-on-surface) calc(var(--pgm-sys-state-disabled-opacity) * 100%), transparent);
+    cursor: not-allowed;
+  }
+
+  .disabled .track {
+    border-color: color-mix(in srgb, var(--pgm-sys-color-on-surface) 12%, transparent);
+    background: color-mix(in srgb, var(--pgm-sys-color-surface-container-highest) 12%, transparent);
+  }
+
+  .disabled .track:has(.input:checked) {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--pgm-sys-color-on-surface) 12%, transparent);
+  }
+
+  .disabled .handle {
+    background: color-mix(in srgb, var(--pgm-sys-color-on-surface) calc(var(--pgm-sys-state-disabled-opacity) * 100%), transparent);
+  }
+
+  .disabled .input:checked + .handle {
+    background: var(--pgm-sys-color-surface);
+  }
+
+  .label {
+    min-width: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track,
+    .handle,
+    .handle::before {
+      transition: none;
+    }
+  }
+}
+
+.handle .icon {
+  font-size: 16px;
+  line-height: 1;
+}
