@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { EmptyState } from "../EmptyState";
 import { Skeleton } from "../Skeleton";
 import style from "./Table.module.css";
 
@@ -111,7 +112,11 @@ export function Table<T>({
           {caption}
         </span>
       )}
-      {empty && emptyState && <div className={style.empty}>{emptyState}</div>}
+      {empty && emptyState && (
+        <div className={style.empty}>
+          {typeof emptyState === "string" ? <EmptyState title={emptyState} /> : emptyState}
+        </div>
+      )}
     </div>
   );
 }

@@ -2,6 +2,7 @@ import type { Decorator, Preview } from "@storybook/react-vite";
 import { useEffect } from "react";
 import "../dist/tokens/css/base.css";
 import "../dist/tokens/css/themes.css";
+import "../dist/tokens/css/typescale.css";
 import "./preview.css";
 
 const root = document.documentElement;

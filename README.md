@@ -33,11 +33,13 @@ CSS (um produto por aplicação):
 ```js
 import "@pgm/design-system/tokens/css/base.css";
 import "@pgm/design-system/tokens/css/processos.css";
+import "@pgm/design-system/tokens/css/typescale.css";
 ```
 
 - `base.css`: tipografia, ícones, espaçamento, cantos, elevação, estados, movimento e janelas, iguais em todos os produtos, mais os atributos `data-pgm-typeface`, `data-pgm-text-scale` e `data-pgm-density`.
 - `<produto>.css` (`portal`, `admin`, `processos`, `divida`): cores e fontes do produto em `:root`. O modo escuro entra com `data-pgm-mode="dark"` no `<html>`.
 - `themes.css`: todos os produtos juntos, escolhidos por `data-pgm-theme="portal|admin|processos|divida"`. Usado pelo catálogo e pelo Storybook.
+- `typescale.css` (opcional): classes `pgm-<papel>` (`pgm-title-large`, `pgm-body-medium`…) com fonte, peso, tamanho, altura de linha e espaçamento do papel, e `pgm-<papel>--emphasized` para destacar um trecho. Ficam fora de camadas, como CSS da aplicação.
 
 SCSS, para valores em tempo de build:
 

@@ -8,5 +8,5 @@
     "outDir": "dist/ui"
   },
   "include": ["src/components"],
-  "exclude": ["src/**/*.stories.tsx"]
+  "exclude": ["src/**/*.stories.tsx", "src/**/*.test.ts", "src/**/*.test.tsx"]
 }
