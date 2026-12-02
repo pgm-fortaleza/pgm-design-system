@@ -22,9 +22,21 @@
           "$type": "dimension",
           "$value": "16px"
         },
+        "large-increased": {
+          "$type": "dimension",
+          "$value": "20px"
+        },
         "extra-large": {
           "$type": "dimension",
           "$value": "28px"
+        },
+        "extra-large-increased": {
+          "$type": "dimension",
+          "$value": "32px"
+        },
+        "extra-extra-large": {
+          "$type": "dimension",
+          "$value": "48px"
         },
         "full": {
           "$type": "dimension",

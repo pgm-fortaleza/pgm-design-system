@@ -1,57 +1,57 @@
-import { readFileSync, writeFileSync } from "node:fs";
-import {
-  Hct,
-  SchemeTonalSpot,
-  argbFromHex,
-  customColor,
-  hexFromArgb,
-} from "@material/material-color-utilities";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { Hct, TonalPalette, argbFromHex, hexFromArgb } from "@material/material-color-utilities";
 
-const ROLES = [
-  "primary", "onPrimary", "primaryContainer", "onPrimaryContainer",
-  "primaryFixed", "primaryFixedDim", "onPrimaryFixed", "onPrimaryFixedVariant",
-  "secondary", "onSecondary", "secondaryContainer", "onSecondaryContainer",
-  "secondaryFixed", "secondaryFixedDim", "onSecondaryFixed", "onSecondaryFixedVariant",
-  "tertiary", "onTertiary", "tertiaryContainer", "onTertiaryContainer",
-  "tertiaryFixed", "tertiaryFixedDim", "onTertiaryFixed", "onTertiaryFixedVariant",
-  "error", "onError", "errorContainer", "onErrorContainer",
-  "surfaceDim", "surface", "surfaceBright",
-  "surfaceContainerLowest", "surfaceContainerLow", "surfaceContainer",
-  "surfaceContainerHigh", "surfaceContainerHighest",
-  "onSurface", "onSurfaceVariant", "outline", "outlineVariant",
-  "inverseSurface", "inverseOnSurface", "inversePrimary", "shadow", "scrim",
-];
+const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
+const figma = read("../tokens/figma/color.json").themes;
+const chart = read("../tokens/figma/chart.json");
+const seeds = read("../tokens/themes/seeds.json");
 
-const kebab = (name) => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
-const color = (argb) => ({ $type: "color", $value: hexFromArgb(argb).toUpperCase() });
+const color = (value) => ({ $type: "color", $value: value.toUpperCase() });
+const alias = (path) => ({ $type: "color", $value: `{sys.color.${path}}` });
 
-const seeds = JSON.parse(readFileSync(new URL("../tokens/themes/seeds.json", import.meta.url)));
-const { custom, ...themes } = seeds;
+function tone(hex, value) {
+  const hct = Hct.fromInt(argbFromHex(hex));
+  return hexFromArgb(TonalPalette.fromHueAndChroma(hct.hue, hct.chroma).tone(value));
+}
 
-for (const [slug, theme] of Object.entries(themes)) {
-  const source = argbFromHex(theme.seed);
+const STATUS = { info: "blue", success: "green", warning: "yellow" };
 
-  for (const mode of ["light", "dark"]) {
-    const dark = mode === "dark";
-    const scheme = new SchemeTonalSpot(Hct.fromInt(source), dark, 0);
+for (const [slug, modes] of Object.entries(figma)) {
+  for (const [mode, roles] of Object.entries(modes)) {
+    const light = modes.light;
+    const dark = modes.dark;
     const tokens = {};
 
-    for (const role of ROLES) {
-      tokens[kebab(role)] = color(scheme[role]);
+    for (const [role, value] of Object.entries(roles)) {
+      tokens[role] = color(value);
     }
 
-    for (const [name, value] of Object.entries(custom)) {
-      const group = customColor(source, { name, value: argbFromHex(value), blend: true })[mode];
-      tokens[name] = color(group.color);
-      tokens[`on-${name}`] = color(group.onColor);
-      tokens[`${name}-container`] = color(group.colorContainer);
-      tokens[`on-${name}-container`] = color(group.onColorContainer);
+    for (const group of ["primary", "secondary", "tertiary"]) {
+      tokens[`${group}-fixed`] = color(light[`${group}-container`]);
+      tokens[`${group}-fixed-dim`] = color(dark[group]);
+      tokens[`on-${group}-fixed`] = color(tone(light[group], 10));
+      tokens[`on-${group}-fixed-variant`] = color(light[`on-${group}-container`]);
     }
 
-    tokens["brand-product"] = { $type: "color", $value: theme.seed.toUpperCase() };
+    for (const [name, value] of Object.entries(chart[mode])) {
+      tokens[`chart-${name}`] = color(value);
+    }
 
+    for (const [status, hue] of Object.entries(STATUS)) {
+      tokens[status] = alias(`chart-${hue}`);
+      tokens[`on-${status}`] = alias(`chart-on-${hue}`);
+      tokens[`${status}-container`] = alias(`chart-${hue}-container`);
+      tokens[`on-${status}-container`] = alias(`chart-on-${hue}-container`);
+    }
+
+    tokens["brand-product"] = color(seeds[slug].seed);
+
+    mkdirSync(new URL(`../tokens/themes/${slug}/`, import.meta.url), { recursive: true });
     const file = new URL(`../tokens/themes/${slug}/${mode}.json`, import.meta.url);
-    writeFileSync(file, `${JSON.stringify({ sys: { color: tokens } }, null, 2)}\n`);
+    const typeface = mode === "light" && seeds[slug].typeface
+      ? { ref: { typeface: Object.fromEntries(Object.entries(seeds[slug].typeface).map(([name, value]) => [name, { $type: "fontFamily", $value: value }])) } }
+      : {};
+    writeFileSync(file, `${JSON.stringify({ ...typeface, sys: { color: tokens } }, null, 2)}\n`);
     console.log(`tokens/themes/${slug}/${mode}.json`);
   }
 }

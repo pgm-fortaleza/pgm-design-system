@@ -58,7 +58,7 @@ export function NavigationRail({ label, sections, onNavigate, renderLink = defau
                     onClick: onNavigate ? () => onNavigate() : undefined,
                     children: (
                       <>
-                        <span aria-hidden="true" className={`material-symbols-sharp ${style.icon}`}>
+                        <span aria-hidden="true" className={`material-symbols-rounded ${style.icon}`}>
                           {item.icon}
                         </span>
                         <span className={style.label}>{item.label}</span>

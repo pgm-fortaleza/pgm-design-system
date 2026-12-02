@@ -2,10 +2,10 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { base } from "../tokens";
 import style from "./styles.module.css";
 
-const CORNERS = ["none", "extra-small", "small", "medium", "large", "extra-large", "full"];
-const LEVELS = [0, 1, 2, 3, 4];
+const CORNERS = ["none", "extra-small", "small", "medium", "large", "large-increased", "extra-large", "extra-large-increased", "extra-extra-large", "full"];
+const LEVELS = [0, 1, 2, 3, 4, 5];
 const SPACING = Object.keys(base)
-  .filter((name) => name.startsWith("pgm-sys-spacing-"))
+  .filter((name) => name.startsWith("pgm-sys-space-"))
   .sort((a, b) => parseFloat(String(base[a])) - parseFloat(String(base[b])));
 
 function Corners() {
@@ -34,7 +34,7 @@ function Elevation() {
     <div className={style.page}>
       <section className={style.section}>
         <h2 className={style.heading}>Elevação</h2>
-        <p className={style.lead}>Sombras dos níveis 0 a 4, para cartões, menus e diálogos.</p>
+        <p className={style.lead}>Sombras dos níveis 0 a 5, para cartões, menus, diálogos e elementos arrastados.</p>
         <div className={style.row}>
           {LEVELS.map((level) => (
             <div key={level} className={style.section}>
@@ -55,7 +55,11 @@ function Spacing() {
     <div className={style.page}>
       <section className={style.section}>
         <h2 className={style.heading}>Espaçamento</h2>
-        <p className={style.lead}>Escala de 4 em 4 px para margens, paddings e gaps.</p>
+        <p className={style.lead}>
+          Escala do Figma (measurement): o número é o valor em px vezes 12,5, então <code>space-100</code> = 8px e{" "}
+          <code>space-25</code> = 2px. Os nomes antigos <code>--pgm-sys-spacing-N</code> continuam valendo como apelidos e
+          serão removidos numa versão futura.
+        </p>
         <table className={style.table}>
           <thead>
             <tr>

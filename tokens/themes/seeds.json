@@ -1,17 +1,62 @@
 {
+  "portal": {
+    "name": "Portal PGM",
+    "seed": "#F15A22",
+    "secondary": "#00A2CE",
+    "tertiary": "#009889",
+    "neutral": "#FDE4CA",
+    "neutral-variant": "#A08D87",
+    "status": "approved",
+    "typeface": {
+      "brand": "'Montserrat', sans-serif",
+      "plain": "'Montserrat', sans-serif",
+      "emphasized-brand": "'Montserrat', sans-serif",
+      "emphasized-plain": "'Montserrat', sans-serif"
+    }
+  },
+  "admin": {
+    "name": "Portal Admin",
+    "seed": "#FFDE3F",
+    "secondary": "#9B9168",
+    "tertiary": "#6D9B7B",
+    "neutral": "#949088",
+    "neutral-variant": "#969080",
+    "status": "approved",
+    "typeface": {
+      "brand": "'Montserrat', sans-serif",
+      "plain": "'Montserrat', sans-serif",
+      "emphasized-brand": "'Montserrat', sans-serif",
+      "emphasized-plain": "'Montserrat', sans-serif"
+    }
+  },
   "processos": {
     "name": "Ágilis Processos",
-    "seed": "#1EB1E7",
-    "status": "provisional"
+    "seed": "#769CDF",
+    "secondary": "#8991A2",
+    "tertiary": "#A288A6",
+    "neutral": "#919093",
+    "neutral-variant": "#8E9098",
+    "status": "approved",
+    "typeface": {
+      "brand": "'Lora', serif",
+      "plain": "'Roboto', sans-serif",
+      "emphasized-brand": "'Roboto Serif', serif",
+      "emphasized-plain": "'Google Sans Flex', sans-serif"
+    }
   },
   "divida": {
     "name": "Ágilis Dívida",
-    "seed": "#1ECAA1",
-    "status": "provisional"
-  },
-  "custom": {
-    "info": "#415E91",
-    "success": "#39693C",
-    "warning": "#775A0B"
+    "seed": "#63A002",
+    "secondary": "#85976E",
+    "tertiary": "#4D9D98",
+    "neutral": "#91918B",
+    "neutral-variant": "#8F9285",
+    "status": "approved",
+    "typeface": {
+      "brand": "'Lora', serif",
+      "plain": "'Roboto', sans-serif",
+      "emphasized-brand": "'Roboto Serif', serif",
+      "emphasized-plain": "'Google Sans Flex', sans-serif"
+    }
   }
 }

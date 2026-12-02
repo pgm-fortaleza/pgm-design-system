@@ -36,7 +36,7 @@ const CONTACTS: Contact[] = SECTORS.map((name, index) => ({
   active: index % 4 !== 3,
 }));
 
-const symbol = (name: string) => <span className="material-symbols-sharp">{name}</span>;
+const symbol = (name: string) => <span className="material-symbols-rounded">{name}</span>;
 
 const columns: TableColumn<Contact>[] = [
   { key: "position", header: "Ordem", render: (row) => row.id, width: "80px" },

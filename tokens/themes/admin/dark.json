@@ -1,0 +1,366 @@
+{
+  "sys": {
+    "color": {
+      "primary": {
+        "$type": "color",
+        "$value": "#DBC66E"
+      },
+      "on-primary": {
+        "$type": "color",
+        "$value": "#3A3000"
+      },
+      "primary-container": {
+        "$type": "color",
+        "$value": "#534600"
+      },
+      "on-primary-container": {
+        "$type": "color",
+        "$value": "#F8E287"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "#D1C6A1"
+      },
+      "on-secondary": {
+        "$type": "color",
+        "$value": "#363016"
+      },
+      "secondary-container": {
+        "$type": "color",
+        "$value": "#4E472A"
+      },
+      "on-secondary-container": {
+        "$type": "color",
+        "$value": "#EEE2BC"
+      },
+      "tertiary": {
+        "$type": "color",
+        "$value": "#A9D0B3"
+      },
+      "on-tertiary": {
+        "$type": "color",
+        "$value": "#143723"
+      },
+      "tertiary-container": {
+        "$type": "color",
+        "$value": "#2C4E38"
+      },
+      "on-tertiary-container": {
+        "$type": "color",
+        "$value": "#C5ECCE"
+      },
+      "surface-dim": {
+        "$type": "color",
+        "$value": "#15130B"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#15130B"
+      },
+      "surface-bright": {
+        "$type": "color",
+        "$value": "#3C3930"
+      },
+      "surface-container-lowest": {
+        "$type": "color",
+        "$value": "#100E07"
+      },
+      "surface-container-low": {
+        "$type": "color",
+        "$value": "#1E1B13"
+      },
+      "surface-container": {
+        "$type": "color",
+        "$value": "#222017"
+      },
+      "surface-container-high": {
+        "$type": "color",
+        "$value": "#2D2A21"
+      },
+      "surface-container-highest": {
+        "$type": "color",
+        "$value": "#38352B"
+      },
+      "on-surface": {
+        "$type": "color",
+        "$value": "#E8E2D4"
+      },
+      "on-surface-variant": {
+        "$type": "color",
+        "$value": "#CDC6B4"
+      },
+      "outline": {
+        "$type": "color",
+        "$value": "#969080"
+      },
+      "outline-variant": {
+        "$type": "color",
+        "$value": "#4B4739"
+      },
+      "error": {
+        "$type": "color",
+        "$value": "#FFB4AB"
+      },
+      "on-error": {
+        "$type": "color",
+        "$value": "#690005"
+      },
+      "error-container": {
+        "$type": "color",
+        "$value": "#93000A"
+      },
+      "on-error-container": {
+        "$type": "color",
+        "$value": "#FFDAD6"
+      },
+      "inverse-surface": {
+        "$type": "color",
+        "$value": "#E8E2D4"
+      },
+      "inverse-on-surface": {
+        "$type": "color",
+        "$value": "#333027"
+      },
+      "inverse-primary": {
+        "$type": "color",
+        "$value": "#6D5E0F"
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "#00000052"
+      },
+      "shadow": {
+        "$type": "color",
+        "$value": "#000000"
+      },
+      "primary-fixed": {
+        "$type": "color",
+        "$value": "#F8E287"
+      },
+      "primary-fixed-dim": {
+        "$type": "color",
+        "$value": "#DBC66E"
+      },
+      "on-primary-fixed": {
+        "$type": "color",
+        "$value": "#211B00"
+      },
+      "on-primary-fixed-variant": {
+        "$type": "color",
+        "$value": "#534600"
+      },
+      "secondary-fixed": {
+        "$type": "color",
+        "$value": "#EEE2BC"
+      },
+      "secondary-fixed-dim": {
+        "$type": "color",
+        "$value": "#D1C6A1"
+      },
+      "on-secondary-fixed": {
+        "$type": "color",
+        "$value": "#211B04"
+      },
+      "on-secondary-fixed-variant": {
+        "$type": "color",
+        "$value": "#4E472A"
+      },
+      "tertiary-fixed": {
+        "$type": "color",
+        "$value": "#C5ECCE"
+      },
+      "tertiary-fixed-dim": {
+        "$type": "color",
+        "$value": "#A9D0B3"
+      },
+      "on-tertiary-fixed": {
+        "$type": "color",
+        "$value": "#00210F"
+      },
+      "on-tertiary-fixed-variant": {
+        "$type": "color",
+        "$value": "#2C4E38"
+      },
+      "chart-blue": {
+        "$type": "color",
+        "$value": "#AEC6FF"
+      },
+      "chart-on-blue": {
+        "$type": "color",
+        "$value": "#122F60"
+      },
+      "chart-blue-container": {
+        "$type": "color",
+        "$value": "#2C4678"
+      },
+      "chart-on-blue-container": {
+        "$type": "color",
+        "$value": "#D8E2FF"
+      },
+      "chart-purple": {
+        "$type": "color",
+        "$value": "#DDB9F8"
+      },
+      "chart-on-purple": {
+        "$type": "color",
+        "$value": "#402357"
+      },
+      "chart-purple-container": {
+        "$type": "color",
+        "$value": "#573A6F"
+      },
+      "chart-on-purple-container": {
+        "$type": "color",
+        "$value": "#F2DAFF"
+      },
+      "chart-pink": {
+        "$type": "color",
+        "$value": "#FFB0CD"
+      },
+      "chart-on-pink": {
+        "$type": "color",
+        "$value": "#531D36"
+      },
+      "chart-pink-container": {
+        "$type": "color",
+        "$value": "#6E334D"
+      },
+      "chart-on-pink-container": {
+        "$type": "color",
+        "$value": "#FFD9E4"
+      },
+      "chart-red": {
+        "$type": "color",
+        "$value": "#FFB3AD"
+      },
+      "chart-on-red": {
+        "$type": "color",
+        "$value": "#571E1B"
+      },
+      "chart-red-container": {
+        "$type": "color",
+        "$value": "#733330"
+      },
+      "chart-on-red-container": {
+        "$type": "color",
+        "$value": "#FFDAD7"
+      },
+      "chart-orange": {
+        "$type": "color",
+        "$value": "#FBB974"
+      },
+      "chart-on-orange": {
+        "$type": "color",
+        "$value": "#492900"
+      },
+      "chart-orange-container": {
+        "$type": "color",
+        "$value": "#683C00"
+      },
+      "chart-on-orange-container": {
+        "$type": "color",
+        "$value": "#FFDCBD"
+      },
+      "chart-yellow": {
+        "$type": "color",
+        "$value": "#E4C36C"
+      },
+      "chart-on-yellow": {
+        "$type": "color",
+        "$value": "#3E2E00"
+      },
+      "chart-yellow-container": {
+        "$type": "color",
+        "$value": "#594400"
+      },
+      "chart-on-yellow-container": {
+        "$type": "color",
+        "$value": "#FFDF91"
+      },
+      "chart-green": {
+        "$type": "color",
+        "$value": "#9ED49D"
+      },
+      "chart-on-green": {
+        "$type": "color",
+        "$value": "#033912"
+      },
+      "chart-green-container": {
+        "$type": "color",
+        "$value": "#1F5027"
+      },
+      "chart-on-green-container": {
+        "$type": "color",
+        "$value": "#B9F0B8"
+      },
+      "chart-gray": {
+        "$type": "color",
+        "$value": "#BFC8CA"
+      },
+      "chart-on-gray": {
+        "$type": "color",
+        "$value": "#090F10"
+      },
+      "chart-gray-container": {
+        "$type": "color",
+        "$value": "#303637"
+      },
+      "chart-on-gray-container": {
+        "$type": "color",
+        "$value": "#DEE3E5"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{sys.color.chart-blue}"
+      },
+      "on-info": {
+        "$type": "color",
+        "$value": "{sys.color.chart-on-blue}"
+      },
+      "info-container": {
+        "$type": "color",
+        "$value": "{sys.color.chart-blue-container}"
+      },
+      "on-info-container": {
+        "$type": "color",
+        "$value": "{sys.color.chart-on-blue-container}"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{sys.color.chart-green}"
+      },
+      "on-success": {
+        "$type": "color",
+        "$value": "{sys.color.chart-on-green}"
+      },
+      "success-container": {
+        "$type": "color",
+        "$value": "{sys.color.chart-green-container}"
+      },
+      "on-success-container": {
+        "$type": "color",
+        "$value": "{sys.color.chart-on-green-container}"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{sys.color.chart-yellow}"
+      },
+      "on-warning": {
+        "$type": "color",
+        "$value": "{sys.color.chart-on-yellow}"
+      },
+      "warning-container": {
+        "$type": "color",
+        "$value": "{sys.color.chart-yellow-container}"
+      },
+      "on-warning-container": {
+        "$type": "color",
+        "$value": "{sys.color.chart-on-yellow-container}"
+      },
+      "brand-product": {
+        "$type": "color",
+        "$value": "#FFDE3F"
+      }
+    }
+  }
+}
