@@ -29,6 +29,7 @@ export interface FieldProps {
   density?: 0 | -1 | -2;
   className?: string;
   containerClassName?: string;
+  bodyClassName?: string;
   containerRef?: (element: HTMLDivElement | null) => void;
   children(control: FieldControlProps): ReactNode;
 }
@@ -54,6 +55,7 @@ export function Field(props: FieldProps) {
     density,
     className,
     containerClassName,
+    bodyClassName,
     containerRef,
     children,
   } = props;
@@ -100,7 +102,7 @@ export function Field(props: FieldProps) {
             {leadingIcon}
           </span>
         )}
-        <div className={style.body}>
+        <div className={[style.body, bodyClassName].filter(Boolean).join(" ")}>
           {prefix && <span className={style.affix}>{prefix}</span>}
           {children({
             id,
@@ -117,7 +119,7 @@ export function Field(props: FieldProps) {
             {trailingIcon ?? "error"}
           </span>
         )}
-        <label htmlFor={id} className={style.label}>
+        <label id={`${id}-label`} htmlFor={id} className={style.label}>
           {label}
           {required && (
             <span aria-hidden="true" className={style.required}>

@@ -1,5 +1,37 @@
 # @pgm/design-system
 
+## 0.3.0
+
+### Minor Changes
+
+- 796398b: Campos de formulário e chips.
+
+  - `TextField`: campo outlined do MD3 com rótulo flutuante, ícones, `trailing` para ações (mostrar senha, limpar), prefixo e sufixo, texto de apoio, erro, contador (`maxLength`), `multiline` com crescimento até `maxRows`, densidade e `renderInput` para máscaras. Funciona com o `register` do react-hook-form.
+  - `Checkbox` (com `indeterminate` e erro), `RadioGroup` e `Radio` (fieldset com legenda, horizontal ou vertical, erro) e `Switch` (com ícones e rótulo antes ou depois), todos sobre os inputs nativos e compatíveis com o `register`.
+  - `Chip`: `assist`, `filter` (com `menu` para abrir um `Menu`), `input` (remover pelo botão, Backspace ou Delete) e `suggestion`, com `elevated`.
+  - `Pill` passa a ser o `Chip variant="filter"` com a API antiga, mantido como nome obsoleto.
+
+- 842af82: Componentes de navegação.
+
+  - `Menu`, `MenuItem`, `MenuGroup` e `MenuDivider`: menu do MD3 na camada superior da página (Popover API), com ícone, texto de apoio, atalho, item destrutivo, itens `checkbox` e `radio`, troca de lado quando não cabe e teclado do APG (setas, Home, End, letra inicial, Esc devolve o foco). Funciona dentro do `Dialog`.
+  - `Tabs`: abas `primary` e `secondary`, fixas ou roláveis, com ícone, contagem em pílula, painéis opcionais (`content`) e `keepMounted`.
+  - `SegmentedButton`: seleção única (grupo de rádio) ou múltipla, com check na opção escolhida e densidade.
+  - `Breadcrumb`: caminho com `renderLink` para o link do router, página atual com `aria-current` e `maxItems` para recolher os itens do meio.
+
+- Select e campos de data.
+
+  - `Select`: menu suspenso do MD3 com quatro modos, no lugar das variantes de cada sistema: único; com busca (`searchable` filtra local, `loadOptions` busca na API com espera de digitação e `minQueryLength`); múltiplo (`multiple`, checkbox nos itens, chips no campo e `maxChips`); e com grupos (`{ label, options }`). Recebe o objeto da API com `getOptionLabel`, `getOptionValue`, `getOptionDescription` e `isOptionDisabled`; `clearable`; teclado do combobox do APG; `name` grava campos ocultos.
+  - `DatePicker`: digitação com máscara e calendário (colado ao campo; em diálogo nas telas de toque), escolha de ano, teclado do APG (setas, Home, End, PageUp e PageDown) e valor em `aaaa-mm-dd`. `withTime` junta data e hora no mesmo campo (`dd/mm/aaaa hh:mm`, valor `aaaa-mm-ddThh:mm`), com `minTime`, `maxTime` e `minuteStep`.
+  - `DateRangePicker`: início e fim no mesmo campo e no calendário, com `minDays` e `maxDays`.
+  - Regras de dias proibidos nos dois: `min`, `max`, `disabledWeekdays`, `disabledDates` e `isDateDisabled`. Data digitada fora das regras mostra o erro e não é enviada.
+
+- 50fb784: Classes de tipografia, indicadores de progresso e estado vazio.
+
+  - `tokens/css/typescale.css`: classes `pgm-<papel>` e `pgm-<papel>--emphasized` para os 15 papéis do MD3, com os mesmos nomes usados no Portal.
+  - `LinearProgress` e `CircularProgress`: determinado (`value` de 0 a 100) e indeterminado, com intervalo entre indicador e trilha e marcador de fim do MD3, e variáveis `--pgm-progress-*`.
+  - `EmptyState`: ícone, título, descrição e ação. A `Table` usa o `EmptyState` quando `emptyState` é um texto.
+  - Testes com Vitest e Testing Library (`npm test`), também no CI.
+
 ## 0.2.0
 
 ### Minor Changes

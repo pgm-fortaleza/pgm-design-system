@@ -158,7 +158,7 @@
     padding: 0 var(--pgm-sys-space-50);
   }
 
-  .field:is(.floating, .focused, :has(.control:focus), :has(.control:not(:placeholder-shown))) .label {
+  .field:is(.floating, .focused, :has(.control:focus), :has(:is(input, textarea).control:not(:placeholder-shown))) .label {
     top: 0;
     left: var(--_label-x);
     font-size: var(--pgm-sys-typescale-body-small-size);
@@ -166,11 +166,11 @@
     letter-spacing: var(--pgm-sys-typescale-body-small-tracking);
   }
 
-  .field:is(.floating, .focused, :has(.control:focus), :has(.control:not(:placeholder-shown))) .legend {
+  .field:is(.floating, .focused, :has(.control:focus), :has(:is(input, textarea).control:not(:placeholder-shown))) .legend {
     max-width: 100%;
   }
 
-  .field:is(.floating, .focused, :has(.control:focus), :has(.control:not(:placeholder-shown))) .affix {
+  .field:is(.floating, .focused, :has(.control:focus), :has(:is(input, textarea).control:not(:placeholder-shown))) .affix {
     opacity: 1;
   }
 
