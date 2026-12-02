@@ -1,0 +1,139 @@
+@layer pgm.components {
+  .linear {
+    --_indicator: var(--pgm-progress-indicator-color, var(--pgm-sys-color-primary));
+    --_track: var(--pgm-progress-track-color, var(--pgm-sys-color-secondary-container));
+    --_height: var(--pgm-progress-height, 4px);
+
+    position: relative;
+    display: block;
+    width: 100%;
+    height: var(--_height);
+    overflow: hidden;
+  }
+
+  .linear .bar,
+  .linear .track,
+  .linear .stop {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: var(--pgm-sys-shape-corner-full);
+  }
+
+  .linear .bar {
+    background: var(--_indicator);
+  }
+
+  .linear .track {
+    background: var(--_track);
+  }
+
+  .linear.determinate .bar {
+    left: 0;
+    width: var(--_value);
+    transition: width var(--pgm-sys-motion-expressive-default-effects-duration) var(--pgm-sys-motion-expressive-default-effects-easing);
+  }
+
+  .linear.determinate .track {
+    left: var(--_track-start);
+    right: 0;
+    transition: left var(--pgm-sys-motion-expressive-default-effects-duration) var(--pgm-sys-motion-expressive-default-effects-easing);
+  }
+
+  .linear.determinate .stop {
+    right: 0;
+    width: var(--_height);
+    background: var(--_indicator);
+  }
+
+  .linear.indeterminate .track {
+    left: 0;
+    right: 0;
+  }
+
+  .linear.indeterminate .primaryBar {
+    animation: primary 2s linear infinite;
+  }
+
+  .linear.indeterminate .secondaryBar {
+    animation: secondary 2s linear infinite;
+  }
+
+  @keyframes primary {
+    0% { left: -35%; right: 100%; }
+    60% { left: 100%; right: -90%; }
+    100% { left: 100%; right: -90%; }
+  }
+
+  @keyframes secondary {
+    0% { left: -200%; right: 100%; }
+    60% { left: -200%; right: 100%; }
+    100% { left: 107%; right: -8%; }
+  }
+
+  .circular {
+    --_indicator: var(--pgm-progress-indicator-color, var(--pgm-sys-color-primary));
+    --_track: var(--pgm-progress-track-color, var(--pgm-sys-color-secondary-container));
+
+    display: inline-flex;
+    flex-shrink: 0;
+    width: var(--_size);
+    height: var(--_size);
+  }
+
+  .circular svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  .circular.indeterminate svg {
+    animation: rotate 1.6s linear infinite;
+  }
+
+  .arc,
+  .arcTrack {
+    fill: none;
+    stroke-width: 4px;
+    stroke-linecap: round;
+  }
+
+  .arc {
+    stroke: var(--_indicator);
+    transition: stroke-dasharray var(--pgm-sys-motion-expressive-default-effects-duration) var(--pgm-sys-motion-expressive-default-effects-easing);
+  }
+
+  .arcTrack {
+    stroke: var(--_track);
+  }
+
+  .spinner {
+    animation: dash 1.6s ease-in-out infinite;
+  }
+
+  @keyframes rotate {
+    from { transform: rotate(-90deg); }
+    to { transform: rotate(270deg); }
+  }
+
+  @keyframes dash {
+    0% { stroke-dasharray: 1 100; stroke-dashoffset: 0; }
+    50% { stroke-dasharray: 70 100; stroke-dashoffset: -25; }
+    100% { stroke-dasharray: 70 100; stroke-dashoffset: -99; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .linear.indeterminate .primaryBar,
+    .linear.indeterminate .secondaryBar,
+    .circular.indeterminate svg,
+    .spinner {
+      animation-duration: 6s;
+    }
+
+    .linear.determinate .bar,
+    .linear.determinate .track,
+    .arc {
+      transition: none;
+    }
+  }
+}

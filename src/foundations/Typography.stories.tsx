@@ -110,6 +110,27 @@ function Typography({ globals }: { globals: Record<string, unknown> }) {
           </tbody>
         </table>
       </section>
+      <section className={style.section}>
+        <h2 className={style.heading}>Classes de tipografia</h2>
+        <p className={style.lead}>
+          Importe <code>@pgm/design-system/tokens/css/typescale.css</code> para usar uma classe por papel, como{" "}
+          <code>pgm-title-large</code> ou <code>pgm-body-medium</code>. A classe aplica fonte, peso, tamanho, altura de
+          linha e espaçamento do papel. Some <code>pgm-&lt;papel&gt;--emphasized</code> para destacar um trecho com a fonte
+          e o peso do Emphasized, sem mudar o restante da página.
+        </p>
+        <div className={style.stack}>
+          <p className="pgm-headline-small" style={{ margin: 0 }}>
+            Caixa de processos
+          </p>
+          <p className="pgm-body-medium" style={{ margin: 0 }}>
+            128 processos na caixa de entrada,{" "}
+            <span className="pgm-body-medium pgm-body-medium--emphasized">12 com prazo nesta semana</span>.
+          </p>
+          <code className={style.code}>
+            {'<p class="pgm-body-medium">… <span class="pgm-body-medium pgm-body-medium--emphasized">…</span></p>'}
+          </code>
+        </div>
+      </section>
     </div>
   );
 }
