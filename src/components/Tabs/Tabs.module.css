@@ -1,0 +1,168 @@
+@layer pgm.components {
+  .tablist {
+    position: relative;
+    display: flex;
+    border-bottom: 1px solid var(--pgm-tabs-divider-color, var(--pgm-sys-color-outline-variant));
+    background: var(--pgm-tabs-container-color, transparent);
+  }
+
+  .scrollable {
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+  }
+
+  .scrollable::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab {
+    --_state-layer: 0;
+
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    box-sizing: border-box;
+    height: calc(48px + 4px * var(--pgm-density, 0));
+    padding: 0 var(--pgm-sys-space-200);
+    border: 0;
+    background: transparent;
+    color: var(--pgm-tabs-label-color, var(--pgm-sys-color-on-surface-variant));
+    font-family: var(--pgm-sys-typescale-title-small-font);
+    font-size: var(--pgm-sys-typescale-title-small-size);
+    font-weight: var(--pgm-sys-typescale-title-small-weight);
+    line-height: var(--pgm-sys-typescale-title-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-title-small-tracking);
+    white-space: nowrap;
+    cursor: pointer;
+    isolation: isolate;
+  }
+
+  .fixed .tab {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .scrollable .tab {
+    flex: 0 0 auto;
+    min-width: 90px;
+  }
+
+  .tab.stacked {
+    height: calc(64px + 4px * var(--pgm-density, 0));
+  }
+
+  .tab::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: currentColor;
+    opacity: var(--_state-layer);
+    transition: opacity var(--pgm-sys-motion-expressive-fast-effects-duration) var(--pgm-sys-motion-expressive-fast-effects-easing);
+    pointer-events: none;
+  }
+
+  .tab:hover:not([aria-disabled="true"]) {
+    --_state-layer: var(--pgm-sys-state-hover-opacity);
+  }
+
+  .tab:focus-visible {
+    --_state-layer: var(--pgm-sys-state-focus-opacity);
+    outline: 3px solid var(--pgm-sys-color-secondary);
+    outline-offset: -3px;
+  }
+
+  .tab:active:not([aria-disabled="true"]) {
+    --_state-layer: var(--pgm-sys-state-pressed-opacity);
+  }
+
+  .tab[aria-disabled="true"] {
+    color: color-mix(in srgb, var(--pgm-sys-color-on-surface) calc(var(--pgm-sys-state-disabled-opacity) * 100%), transparent);
+    cursor: not-allowed;
+  }
+
+  .content {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pgm-sys-space-100);
+    min-width: 0;
+  }
+
+  .stacked .content {
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--pgm-sys-space-25);
+  }
+
+  .labelRow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pgm-sys-space-100);
+    min-width: 0;
+  }
+
+  .label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .count {
+    padding: 0 var(--pgm-sys-space-75);
+    border-radius: var(--pgm-sys-shape-corner-full);
+    background: var(--pgm-sys-color-surface-container-highest);
+    color: var(--pgm-sys-color-on-surface-variant);
+    font-family: var(--pgm-sys-typescale-label-small-font);
+    font-size: var(--pgm-sys-typescale-label-small-size);
+    font-weight: var(--pgm-sys-typescale-label-small-weight);
+    line-height: var(--pgm-sys-typescale-label-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-label-small-tracking);
+  }
+
+  .tab[aria-selected="true"] .count {
+    background: var(--pgm-tabs-active-indicator-color, var(--pgm-sys-color-primary));
+    color: var(--pgm-sys-color-on-primary);
+  }
+
+  .primary .tab[aria-selected="true"] {
+    color: var(--pgm-tabs-active-label-color, var(--pgm-sys-color-primary));
+  }
+
+  .secondary .tab[aria-selected="true"] {
+    color: var(--pgm-tabs-active-label-color, var(--pgm-sys-color-on-surface));
+  }
+
+  .primary .tab[aria-selected="true"] .content::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    min-width: 24px;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: var(--pgm-tabs-active-indicator-color, var(--pgm-sys-color-primary));
+  }
+
+  .secondary .tab[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--pgm-tabs-active-indicator-color, var(--pgm-sys-color-primary));
+  }
+
+  .panel:focus-visible {
+    outline: 3px solid var(--pgm-sys-color-secondary);
+    outline-offset: 2px;
+  }
+}
+
+.tab .icon {
+  font-size: var(--pgm-sys-icon-body-large-size);
+  line-height: 1;
+}
