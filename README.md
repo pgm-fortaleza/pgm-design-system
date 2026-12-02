@@ -21,7 +21,7 @@ Todos os temas têm os mesmos papéis (`primary`, `on-primary`, `surface-contain
 Não há registry npm. Instale uma versão fixa direto do repositório:
 
 ```sh
-npm i github:pgm-fortaleza/pgm-design-system#v0.2.0
+npm i github:pgm-fortaleza/pgm-design-system#v0.3.0
 ```
 
 As versões estão em [Releases](https://github.com/pgm-fortaleza/pgm-design-system/releases).
