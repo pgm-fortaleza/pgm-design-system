@@ -5,11 +5,50 @@ const OUT = "dist/tokens";
 const BASE = ["tokens/base/*.json"];
 const seeds = JSON.parse(readFileSync("tokens/themes/seeds.json"));
 
-export const THEMES = {
-  portal: { name: "Portal PGM", status: "approved", modes: ["light"] },
-  processos: { name: seeds.processos.name, status: seeds.processos.status, modes: ["light", "dark"] },
-  divida: { name: seeds.divida.name, status: seeds.divida.status, modes: ["light", "dark"] },
-};
+export const THEMES = Object.fromEntries(
+  Object.entries(seeds).map(([slug, seed]) => [slug, { name: seed.name, status: seed.status, modes: ["light", "dark"] }]),
+);
+
+const typography = JSON.parse(readFileSync("tokens/base/typography.json"));
+const ROLES = Object.keys(typography.sys.typescale);
+const SCALES = [130, 150, 200];
+
+function remScaled(value, factor) {
+  return `${Math.round((parseFloat(value) * factor) / 100 * 10000) / 10000}rem`;
+}
+
+function typescaleCss() {
+  const v = (role, prop) => `--pgm-sys-typescale-${role}-${prop}`;
+  const kind = (role) => typography.sys.typescale[role].font.$value.includes("brand") ? "brand" : "plain";
+  const weight = (role, key) => typography.sys.typescale[role][key].$value.replace(/[{}]/g, "").replaceAll(".", "-");
+  const block = (selector, lines) => `${selector} {\n${lines.map((line) => `  ${line}`).join("\n")}\n}\n`;
+
+  const fonts = ROLES.flatMap((role) => [
+    `${v(role, "font")}: var(--pgm-ref-typeface-${kind(role)});`,
+    `${v(role, "emphasized-font")}: var(--pgm-ref-typeface-emphasized-${kind(role)});`,
+  ]);
+  const emphasized = ROLES.flatMap((role) => [
+    `${v(role, "font")}: var(--pgm-ref-typeface-emphasized-${kind(role)});`,
+    `${v(role, "weight")}: var(--pgm-${weight(role, "emphasized-weight")});`,
+  ]);
+  const scaled = SCALES.map((factor) => block(
+    `[data-pgm-text-scale="${factor}"]`,
+    ROLES.flatMap((role) => [
+      `${v(role, "size")}: ${remScaled(typography.sys.typescale[role].size.$value, factor)};`,
+      `${v(role, "line-height")}: ${remScaled(typography.sys.typescale[role]["line-height"].$value, factor)};`,
+      `--pgm-sys-icon-${role}-size: var(${v(role, "line-height")});`,
+    ]),
+  ));
+
+  const density = [0, -1, -2].map((step) => block(`[data-pgm-density="${step}"]`, [`--pgm-density: ${step};`]));
+
+  return [
+    ...density,
+    block("[data-pgm-theme],\n[data-pgm-typeface]", fonts),
+    block('[data-pgm-typeface="emphasized"]', emphasized),
+    ...scaled,
+  ].join("\n");
+}
 
 const fromBase = (token) => token.filePath.includes("tokens/base/");
 const fromTheme = (token) => token.filePath.includes("tokens/themes/");
@@ -41,6 +80,7 @@ const base = await build(
   fromBase,
 );
 writeFileSync(`${OUT}/scss/_base.scss`, scss(base));
+writeFileSync(`${OUT}/css/base.css`, `${readFileSync(`${OUT}/css/base.css`, "utf8")}\n${typescaleCss()}`);
 
 const themes = {};
 const themesCss = [];
@@ -85,12 +125,13 @@ writeFileSync(`${OUT}/js/index.cjs`, `module.exports = ${json};\n`);
 writeFileSync(`${OUT}/js/index.d.ts`, `export type PgmThemeName = ${Object.keys(THEMES).map((slug) => `"${slug}"`).join(" | ")};
 export type PgmMode = "light" | "dark";
 export type PgmThemeStatus = "approved" | "provisional";
+export type PgmTextScale = 100 | 130 | 150 | 200;
 export type PgmTokenValues = { [cssVariableName: string]: string | number };
 
 export interface PgmTheme {
   name: string;
   status: PgmThemeStatus;
-  modes: { light: PgmTokenValues; dark?: PgmTokenValues };
+  modes: { light: PgmTokenValues; dark: PgmTokenValues };
 }
 
 export declare const base: PgmTokenValues;

@@ -21,7 +21,7 @@ Todos os temas têm os mesmos papéis (`primary`, `on-primary`, `surface-contain
 Não há registry npm. Instale uma versão fixa direto do repositório:
 
 ```sh
-npm i github:pgm-fortaleza/pgm-design-system#v0.1.0
+npm i github:pgm-fortaleza/pgm-design-system#v0.2.0
 ```
 
 As versões estão em [Releases](https://github.com/pgm-fortaleza/pgm-design-system/releases).
@@ -35,9 +35,9 @@ import "@pgm/design-system/tokens/css/base.css";
 import "@pgm/design-system/tokens/css/processos.css";
 ```
 
-- `base.css`: tipografia, espaçamento, cantos, elevação e cores institucionais, iguais em todos os produtos.
-- `<produto>.css`: cores do produto em `:root`. O modo escuro entra com `data-pgm-mode="dark"` no `<html>`.
-- `themes.css`: os três produtos juntos, escolhidos por `data-pgm-theme="portal|processos|divida"`. Usado pelo catálogo.
+- `base.css`: tipografia, ícones, espaçamento, cantos, elevação, estados, movimento e janelas, iguais em todos os produtos, mais os atributos `data-pgm-typeface`, `data-pgm-text-scale` e `data-pgm-density`.
+- `<produto>.css` (`portal`, `admin`, `processos`, `divida`): cores e fontes do produto em `:root`. O modo escuro entra com `data-pgm-mode="dark"` no `<html>`.
+- `themes.css`: todos os produtos juntos, escolhidos por `data-pgm-theme="portal|admin|processos|divida"`. Usado pelo catálogo e pelo Storybook.
 
 SCSS, para valores em tempo de build:
 

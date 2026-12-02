@@ -1,10 +1,18 @@
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, type DialogHTMLAttributes, type ReactNode } from "react";
 import { IconButton } from "../IconButton";
 import style from "./Dialog.module.css";
 
 export type DialogSize = "small" | "medium" | "large";
 
-export interface DialogProps {
+export interface DialogClassNames {
+  surface?: string;
+  header?: string;
+  title?: string;
+  content?: string;
+  actions?: string;
+}
+
+export interface DialogProps extends Omit<DialogHTMLAttributes<HTMLDialogElement>, "open" | "title" | "children" | "onClose" | "onCancel"> {
   open: boolean;
   onClose(): void;
   title?: ReactNode;
@@ -15,6 +23,7 @@ export interface DialogProps {
   size?: DialogSize;
   dismissible?: boolean;
   className?: string;
+  classNames?: DialogClassNames;
   children?: ReactNode;
 }
 
@@ -35,7 +44,9 @@ export function Dialog({
   size = "medium",
   dismissible = true,
   className,
+  classNames = {},
   children,
+  ...rest
 }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const pressedOnBackdrop = useRef(false);
@@ -57,6 +68,7 @@ export function Dialog({
 
   return (
     <dialog
+      {...rest}
       ref={ref}
       className={[style.dialog, sizes[size], className].filter(Boolean).join(" ")}
       aria-labelledby={title ? titleId : undefined}
@@ -66,23 +78,25 @@ export function Dialog({
       }}
       onMouseDown={(event) => {
         pressedOnBackdrop.current = event.target === event.currentTarget;
+        rest.onMouseDown?.(event);
       }}
       onClick={(event) => {
         if (dismissible && pressedOnBackdrop.current && event.target === event.currentTarget) onClose();
         pressedOnBackdrop.current = false;
+        rest.onClick?.(event);
       }}
     >
       {open && (
-        <div className={style.surface}>
+        <div className={[style.surface, classNames.surface].filter(Boolean).join(" ")}>
           {(title || closeLabel || headerActions) && (
-            <div className={style.header}>
+            <div className={[style.header, classNames.header].filter(Boolean).join(" ")}>
               {icon && (
                 <span className={style.icon} aria-hidden="true">
                   {icon}
                 </span>
               )}
               {title && (
-                <h2 id={titleId} className={style.title}>
+                <h2 id={titleId} className={[style.title, classNames.title].filter(Boolean).join(" ")}>
                   {title}
                 </h2>
               )}
@@ -100,8 +114,8 @@ export function Dialog({
               )}
             </div>
           )}
-          <div className={style.content}>{children}</div>
-          {actions && <div className={style.actions}>{actions}</div>}
+          <div className={[style.content, classNames.content].filter(Boolean).join(" ")}>{children}</div>
+          {actions && <div className={[style.actions, classNames.actions].filter(Boolean).join(" ")}>{actions}</div>}
         </div>
       )}
     </dialog>

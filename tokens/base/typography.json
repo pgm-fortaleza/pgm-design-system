@@ -9,6 +9,18 @@
         "$type": "fontFamily",
         "$value": "'Montserrat', sans-serif"
       },
+      "emphasized-brand": {
+        "$type": "fontFamily",
+        "$value": "'Montserrat', sans-serif"
+      },
+      "emphasized-plain": {
+        "$type": "fontFamily",
+        "$value": "'Montserrat', sans-serif"
+      },
+      "icon": {
+        "$type": "fontFamily",
+        "$value": "'Material Symbols Rounded'"
+      },
       "weight": {
         "regular": {
           "$type": "fontWeight",
@@ -22,9 +34,9 @@
           "$type": "fontWeight",
           "$value": 600
         },
-        "extrabold": {
+        "bold": {
           "$type": "fontWeight",
-          "$value": 800
+          "$value": 700
         }
       }
     }
@@ -38,11 +50,15 @@
         },
         "weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.medium}"
+          "$value": "{ref.typeface.weight.regular}"
+        },
+        "emphasized-font": {
+          "$type": "fontFamily",
+          "$value": "{ref.typeface.emphasized-brand}"
         },
         "emphasized-weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.semibold}"
+          "$value": "{ref.typeface.weight.medium}"
         },
         "size": {
           "$type": "dimension",
@@ -64,11 +80,15 @@
         },
         "weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.medium}"
+          "$value": "{ref.typeface.weight.regular}"
+        },
+        "emphasized-font": {
+          "$type": "fontFamily",
+          "$value": "{ref.typeface.emphasized-brand}"
         },
         "emphasized-weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.semibold}"
+          "$value": "{ref.typeface.weight.medium}"
         },
         "size": {
           "$type": "dimension",
@@ -90,11 +110,15 @@
         },
         "weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.medium}"
+          "$value": "{ref.typeface.weight.regular}"
+        },
+        "emphasized-font": {
+          "$type": "fontFamily",
+          "$value": "{ref.typeface.emphasized-brand}"
         },
         "emphasized-weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.semibold}"
+          "$value": "{ref.typeface.weight.medium}"
         },
         "size": {
           "$type": "dimension",
@@ -116,11 +140,15 @@
         },
         "weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.medium}"
+          "$value": "{ref.typeface.weight.regular}"
+        },
+        "emphasized-font": {
+          "$type": "fontFamily",
+          "$value": "{ref.typeface.emphasized-brand}"
         },
         "emphasized-weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.semibold}"
+          "$value": "{ref.typeface.weight.medium}"
         },
         "size": {
           "$type": "dimension",
@@ -142,11 +170,15 @@
         },
         "weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.medium}"
+          "$value": "{ref.typeface.weight.regular}"
+        },
+        "emphasized-font": {
+          "$type": "fontFamily",
+          "$value": "{ref.typeface.emphasized-brand}"
         },
         "emphasized-weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.semibold}"
+          "$value": "{ref.typeface.weight.medium}"
         },
         "size": {
           "$type": "dimension",
@@ -168,11 +200,15 @@
         },
         "weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.medium}"
+          "$value": "{ref.typeface.weight.regular}"
+        },
+        "emphasized-font": {
+          "$type": "fontFamily",
+          "$value": "{ref.typeface.emphasized-brand}"
         },
         "emphasized-weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.semibold}"
+          "$value": "{ref.typeface.weight.medium}"
         },
         "size": {
           "$type": "dimension",
@@ -194,11 +230,15 @@
         },
         "weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.medium}"
+          "$value": "{ref.typeface.weight.regular}"
+        },
+        "emphasized-font": {
+          "$type": "fontFamily",
+          "$value": "{ref.typeface.emphasized-brand}"
         },
         "emphasized-weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.semibold}"
+          "$value": "{ref.typeface.weight.medium}"
         },
         "size": {
           "$type": "dimension",
@@ -220,11 +260,15 @@
         },
         "weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.semibold}"
+          "$value": "{ref.typeface.weight.medium}"
+        },
+        "emphasized-font": {
+          "$type": "fontFamily",
+          "$value": "{ref.typeface.emphasized-plain}"
         },
         "emphasized-weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.extrabold}"
+          "$value": "{ref.typeface.weight.bold}"
         },
         "size": {
           "$type": "dimension",
@@ -236,7 +280,7 @@
         },
         "tracking": {
           "$type": "dimension",
-          "$value": "0px"
+          "$value": "0.15px"
         }
       },
       "title-small": {
@@ -246,11 +290,15 @@
         },
         "weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.semibold}"
+          "$value": "{ref.typeface.weight.medium}"
+        },
+        "emphasized-font": {
+          "$type": "fontFamily",
+          "$value": "{ref.typeface.emphasized-plain}"
         },
         "emphasized-weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.extrabold}"
+          "$value": "{ref.typeface.weight.bold}"
         },
         "size": {
           "$type": "dimension",
@@ -272,11 +320,15 @@
         },
         "weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.medium}"
+          "$value": "{ref.typeface.weight.regular}"
+        },
+        "emphasized-font": {
+          "$type": "fontFamily",
+          "$value": "{ref.typeface.emphasized-plain}"
         },
         "emphasized-weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.semibold}"
+          "$value": "{ref.typeface.weight.medium}"
         },
         "size": {
           "$type": "dimension",
@@ -288,7 +340,7 @@
         },
         "tracking": {
           "$type": "dimension",
-          "$value": "0px"
+          "$value": "0.5px"
         }
       },
       "body-medium": {
@@ -298,11 +350,15 @@
         },
         "weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.medium}"
+          "$value": "{ref.typeface.weight.regular}"
+        },
+        "emphasized-font": {
+          "$type": "fontFamily",
+          "$value": "{ref.typeface.emphasized-plain}"
         },
         "emphasized-weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.semibold}"
+          "$value": "{ref.typeface.weight.medium}"
         },
         "size": {
           "$type": "dimension",
@@ -314,7 +370,7 @@
         },
         "tracking": {
           "$type": "dimension",
-          "$value": "0px"
+          "$value": "0.25px"
         }
       },
       "body-small": {
@@ -324,11 +380,15 @@
         },
         "weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.medium}"
+          "$value": "{ref.typeface.weight.regular}"
+        },
+        "emphasized-font": {
+          "$type": "fontFamily",
+          "$value": "{ref.typeface.emphasized-plain}"
         },
         "emphasized-weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.semibold}"
+          "$value": "{ref.typeface.weight.medium}"
         },
         "size": {
           "$type": "dimension",
@@ -340,7 +400,7 @@
         },
         "tracking": {
           "$type": "dimension",
-          "$value": "0.1px"
+          "$value": "0.4px"
         }
       },
       "label-large": {
@@ -350,11 +410,15 @@
         },
         "weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.semibold}"
+          "$value": "{ref.typeface.weight.medium}"
+        },
+        "emphasized-font": {
+          "$type": "fontFamily",
+          "$value": "{ref.typeface.emphasized-plain}"
         },
         "emphasized-weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.extrabold}"
+          "$value": "{ref.typeface.weight.bold}"
         },
         "size": {
           "$type": "dimension",
@@ -366,7 +430,7 @@
         },
         "tracking": {
           "$type": "dimension",
-          "$value": "0px"
+          "$value": "0.1px"
         }
       },
       "label-medium": {
@@ -376,11 +440,15 @@
         },
         "weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.semibold}"
+          "$value": "{ref.typeface.weight.medium}"
+        },
+        "emphasized-font": {
+          "$type": "fontFamily",
+          "$value": "{ref.typeface.emphasized-plain}"
         },
         "emphasized-weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.extrabold}"
+          "$value": "{ref.typeface.weight.bold}"
         },
         "size": {
           "$type": "dimension",
@@ -402,11 +470,15 @@
         },
         "weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.semibold}"
+          "$value": "{ref.typeface.weight.medium}"
+        },
+        "emphasized-font": {
+          "$type": "fontFamily",
+          "$value": "{ref.typeface.emphasized-plain}"
         },
         "emphasized-weight": {
           "$type": "fontWeight",
-          "$value": "{ref.typeface.weight.extrabold}"
+          "$value": "{ref.typeface.weight.bold}"
         },
         "size": {
           "$type": "dimension",
@@ -418,7 +490,219 @@
         },
         "tracking": {
           "$type": "dimension",
-          "$value": "0.1px"
+          "$value": "0.5px"
+        }
+      }
+    },
+    "icon": {
+      "display-large": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.display-large.line-height}"
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.regular}"
+        },
+        "weight-filled": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.medium}"
+        }
+      },
+      "display-medium": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.display-medium.line-height}"
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.regular}"
+        },
+        "weight-filled": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.medium}"
+        }
+      },
+      "display-small": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.display-small.line-height}"
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.regular}"
+        },
+        "weight-filled": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.medium}"
+        }
+      },
+      "headline-large": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.headline-large.line-height}"
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.regular}"
+        },
+        "weight-filled": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.medium}"
+        }
+      },
+      "headline-medium": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.headline-medium.line-height}"
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.regular}"
+        },
+        "weight-filled": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.medium}"
+        }
+      },
+      "headline-small": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.headline-small.line-height}"
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.regular}"
+        },
+        "weight-filled": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.medium}"
+        }
+      },
+      "title-large": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.title-large.line-height}"
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.regular}"
+        },
+        "weight-filled": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.medium}"
+        }
+      },
+      "title-medium": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.title-medium.line-height}"
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.medium}"
+        },
+        "weight-filled": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.semibold}"
+        }
+      },
+      "title-small": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.title-small.line-height}"
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.medium}"
+        },
+        "weight-filled": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.semibold}"
+        }
+      },
+      "body-large": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.body-large.line-height}"
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.regular}"
+        },
+        "weight-filled": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.medium}"
+        }
+      },
+      "body-medium": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.body-medium.line-height}"
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.regular}"
+        },
+        "weight-filled": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.medium}"
+        }
+      },
+      "body-small": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.body-small.line-height}"
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.regular}"
+        },
+        "weight-filled": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.medium}"
+        }
+      },
+      "label-large": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.label-large.line-height}"
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.medium}"
+        },
+        "weight-filled": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.semibold}"
+        }
+      },
+      "label-medium": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.label-medium.line-height}"
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.medium}"
+        },
+        "weight-filled": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.semibold}"
+        }
+      },
+      "label-small": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.label-small.line-height}"
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.medium}"
+        },
+        "weight-filled": {
+          "$type": "fontWeight",
+          "$value": "{ref.typeface.weight.semibold}"
         }
       }
     }

@@ -17,6 +17,9 @@ const PAIRS: [string, string][] = [
   ["success-container", "on-success-container"],
   ["warning", "on-warning"],
   ["warning-container", "on-warning-container"],
+  ["primary-fixed", "on-primary-fixed"],
+  ["secondary-fixed", "on-secondary-fixed"],
+  ["tertiary-fixed", "on-tertiary-fixed"],
   ["surface", "on-surface"],
   ["surface-container-low", "on-surface"],
   ["surface-container", "on-surface"],
@@ -35,11 +38,12 @@ function Colors({ theme, mode }: { theme: PgmThemeName; mode: PgmMode }) {
     <div className={style.page}>
       <section className={style.section}>
         <h2 className={style.heading}>
-          {themes[theme].name} · {mode === "dark" && themes[theme].modes.dark ? "escuro" : "claro"}
+          {themes[theme].name} · {mode === "dark" ? "escuro" : "claro"}
         </h2>
         <p className={style.lead}>
-          Papéis de cor MD3 do tema escolhido na barra de ferramentas. Cada cartão mostra a cor de fundo com a cor de
-          texto do par e o contraste entre elas (mínimo 4,5:1 para texto normal, WCAG AA).
+          Papéis de cor MD3 do tema escolhido na barra de ferramentas, com os valores do Figma (System Tokens). Cada
+          cartão mostra a cor de fundo com a cor de texto do par e o contraste entre elas (mínimo 4,5:1 para texto
+          normal, WCAG AA). Info, sucesso e aviso usam as cores de gráfico azul, verde e amarelo.
         </p>
         <div className={style.grid}>
           {PAIRS.map(([background, foreground]) => {
@@ -100,7 +104,58 @@ const meta: Meta = {
 
 export default meta;
 
+const CHART = ["blue", "purple", "pink", "red", "orange", "yellow", "green", "gray"];
+
+function ChartColors({ theme, mode }: { theme: PgmThemeName; mode: PgmMode }) {
+  const values = themeValues(theme, mode);
+  const color = (role: string) => String(values[`pgm-sys-color-chart-${role}`]);
+
+  return (
+    <div className={style.page}>
+      <section className={style.section}>
+        <h2 className={style.heading}>Cores de gráfico e status · {mode === "dark" ? "escuro" : "claro"}</h2>
+        <p className={style.lead}>
+          Oito famílias iguais em todos os sistemas (Figma Chart Colors), cada uma com cor, container e as cores de texto
+          sobre elas. Use na ordem abaixo para séries de gráficos e nos estados de status.
+        </p>
+        <div className={style.grid}>
+          {CHART.flatMap((hue) =>
+            [hue, `${hue}-container`].map((role) => {
+              const on = role.endsWith("-container") ? `on-${hue}-container` : `on-${hue}`;
+              const ratio = contrast(color(on), color(role));
+              return (
+                <div
+                  key={role}
+                  className={style.swatch}
+                  style={{ background: `var(--pgm-sys-color-chart-${role})`, color: `var(--pgm-sys-color-chart-${on})` }}
+                >
+                  <span className={style.swatchName}>{role}</span>
+                  <span className={style.swatchMeta}>
+                    --pgm-sys-color-chart-{role}
+                    <br />
+                    {color(role)} · texto {on}
+                  </span>
+                  <span>
+                    <span className={`${style.badge} ${ratio >= 4.5 ? style.pass : style.fail}`}>
+                      {ratio.toFixed(2).replace(".", ",")}:1
+                    </span>
+                  </span>
+                </div>
+              );
+            }),
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
+
 export const Papeis: StoryObj = {
   name: "Papéis de cor",
   render: (_, { globals }) => <Colors theme={globals.theme ?? "portal"} mode={globals.mode ?? "light"} />,
+};
+
+export const Grafico: StoryObj = {
+  name: "Cores de gráfico e status",
+  render: (_, { globals }) => <ChartColors theme={globals.theme ?? "portal"} mode={globals.mode ?? "light"} />,
 };

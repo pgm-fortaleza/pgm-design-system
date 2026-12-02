@@ -5,8 +5,8 @@ body {
   font-family: var(--pgm-ref-typeface-plain);
 }
 
-.material-symbols-sharp {
-  font-family: "Material Symbols Sharp";
+.material-symbols-rounded {
+  font-family: "Material Symbols Rounded";
   font-weight: normal;
   font-style: normal;
   font-size: 24px;

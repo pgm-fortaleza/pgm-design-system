@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
 import { fn } from "storybook/test";
 import { IconButton } from "./IconButton";
 
-const symbol = (name: string) => <span className="material-symbols-sharp">{name}</span>;
+const symbol = (name: string) => <span className="material-symbols-rounded">{name}</span>;
 
 const ICONS = { edit: symbol("edit"), delete: symbol("delete"), search: symbol("search"), close: symbol("close") };
 
@@ -19,7 +20,12 @@ const meta: Meta<typeof IconButton> = {
   },
   argTypes: {
     variant: { control: "inline-radio", options: ["standard", "filled", "tonal", "outlined"] },
-    size: { control: "inline-radio", options: ["small", "medium", "large"] },
+    size: { control: "inline-radio", options: ["extra-small", "small", "medium", "large", "extra-large"] },
+    width: { control: "inline-radio", options: ["narrow", "default", "wide"] },
+    shape: { control: "inline-radio", options: ["round", "square"] },
+    density: { control: "inline-radio", options: [0, -1, -2] },
+    selected: { control: "select", options: [undefined, false, true] },
+    softDisabled: { control: "boolean" },
     icon: { control: "select", options: Object.keys(ICONS), mapping: ICONS },
     tooltip: { control: "select", options: [false, true, "top", "bottom", "bottom-end"] },
     disabled: { control: "boolean" },
@@ -55,11 +61,43 @@ export const Variantes: Story = {
 export const Tamanhos: Story = {
   render: (args) => (
     <div style={{ display: "flex", gap: 16, alignItems: "center", paddingTop: 32 }}>
+      <IconButton {...args} variant="tonal" size="extra-small" />
       <IconButton {...args} variant="tonal" size="small" />
       <IconButton {...args} variant="tonal" size="medium" />
       <IconButton {...args} variant="tonal" size="large" />
+      <IconButton {...args} variant="tonal" size="extra-large" />
     </div>
   ),
+};
+
+export const Larguras: Story = {
+  render: (args) => (
+    <div style={{ display: "grid", gap: 16, paddingTop: 32 }}>
+      {(["narrow", "default", "wide"] as const).map((width) => (
+        <div key={width} style={{ display: "flex", gap: 16, alignItems: "center" }}>
+          <code style={{ width: 72 }}>{width}</code>
+          <IconButton {...args} variant="filled" width={width} size="small" />
+          <IconButton {...args} variant="filled" width={width} size="medium" />
+          <IconButton {...args} variant="filled" width={width} size="large" />
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+function ToggleRow(args: React.ComponentProps<typeof IconButton>) {
+  const [selected, setSelected] = useState(true);
+  return (
+    <div style={{ display: "flex", gap: 16, paddingTop: 32 }}>
+      {(["standard", "filled", "tonal", "outlined"] as const).map((variant) => (
+        <IconButton {...args} key={variant} variant={variant} icon={symbol("favorite")} label="Favorito" selected={selected} onClick={() => setSelected(!selected)} />
+      ))}
+    </div>
+  );
+}
+
+export const Toggle: Story = {
+  render: (args) => <ToggleRow {...args} />,
 };
 
 export const Desabilitado: Story = {

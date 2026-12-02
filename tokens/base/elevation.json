@@ -14,7 +14,7 @@
   "sys": {
     "elevation": {
       "level0": {
-        "$value": "0 0 0 0 {ref.elevation.shadow-key}, 0 0 0 0 {ref.elevation.shadow-ambient}"
+        "$value": "0 0px 0px 0 {ref.elevation.shadow-key}, 0 0px 0px 0px {ref.elevation.shadow-ambient}"
       },
       "level1": {
         "$value": "0 1px 2px 0 {ref.elevation.shadow-key}, 0 1px 3px 1px {ref.elevation.shadow-ambient}"
@@ -27,6 +27,9 @@
       },
       "level4": {
         "$value": "0 2px 3px 0 {ref.elevation.shadow-key}, 0 6px 10px 4px {ref.elevation.shadow-ambient}"
+      },
+      "level5": {
+        "$value": "0 4px 4px 0 {ref.elevation.shadow-key}, 0 8px 12px 6px {ref.elevation.shadow-ambient}"
       }
     }
   }

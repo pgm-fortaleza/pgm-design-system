@@ -1,118 +1,199 @@
-.iconButton {
-  --icon-button-container: transparent;
-  --icon-button-content: var(--pgm-sys-color-on-surface-variant);
-  --icon-button-outline: transparent;
-  --icon-button-state-layer: 0;
+@layer pgm.components {
+  .iconButton {
+    --_container: transparent;
+    --_content: var(--pgm-sys-color-on-surface-variant);
+    --_outline: transparent;
+    --_outline-width: 0px;
+    --_state-layer: 0;
 
-  position: relative;
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: var(--icon-button-size);
-  height: var(--icon-button-size);
-  padding: 0;
-  border: var(--icon-button-outline-width, 0) solid var(--icon-button-outline);
-  border-radius: var(--pgm-sys-shape-corner-full);
-  background: var(--icon-button-container);
-  color: var(--icon-button-content);
-  cursor: pointer;
-  isolation: isolate;
-  transition: border-radius 150ms ease;
-  -webkit-tap-highlight-color: transparent;
-}
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--pgm-icon-button-width, calc(2 * var(--_hpad) + var(--_icon)));
+    height: var(--pgm-icon-button-height, calc(2 * (var(--_vpad) + 2px * var(--pgm-density, 0)) + var(--_icon)));
+    padding: 0;
+    border: var(--pgm-icon-button-outline-width, var(--_outline-width)) solid var(--pgm-icon-button-outline-color, var(--_outline));
+    border-radius: var(--pgm-icon-button-shape, var(--_radius));
+    background: var(--pgm-icon-button-container-color, var(--_container));
+    color: var(--pgm-icon-button-icon-color, var(--_content));
+    cursor: pointer;
+    isolation: isolate;
+    transition: border-radius var(--pgm-sys-motion-expressive-fast-spatial-duration) var(--pgm-sys-motion-expressive-fast-spatial-easing);
+    -webkit-tap-highlight-color: transparent;
+  }
 
-.iconButton::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: currentColor;
-  opacity: var(--icon-button-state-layer);
-  transition: opacity 150ms ease;
-  pointer-events: none;
-}
+  .iconButton::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: currentColor;
+    opacity: var(--_state-layer);
+    transition: opacity var(--pgm-sys-motion-expressive-fast-effects-duration) var(--pgm-sys-motion-expressive-fast-effects-easing);
+    pointer-events: none;
+  }
 
-.iconButton:hover:not(:disabled) {
-  --icon-button-state-layer: 0.08;
-}
+  .iconButton:hover:not(:disabled, [aria-disabled="true"]) {
+    --_state-layer: var(--pgm-sys-state-hover-opacity);
+  }
 
-.iconButton:focus-visible {
-  --icon-button-state-layer: 0.1;
-  outline: 3px solid var(--pgm-sys-color-secondary);
-  outline-offset: 2px;
-}
+  .iconButton:focus-visible {
+    --_state-layer: var(--pgm-sys-state-focus-opacity);
+    outline: 3px solid var(--pgm-sys-color-secondary);
+    outline-offset: 2px;
+  }
 
-.iconButton:active:not(:disabled) {
-  --icon-button-state-layer: 0.1;
-  border-radius: var(--icon-button-pressed-radius);
-}
+  .iconButton:active:not(:disabled, [aria-disabled="true"]) {
+    --_state-layer: var(--pgm-sys-state-pressed-opacity);
+    border-radius: var(--pgm-icon-button-pressed-shape, var(--_pressed-radius));
+  }
 
-.iconButton:disabled {
-  border-color: color-mix(in srgb, var(--pgm-sys-color-on-surface) 12%, transparent);
-  background: color-mix(in srgb, var(--pgm-sys-color-on-surface) 12%, transparent);
-  color: color-mix(in srgb, var(--pgm-sys-color-on-surface) 38%, transparent);
-  cursor: not-allowed;
-}
+  .iconButton:disabled,
+  .iconButton[aria-disabled="true"] {
+    border-color: color-mix(in srgb, var(--pgm-sys-color-on-surface) calc(var(--pgm-sys-state-disabled-outline-opacity) * 100%), transparent);
+    background: color-mix(in srgb, var(--pgm-sys-color-on-surface) calc(var(--pgm-sys-state-disabled-container-opacity) * 100%), transparent);
+    color: color-mix(in srgb, var(--pgm-sys-color-on-surface) calc(var(--pgm-sys-state-disabled-opacity) * 100%), transparent);
+    cursor: not-allowed;
+  }
 
-.standard:disabled,
-.outlined:disabled {
-  background: transparent;
-}
+  .standard:disabled,
+  .standard[aria-disabled="true"],
+  .outlined:disabled,
+  .outlined[aria-disabled="true"] {
+    background: transparent;
+  }
 
-.filled {
-  --icon-button-container: var(--pgm-sys-color-primary);
-  --icon-button-content: var(--pgm-sys-color-on-primary);
-}
+  .filled {
+    --_container: var(--pgm-sys-color-primary);
+    --_content: var(--pgm-sys-color-on-primary);
+  }
 
-.tonal {
-  --icon-button-container: var(--pgm-sys-color-secondary-container);
-  --icon-button-content: var(--pgm-sys-color-on-secondary-container);
-}
+  .tonal {
+    --_container: var(--pgm-sys-color-secondary-container);
+    --_content: var(--pgm-sys-color-on-secondary-container);
+  }
 
-.outlined {
-  --icon-button-outline: var(--pgm-sys-color-outline-variant);
-  --icon-button-outline-width: 1px;
-}
+  .outlined {
+    --_outline: var(--pgm-sys-color-outline-variant);
+    --_outline-width: var(--_outline-size);
+  }
 
-.small {
-  --icon-button-size: 40px;
-  --icon-button-icon: 24px;
-  --icon-button-pressed-radius: var(--pgm-sys-shape-corner-small);
-}
+  .filled.unselected {
+    --_container: var(--pgm-sys-color-surface-container);
+    --_content: var(--pgm-sys-color-on-surface-variant);
+  }
 
-.medium {
-  --icon-button-size: 56px;
-  --icon-button-icon: 24px;
-  --icon-button-pressed-radius: var(--pgm-sys-shape-corner-medium);
-}
+  .tonal.selected {
+    --_container: var(--pgm-sys-color-secondary);
+    --_content: var(--pgm-sys-color-on-secondary);
+  }
 
-.large {
-  --icon-button-size: 96px;
-  --icon-button-icon: 32px;
-  --icon-button-pressed-radius: var(--pgm-sys-shape-corner-large);
-}
+  .outlined.selected {
+    --_container: var(--pgm-sys-color-inverse-surface);
+    --_content: var(--pgm-sys-color-inverse-on-surface);
+    --_outline-width: 0px;
+  }
 
-.icon {
-  display: inline-flex;
-  font-size: var(--icon-button-icon);
-  line-height: 1;
+  .standard.selected {
+    --_content: var(--pgm-sys-color-primary);
+  }
+
+  .extraSmall {
+    --_vpad: 6px;
+    --_hpad: 6px;
+    --_icon: 20px;
+    --_outline-size: 1px;
+    --_square-radius: var(--pgm-sys-shape-corner-medium);
+    --_pressed-radius: var(--pgm-sys-shape-corner-small);
+  }
+
+  .small {
+    --_vpad: 8px;
+    --_hpad: 8px;
+    --_icon: 24px;
+    --_outline-size: 1px;
+    --_square-radius: var(--pgm-sys-shape-corner-medium);
+    --_pressed-radius: var(--pgm-sys-shape-corner-small);
+  }
+
+  .medium {
+    --_vpad: 16px;
+    --_hpad: 16px;
+    --_icon: 24px;
+    --_outline-size: 1px;
+    --_square-radius: var(--pgm-sys-shape-corner-large);
+    --_pressed-radius: var(--pgm-sys-shape-corner-medium);
+  }
+
+  .large {
+    --_vpad: 32px;
+    --_hpad: 32px;
+    --_icon: 32px;
+    --_outline-size: 2px;
+    --_square-radius: var(--pgm-sys-shape-corner-extra-large);
+    --_pressed-radius: var(--pgm-sys-shape-corner-large);
+  }
+
+  .extraLarge {
+    --_vpad: 48px;
+    --_hpad: 48px;
+    --_icon: 40px;
+    --_outline-size: 3px;
+    --_square-radius: var(--pgm-sys-shape-corner-extra-large);
+    --_pressed-radius: var(--pgm-sys-shape-corner-large);
+  }
+
+  .extraSmall.narrow { --_hpad: 4px; }
+  .small.narrow { --_hpad: 4px; }
+  .medium.narrow { --_hpad: 12px; }
+  .large.narrow { --_hpad: 16px; }
+  .extraLarge.narrow { --_hpad: 32px; }
+  .extraSmall.wide { --_hpad: 10px; }
+  .small.wide { --_hpad: 14px; }
+  .medium.wide { --_hpad: 24px; }
+  .large.wide { --_hpad: 48px; }
+  .extraLarge.wide { --_hpad: 72px; }
+
+  .round {
+    --_radius: var(--pgm-sys-shape-corner-full);
+  }
+
+  .square {
+    --_radius: var(--_square-radius);
+  }
+
+  .round.selected {
+    --_radius: var(--_square-radius);
+  }
+
+  .square.selected {
+    --_radius: var(--pgm-sys-shape-corner-full);
+  }
+
+  .icon {
+    display: inline-flex;
+    font-size: var(--pgm-icon-button-icon-size, var(--_icon));
+    line-height: 1;
+  }
+
+
+  .visuallyHidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    border: 0;
+    white-space: nowrap;
+  }
 }
 
 .icon > * {
   font-size: inherit;
-}
-
-.visuallyHidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  border: 0;
-  white-space: nowrap;
 }

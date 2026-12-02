@@ -84,7 +84,7 @@ export const ComIcone: Story = {
   name: "Com ícone",
   args: {
     title: "Sessão expirada",
-    icon: <span className="material-symbols-sharp">schedule</span>,
+    icon: <span className="material-symbols-rounded">schedule</span>,
     closeLabel: undefined,
     dismissible: false,
   },

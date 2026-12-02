@@ -4,28 +4,32 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 # PGM Design System
 
-Cores, tipografia, cantos, espaçamentos e componentes no padrão Material Design 3, compartilhados entre o **Portal PGM**, o **Ágilis Processos** e o **Ágilis Dívida**.
+Cores, tipografia, cantos, espaçamentos e componentes no padrão Material Design 3, compartilhados entre o **Portal PGM**, o **Portal Admin**, o **Ágilis Processos** e o **Ágilis Dívida**. Os valores vêm dos arquivos de tokens do Figma do time de design.
 
 ## Como usar este Storybook
 
-- **Tema** e **Modo**, na barra de ferramentas, trocam o produto (Portal, Processos, Dívida) e o modo claro/escuro em todas as páginas. O Portal só tem o modo claro.
+- **Tema** e **Modo**, na barra de ferramentas, trocam o produto (Portal, Admin, Processos, Dívida) e o modo claro/escuro em todas as páginas.
+- **Tipografia** alterna entre Baseline e Emphasized, **Texto** amplia o texto para 130%, 150% ou 200% e **Densidade** compacta os componentes.
 - Em **Componentes**, a aba **Controls** altera as propriedades do componente em tempo real e a aba **Accessibility** mostra o relatório de acessibilidade (axe, WCAG 2.1 AA).
 - Em **Fundações**, as páginas leem os tokens gerados pelo build; elas mudam sozinhas quando um token muda.
 
 ## Temas
 
-- **Portal PGM**: `tokens/css/portal.css`, modo claro, em uso nas telas novas do Portal.
-- **Ágilis Processos**: `tokens/css/processos.css`, modos claro e escuro, provisório.
-- **Ágilis Dívida**: `tokens/css/divida.css`, modos claro e escuro, provisório.
+- **Portal PGM**: `tokens/css/portal.css`, Portal aberto ao cidadão. Montserrat.
+- **Portal Admin**: `tokens/css/admin.css`, área administrativa do Portal. Montserrat.
+- **Ágilis Processos**: `tokens/css/processos.css`. Lora e Roboto.
+- **Ágilis Dívida**: `tokens/css/divida.css`. Lora e Roboto.
 
-Todos os temas têm os mesmos papéis (`primary`, `on-primary`, `surface-container`, `info`, `success`, `warning`...). Um componente escrito com `var(--pgm-sys-color-primary)` funciona em qualquer produto.
+Todos têm modo claro e escuro (`data-pgm-mode="dark"` no `<html>`). Para usar mais de um tema na mesma página, importe `themes.css` e marque o contêiner com `data-pgm-theme`.
+
+Todos os temas têm os mesmos papéis (`primary`, `on-primary`, `surface-container`, `info`, `success`, `warning`, `chart-*`...). Um componente escrito com `var(--pgm-sys-color-primary)` funciona em qualquer produto.
 
 ## Instalar
 
 Não há registry npm. Cada sistema instala uma versão fixa direto do repositório:
 
 ```sh
-npm i github:pgm-fortaleza/pgm-design-system#v0.1.0
+npm i github:pgm-fortaleza/pgm-design-system#v0.2.0
 ```
 
 ```js
@@ -37,6 +41,22 @@ import "@pgm/design-system/ui/style.css";
 ```tsx
 import { Button, StatusTag, Table } from "@pgm/design-system/ui";
 ```
+
+Fontes (Google Fonts): Montserrat; Lora, Roboto, Roboto Serif e Google Sans Flex nos Ágilis; ícones Material Symbols Rounded com a classe `material-symbols-rounded`.
+
+## Personalizar
+
+Os estilos dos componentes ficam na camada `@layer pgm.components`. Qualquer CSS da aplicação fora de camadas vence sem `!important`. Para mudar só uma parte, use as variáveis públicas do componente, como `--pgm-button-container-color` ou `--pgm-icon-button-shape`, listadas na página de cada componente.
+
+Atributos no `<html>` ou num contêiner:
+
+| Atributo | Valores | Efeito |
+|---|---|---|
+| `data-pgm-theme` | `portal`, `admin`, `processos`, `divida` | Cores e fontes do produto |
+| `data-pgm-mode` | `dark` | Modo escuro |
+| `data-pgm-typeface` | `emphasized` | Estilo Emphasized |
+| `data-pgm-text-scale` | `130`, `150`, `200` | Texto e ícones ampliados |
+| `data-pgm-density` | `-1`, `-2` | Componentes mais compactos |
 
 ## Rodar localmente
 

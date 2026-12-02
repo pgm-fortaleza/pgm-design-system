@@ -1,18 +1,25 @@
-import { forwardRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { forwardRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type MouseEvent, type ReactNode } from "react";
+import { Tooltip, type TooltipPlacement } from "../Tooltip";
 import style from "./Button.module.css";
 
 export type ButtonVariant = "filled" | "tonal" | "outlined" | "text" | "elevated";
-export type ButtonSize = "small" | "medium" | "large";
+export type ButtonSize = "extra-small" | "small" | "medium" | "large" | "extra-large";
 export type ButtonShape = "round" | "square";
+export type ButtonDensity = 0 | -1 | -2;
 
 interface BaseProps {
   variant?: ButtonVariant;
   size?: ButtonSize;
   shape?: ButtonShape;
+  density?: ButtonDensity;
   icon?: ReactNode;
   trailingIcon?: ReactNode;
   fullWidth?: boolean;
   disabled?: boolean;
+  softDisabled?: boolean;
+  selected?: boolean;
+  tooltip?: ReactNode;
+  tooltipPlacement?: TooltipPlacement;
   className?: string;
 }
 
@@ -34,9 +41,11 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const sizes: Record<ButtonSize, string> = {
+  "extra-small": style.extraSmall,
   small: style.small,
   medium: style.medium,
   large: style.large,
+  "extra-large": style.extraLarge,
 };
 
 export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(function Button(props, ref) {
@@ -44,10 +53,15 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
     variant = "filled",
     size = "small",
     shape = "round",
+    density,
     icon,
     trailingIcon,
     fullWidth = false,
     disabled = false,
+    softDisabled = false,
+    selected,
+    tooltip,
+    tooltipPlacement = "top",
     className,
     children,
     "aria-label": ariaLabel,
@@ -55,12 +69,15 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
   } = props;
 
   const iconOnly = children === undefined;
+  const toggle = selected !== undefined && variant !== "text";
+  const inactive = disabled || softDisabled;
 
   const classes = [
     style.button,
     variants[variant],
     sizes[size],
     shape === "square" ? style.square : style.round,
+    toggle ? (selected ? style.selected : style.unselected) : undefined,
     iconOnly ? style.iconOnly : undefined,
     fullWidth ? style.fullWidth : undefined,
     className,
@@ -84,35 +101,53 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
     </>
   );
 
+  const common = {
+    "aria-label": iconOnly ? undefined : ariaLabel,
+    "aria-pressed": toggle ? selected : undefined,
+    "data-pgm-density": density === undefined ? undefined : String(density),
+    className: classes,
+  };
+
+  let element: ReactNode;
+
   if ("href" in rest && rest.href !== undefined) {
     const { href, onClick, ...anchor } = rest as AsLink;
-    return (
+    element = (
       <a
         {...anchor}
-        aria-label={iconOnly ? undefined : ariaLabel}
+        {...common}
         ref={ref as React.Ref<HTMLAnchorElement>}
-        className={classes}
-        href={disabled ? undefined : href}
-        aria-disabled={disabled || undefined}
+        href={inactive ? undefined : href}
+        role={inactive ? "link" : anchor.role}
+        aria-disabled={inactive || undefined}
         tabIndex={disabled ? -1 : anchor.tabIndex}
-        onClick={disabled ? (event) => event.preventDefault() : onClick}
+        onClick={inactive ? (event: MouseEvent<HTMLAnchorElement>) => event.preventDefault() : onClick}
       >
         {content}
       </a>
     );
+  } else {
+    const { type = "button", onClick, ...button } = rest as AsButton;
+    element = (
+      <button
+        {...button}
+        {...common}
+        ref={ref as React.Ref<HTMLButtonElement>}
+        type={type}
+        disabled={disabled}
+        aria-disabled={softDisabled || undefined}
+        onClick={softDisabled ? (event: MouseEvent<HTMLButtonElement>) => event.preventDefault() : onClick}
+      >
+        {content}
+      </button>
+    );
   }
 
-  const { type = "button", ...button } = rest as AsButton;
+  if (tooltip === undefined || tooltip === null || tooltip === false) return element;
+
   return (
-    <button
-      {...button}
-      aria-label={iconOnly ? undefined : ariaLabel}
-      ref={ref as React.Ref<HTMLButtonElement>}
-      type={type}
-      className={classes}
-      disabled={disabled}
-    >
-      {content}
-    </button>
+    <Tooltip text={tooltip} placement={tooltipPlacement} describes={!(iconOnly && tooltip === ariaLabel)}>
+      {element as React.ReactElement}
+    </Tooltip>
   );
 });

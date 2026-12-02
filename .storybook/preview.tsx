@@ -4,18 +4,25 @@ import "../dist/tokens/css/base.css";
 import "../dist/tokens/css/themes.css";
 import "./preview.css";
 
-document.documentElement.setAttribute("data-pgm-theme", "portal");
-document.documentElement.setAttribute("data-pgm-mode", "light");
+const root = document.documentElement;
+root.setAttribute("data-pgm-theme", "portal");
+root.setAttribute("data-pgm-mode", "light");
+
+const setOptional = (name: string, value: string | undefined, fallback: string) => {
+  if (!value || value === fallback) root.removeAttribute(name);
+  else root.setAttribute(name, value);
+};
 
 const withTheme: Decorator = (Story, context) => {
-  const theme = context.globals.theme ?? "portal";
-  const mode = theme === "portal" ? "light" : context.globals.mode ?? "light";
+  const { theme = "portal", mode = "light", typeface = "baseline", scale = "100", density = "0" } = context.globals;
 
   useEffect(() => {
-    const root = document.documentElement;
     root.setAttribute("data-pgm-theme", theme);
     root.setAttribute("data-pgm-mode", mode);
-  }, [theme, mode]);
+    setOptional("data-pgm-typeface", typeface, "baseline");
+    setOptional("data-pgm-text-scale", scale, "100");
+    setOptional("data-pgm-density", density, "0");
+  }, [theme, mode, typeface, scale, density]);
 
   return <Story />;
 };
@@ -30,6 +37,7 @@ const preview: Preview = {
         icon: "paintbrush",
         items: [
           { value: "portal", title: "Portal PGM" },
+          { value: "admin", title: "Portal Admin" },
           { value: "processos", title: "Ágilis Processos" },
           { value: "divida", title: "Ágilis Dívida" },
         ],
@@ -37,7 +45,7 @@ const preview: Preview = {
       },
     },
     mode: {
-      description: "Modo claro ou escuro (o Portal só tem o claro)",
+      description: "Modo claro ou escuro",
       toolbar: {
         title: "Modo",
         icon: "mirror",
@@ -48,14 +56,55 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
+    typeface: {
+      description: "Estilo tipográfico",
+      toolbar: {
+        title: "Tipografia",
+        icon: "paragraph",
+        items: [
+          { value: "baseline", title: "Baseline" },
+          { value: "emphasized", title: "Emphasized" },
+        ],
+        dynamicTitle: true,
+      },
+    },
+    scale: {
+      description: "Tamanho do texto",
+      toolbar: {
+        title: "Texto",
+        icon: "zoom",
+        items: [
+          { value: "100", title: "Texto 100%" },
+          { value: "130", title: "Texto 130%" },
+          { value: "150", title: "Texto 150%" },
+          { value: "200", title: "Texto 200%" },
+        ],
+        dynamicTitle: true,
+      },
+    },
+    density: {
+      description: "Densidade dos componentes",
+      toolbar: {
+        title: "Densidade",
+        icon: "component",
+        items: [
+          { value: "0", title: "Densidade 0" },
+          { value: "-1", title: "Densidade -1" },
+          { value: "-2", title: "Densidade -2" },
+        ],
+        dynamicTitle: true,
+      },
+    },
   },
-  initialGlobals: { theme: "portal", mode: "light" },
+  initialGlobals: { theme: "portal", mode: "light", typeface: "baseline", scale: "100", density: "0" },
   parameters: {
     layout: "padded",
     controls: { expanded: true, sort: "requiredFirst" },
     a11y: { test: "todo" },
     options: {
-      storySort: { order: ["Introdução", "Fundações", ["Cores", "Tipografia", "Forma e espaço", "Ícones"], "Componentes"] },
+      storySort: {
+        order: ["Introdução", "Fundações", ["Cores", "Tipografia", "Ícones", "Forma e espaço", "Estados e movimento"], "Componentes"],
+      },
     },
   },
 };

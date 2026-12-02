@@ -14,6 +14,7 @@ const PORTAL_ICONS = [
 ];
 
 const SIZES = [20, 24, 40, 48];
+const ROLES = ["display", "headline", "title", "body", "label"].flatMap((role) => ["large", "medium", "small"].map((size) => `${role}-${size}`));
 
 interface IconProps {
   name: string;
@@ -25,7 +26,7 @@ function Icon({ name, size, filled }: IconProps) {
   return (
     <span
       aria-hidden="true"
-      className="material-symbols-sharp"
+      className="material-symbols-rounded"
       style={{ fontSize: size, fontVariationSettings: `"FILL" ${filled ? 1 : 0}, "opsz" ${Math.min(Math.max(size, 20), 48)}` }}
     >
       {name}
@@ -37,17 +38,55 @@ function Icons({ size, filled }: { size: number; filled: boolean }) {
   return (
     <div className={style.page}>
       <section className={style.section}>
-        <h2 className={style.heading}>Material Symbols Sharp</h2>
+        <h2 className={style.heading}>Material Symbols Rounded</h2>
         <p className={style.lead}>
-          Fonte de ícones usada nos três produtos. O ícone é o nome em texto dentro de um elemento com a classe{" "}
-          <code>material-symbols-sharp</code>; o preenchimento e o tamanho óptico mudam por{" "}
+          Fonte de ícones usada em todos os sistemas. O ícone é o nome em texto dentro de um elemento com a classe{" "}
+          <code>material-symbols-rounded</code>; o preenchimento e o tamanho óptico mudam por{" "}
           <code>font-variation-settings</code>. Ícone decorativo leva <code>aria-hidden="true"</code>; ícone sozinho
           num botão exige <code>aria-label</code> no botão.
         </p>
-        <pre className={style.code}>{`<span class="material-symbols-sharp" aria-hidden="true">search</span>`}</pre>
+        <pre className={style.code}>{`<span class="material-symbols-rounded" aria-hidden="true">search</span>`}</pre>
       </section>
       <section className={style.section}>
-        <h2 className={style.heading}>Tamanhos</h2>
+        <h2 className={style.heading}>Tamanho pelo papel tipográfico</h2>
+        <p className={style.lead}>
+          O ícone ao lado de um texto usa a altura de linha do papel desse texto e o peso indicado para ele. Use{" "}
+          <code>--pgm-sys-icon-&lt;papel&gt;-size</code>, <code>-weight</code> (contorno) e <code>-weight-filled</code>{" "}
+          (preenchido). Os tamanhos acompanham a ampliação do texto.
+        </p>
+        <table className={style.table}>
+          <thead>
+            <tr>
+              <th>Exemplo</th>
+              <th>Token</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ROLES.map((role) => (
+              <tr key={role}>
+                <td>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 8, font: `var(--pgm-sys-typescale-${role}-weight) var(--pgm-sys-typescale-${role}-size) / var(--pgm-sys-typescale-${role}-line-height) var(--pgm-sys-typescale-${role}-font)` }}>
+                    <span
+                      aria-hidden="true"
+                      className="material-symbols-rounded"
+                      style={{
+                        fontSize: `var(--pgm-sys-icon-${role}-size)`,
+                        fontVariationSettings: `"FILL" ${filled ? 1 : 0}, "wght" var(--pgm-sys-icon-${role}-${filled ? "weight-filled" : "weight"})`,
+                      }}
+                    >
+                      search
+                    </span>
+                    {role}
+                  </span>
+                </td>
+                <td className={style.code}>--pgm-sys-icon-{role}-*</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+      <section className={style.section}>
+        <h2 className={style.heading}>Tamanhos fixos</h2>
         <div className={style.row}>
           {SIZES.map((value) => (
             <div key={value} className={style.icon}>

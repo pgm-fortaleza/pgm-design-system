@@ -1,57 +1,204 @@
 {
   "sys": {
-    "spacing": {
+    "space": {
       "0": {
         "$type": "dimension",
         "$value": "0px"
       },
-      "1": {
+      "25": {
+        "$type": "dimension",
+        "$value": "2px"
+      },
+      "50": {
         "$type": "dimension",
         "$value": "4px"
       },
-      "2": {
+      "75": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "100": {
         "$type": "dimension",
         "$value": "8px"
       },
-      "3": {
+      "125": {
+        "$type": "dimension",
+        "$value": "10px"
+      },
+      "150": {
         "$type": "dimension",
         "$value": "12px"
       },
-      "4": {
+      "175": {
+        "$type": "dimension",
+        "$value": "14px"
+      },
+      "200": {
         "$type": "dimension",
         "$value": "16px"
       },
-      "5": {
+      "225": {
+        "$type": "dimension",
+        "$value": "18px"
+      },
+      "250": {
         "$type": "dimension",
         "$value": "20px"
       },
-      "6": {
+      "275": {
+        "$type": "dimension",
+        "$value": "22px"
+      },
+      "300": {
         "$type": "dimension",
         "$value": "24px"
       },
-      "8": {
+      "325": {
+        "$type": "dimension",
+        "$value": "26px"
+      },
+      "350": {
+        "$type": "dimension",
+        "$value": "28px"
+      },
+      "375": {
+        "$type": "dimension",
+        "$value": "30px"
+      },
+      "400": {
         "$type": "dimension",
         "$value": "32px"
       },
-      "10": {
+      "450": {
+        "$type": "dimension",
+        "$value": "36px"
+      },
+      "500": {
         "$type": "dimension",
         "$value": "40px"
       },
-      "12": {
+      "525": {
+        "$type": "dimension",
+        "$value": "42px"
+      },
+      "550": {
+        "$type": "dimension",
+        "$value": "44px"
+      },
+      "575": {
+        "$type": "dimension",
+        "$value": "46px"
+      },
+      "600": {
         "$type": "dimension",
         "$value": "48px"
       },
-      "14": {
+      "650": {
+        "$type": "dimension",
+        "$value": "52px"
+      },
+      "700": {
         "$type": "dimension",
         "$value": "56px"
       },
-      "16": {
+      "750": {
+        "$type": "dimension",
+        "$value": "60px"
+      },
+      "800": {
         "$type": "dimension",
         "$value": "64px"
       },
-      "20": {
+      "850": {
+        "$type": "dimension",
+        "$value": "68px"
+      },
+      "900": {
+        "$type": "dimension",
+        "$value": "72px"
+      },
+      "1000": {
         "$type": "dimension",
         "$value": "80px"
+      },
+      "1100": {
+        "$type": "dimension",
+        "$value": "88px"
+      },
+      "1150": {
+        "$type": "dimension",
+        "$value": "92px"
+      },
+      "1200": {
+        "$type": "dimension",
+        "$value": "96px"
+      }
+    },
+    "spacing": {
+      "0": {
+        "$type": "dimension",
+        "$value": "{sys.space.0}",
+        "$description": "Obsoleto: use --pgm-sys-space-0."
+      },
+      "1": {
+        "$type": "dimension",
+        "$value": "{sys.space.50}",
+        "$description": "Obsoleto: use --pgm-sys-space-50."
+      },
+      "2": {
+        "$type": "dimension",
+        "$value": "{sys.space.100}",
+        "$description": "Obsoleto: use --pgm-sys-space-100."
+      },
+      "3": {
+        "$type": "dimension",
+        "$value": "{sys.space.150}",
+        "$description": "Obsoleto: use --pgm-sys-space-150."
+      },
+      "4": {
+        "$type": "dimension",
+        "$value": "{sys.space.200}",
+        "$description": "Obsoleto: use --pgm-sys-space-200."
+      },
+      "5": {
+        "$type": "dimension",
+        "$value": "{sys.space.250}",
+        "$description": "Obsoleto: use --pgm-sys-space-250."
+      },
+      "6": {
+        "$type": "dimension",
+        "$value": "{sys.space.300}",
+        "$description": "Obsoleto: use --pgm-sys-space-300."
+      },
+      "8": {
+        "$type": "dimension",
+        "$value": "{sys.space.400}",
+        "$description": "Obsoleto: use --pgm-sys-space-400."
+      },
+      "10": {
+        "$type": "dimension",
+        "$value": "{sys.space.500}",
+        "$description": "Obsoleto: use --pgm-sys-space-500."
+      },
+      "12": {
+        "$type": "dimension",
+        "$value": "{sys.space.600}",
+        "$description": "Obsoleto: use --pgm-sys-space-600."
+      },
+      "14": {
+        "$type": "dimension",
+        "$value": "{sys.space.700}",
+        "$description": "Obsoleto: use --pgm-sys-space-700."
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": "{sys.space.800}",
+        "$description": "Obsoleto: use --pgm-sys-space-800."
+      },
+      "20": {
+        "$type": "dimension",
+        "$value": "{sys.space.1000}",
+        "$description": "Obsoleto: use --pgm-sys-space-1000."
       }
     }
   }
