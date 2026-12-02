@@ -4,13 +4,13 @@ import { fn } from "storybook/test";
 import { Pill } from "./Pill";
 
 const meta: Meta<typeof Pill> = {
-  title: "Componentes/Pill",
+  title: "Componentes/Pill (obsoleto)",
   component: Pill,
   parameters: {
     docs: {
       description: {
         component:
-          "Filtro que liga e desliga (chip de filtro MD3). É um `<button>` com `aria-pressed`; selecionado, mostra o ícone de confirmação.",
+          "Nome antigo do `Chip variant=\"filter\"`, mantido para não quebrar quem já usa. Em código novo, use o `Chip`. Continua sendo um `<button>` com `aria-pressed` que mostra o check quando selecionado.",
       },
     },
   },

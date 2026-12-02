@@ -1,0 +1,140 @@
+@layer pgm.components {
+  .root {
+    --_accent: var(--pgm-checkbox-selected-container-color, var(--pgm-sys-color-primary));
+    --_on-accent: var(--pgm-checkbox-selected-icon-color, var(--pgm-sys-color-on-primary));
+    --_outline: var(--pgm-checkbox-outline-color, var(--pgm-sys-color-on-surface-variant));
+    --_state-layer: 0;
+    --_state-color: var(--pgm-sys-color-on-surface);
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pgm-sys-space-25);
+    color: var(--pgm-sys-color-on-surface);
+    font-family: var(--pgm-sys-typescale-label-large-font);
+    font-size: var(--pgm-sys-typescale-label-large-size);
+    font-weight: var(--pgm-sys-typescale-label-large-weight);
+    line-height: var(--pgm-sys-typescale-label-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-label-large-tracking);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .error {
+    --_accent: var(--pgm-sys-color-error);
+    --_on-accent: var(--pgm-sys-color-on-error);
+    --_outline: var(--pgm-sys-color-error);
+    --_state-color: var(--pgm-sys-color-error);
+  }
+
+  .control {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: calc(40px + 4px * var(--pgm-density, 0));
+    height: calc(40px + 4px * var(--pgm-density, 0));
+    margin: var(--pgm-sys-space-50);
+    border-radius: var(--pgm-sys-shape-corner-full);
+  }
+
+  .control::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--_state-color);
+    opacity: var(--_state-layer);
+    transition: opacity var(--pgm-sys-motion-expressive-fast-effects-duration) var(--pgm-sys-motion-expressive-fast-effects-easing);
+    pointer-events: none;
+  }
+
+  .control:has(.input:is(:checked, :indeterminate)) {
+    --_state-color: var(--_accent);
+  }
+
+  .root:hover:not(.disabled) {
+    --_state-layer: var(--pgm-sys-state-hover-opacity);
+  }
+
+  .root:active:not(.disabled) {
+    --_state-layer: var(--pgm-sys-state-pressed-opacity);
+  }
+
+  .control:has(.input:focus-visible) {
+    --_state-layer: var(--pgm-sys-state-focus-opacity);
+    outline: 3px solid var(--pgm-sys-color-secondary);
+    outline-offset: -2px;
+  }
+
+  .input {
+    position: relative;
+    box-sizing: border-box;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border: 2px solid var(--_outline);
+    border-radius: 2px;
+    background: transparent;
+    appearance: none;
+    cursor: inherit;
+    outline: none;
+    transition: background-color var(--pgm-sys-motion-expressive-fast-effects-duration) var(--pgm-sys-motion-expressive-fast-effects-easing);
+  }
+
+  .input:is(:checked, :indeterminate) {
+    border-color: var(--_accent);
+    background: var(--_accent);
+  }
+
+  .mark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18px;
+    height: 18px;
+    transform: translate(-50%, -50%);
+    fill: var(--_on-accent);
+    pointer-events: none;
+  }
+
+  .check,
+  .dash {
+    opacity: 0;
+  }
+
+  .input:checked:not(:indeterminate) + .mark .check,
+  .input:indeterminate + .mark .dash {
+    opacity: 1;
+  }
+
+  .disabled {
+    color: color-mix(in srgb, var(--pgm-sys-color-on-surface) calc(var(--pgm-sys-state-disabled-opacity) * 100%), transparent);
+    cursor: not-allowed;
+  }
+
+  .disabled .input {
+    border-color: color-mix(in srgb, var(--pgm-sys-color-on-surface) calc(var(--pgm-sys-state-disabled-opacity) * 100%), transparent);
+  }
+
+  .disabled .input:is(:checked, :indeterminate) {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--pgm-sys-color-on-surface) calc(var(--pgm-sys-state-disabled-opacity) * 100%), transparent);
+  }
+
+  .disabled .mark {
+    fill: var(--pgm-sys-color-surface);
+  }
+
+  .label {
+    min-width: 0;
+    padding-inline-end: var(--pgm-sys-space-100);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .control::before,
+    .input {
+      transition: none;
+    }
+  }
+}
