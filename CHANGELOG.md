@@ -1,5 +1,13 @@
 # @pgm/design-system
 
+## 0.3.1
+
+### Patch Changes
+
+- Campo em foco mantém o contorno de foco com o ponteiro em cima.
+
+  - `TextField`, `Select`, `DatePicker` e `DateRangePicker`: o hover deixava o contorno na cor de hover (`on-surface`, ou `on-error-container` no erro) enquanto o campo estava em foco. Agora o foco vence o hover, como no MD3.
+
 ## 0.3.0
 
 ### Minor Changes
