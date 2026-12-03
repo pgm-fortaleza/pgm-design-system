@@ -174,7 +174,7 @@
     opacity: 1;
   }
 
-  .container:hover .outline {
+  .field:not(.focused, :has(.control:focus)) .container:hover .outline {
     --_outline: var(--pgm-sys-color-on-surface);
   }
 
@@ -190,7 +190,7 @@
     --_supporting: var(--pgm-sys-color-error);
   }
 
-  .error .container:hover .outline {
+  .error:not(.focused, :has(.control:focus)) .container:hover .outline {
     --_outline: var(--pgm-sys-color-on-error-container);
   }
 
