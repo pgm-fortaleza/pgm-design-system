@@ -1,0 +1,82 @@
+@layer pgm.components {
+  .shell {
+    --_top: var(--pgm-top-app-bar-height, 64px);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: var(--pgm-app-shell-min-height, 100dvh);
+    background: var(--pgm-app-shell-container-color, var(--pgm-sys-color-surface-container));
+    color: var(--pgm-sys-color-on-surface);
+  }
+
+  .withNavigation:not(.compact) {
+    grid-template-columns: var(--pgm-app-shell-navigation-width, 280px) minmax(0, 1fr);
+  }
+
+  .topBar {
+    --pgm-top-app-bar-container-color: var(--pgm-app-shell-container-color, var(--pgm-sys-color-surface-container));
+
+    position: sticky;
+    top: 0;
+    z-index: var(--pgm-app-shell-top-bar-z-index, 10);
+    grid-column: 1 / -1;
+  }
+
+  .navigation {
+    position: sticky;
+    top: var(--_top);
+    align-self: start;
+    box-sizing: border-box;
+    height: calc(var(--pgm-app-shell-min-height, 100dvh) - var(--_top));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .drawer {
+    --pgm-navigation-drawer-width: var(--pgm-app-shell-navigation-width, 280px);
+  }
+
+  .navigation .drawer {
+    width: 100%;
+    min-height: 100%;
+  }
+
+  .content {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--pgm-app-shell-content-padding, var(--pgm-sys-space-300) var(--pgm-sys-space-400) var(--pgm-sys-space-500));
+    background: var(--pgm-app-shell-content-color, var(--pgm-sys-color-surface));
+    outline: none;
+  }
+
+  .withNavigation:not(.compact) .content {
+    border-start-start-radius: var(--pgm-app-shell-content-shape, var(--pgm-sys-shape-corner-extra-large));
+  }
+
+  .compact .content {
+    padding: var(--pgm-app-shell-compact-content-padding, var(--pgm-sys-space-200));
+  }
+
+  .skip {
+    position: absolute;
+    top: var(--pgm-sys-space-100);
+    left: var(--pgm-sys-space-100);
+    z-index: 100;
+    padding: var(--pgm-sys-space-100) var(--pgm-sys-space-200);
+    border-radius: var(--pgm-sys-shape-corner-full);
+    background: var(--pgm-sys-color-inverse-surface);
+    color: var(--pgm-sys-color-inverse-on-surface);
+    font-family: var(--pgm-sys-typescale-label-large-font);
+    font-size: var(--pgm-sys-typescale-label-large-size);
+    font-weight: var(--pgm-sys-typescale-label-large-weight);
+    text-decoration: none;
+    transform: translateY(calc(-100% - var(--pgm-sys-space-200)));
+  }
+
+  .skip:focus-visible {
+    outline: 3px solid var(--pgm-sys-color-secondary);
+    outline-offset: 2px;
+    transform: none;
+  }
+}

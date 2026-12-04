@@ -12,6 +12,18 @@ type Case = [name: string, kind: Kind, build: (ref: Ref<never>) => ReactElement]
 const anchor = { current: document.createElement("button") };
 
 const CASES: Case[] = [
+  ["AppShell", "root", (ref) => <ui.AppShell ref={ref} compact={false} {...PROPS}>Conteúdo</ui.AppShell>],
+  ["AppShellMenuButton", "root", (ref) => <ui.AppShell compact navigation={<ui.NavigationDrawerItem href="/">Início</ui.NavigationDrawerItem>} topBar={<ui.AppShellMenuButton ref={ref} {...PROPS} />}>Conteúdo</ui.AppShell>],
+  ["Card", "root", (ref) => <ui.Card ref={ref} {...PROPS}>Conteúdo</ui.Card>],
+  ["CardHeader", "root", (ref) => <ui.CardHeader ref={ref} title="Dados" {...PROPS} />],
+  ["CardActions", "root", (ref) => <ui.CardActions ref={ref} {...PROPS} />],
+  ["DescriptionList", "root", (ref) => <ui.DescriptionList ref={ref} items={[{ label: "Exercício", value: "2026" }]} {...PROPS} />],
+  ["FAB", "root", (ref) => <ui.FAB ref={ref} icon="add" label="Novo" extended {...PROPS} />],
+  ["FormGrid", "root", (ref) => <ui.FormGrid ref={ref} {...PROPS} />],
+  ["FormGridItem", "root", (ref) => <ui.FormGrid><ui.FormGridItem ref={ref} span={6} {...PROPS} /></ui.FormGrid>],
+  ["FormSection", "root", (ref) => <ui.FormSection ref={ref} title="Endereço" {...PROPS} />],
+  ["List", "root", (ref) => <ui.List ref={ref} {...PROPS}><ui.ListItem>Item</ui.ListItem></ui.List>],
+  ["ListItem", "root", (ref) => <ui.List><ui.ListItem ref={ref} {...PROPS}>Item</ui.ListItem></ui.List>],
   ["Avatar", "root", (ref) => <ui.Avatar ref={ref} name="Maria da Silva" {...PROPS} />],
   ["Badge", "root", (ref) => <ui.Badge ref={ref} count={3} {...PROPS} />],
   ["BottomSheet", "root", (ref) => <ui.BottomSheet ref={ref} open onClose={noop} label="Filtros" {...PROPS}>Conteúdo</ui.BottomSheet>],
