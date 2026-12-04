@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { fn } from "storybook/test";
 import { useRef, useState, type ReactNode } from "react";
 import { Button } from "../Button";
 import { Dialog } from "../Dialog";
@@ -63,6 +64,105 @@ const actions = (
     </MenuItem>
   </>
 );
+
+interface PlaygroundArgs {
+  placement: MenuPlacement;
+  label: string;
+  icons: boolean;
+  supportingText: boolean;
+  shortcuts: boolean;
+  disabledItem: boolean;
+  destructive: boolean;
+  selectable: "nenhum" | "checkbox" | "radio";
+  onSelect(): void;
+}
+
+function PlaygroundMenu({ placement, label, icons, supportingText, shortcuts, disabledItem, destructive, selectable, onSelect }: PlaygroundArgs) {
+  const anchor = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+  const [checked, setChecked] = useState<string[]>(["prazo"]);
+  const [order, setOrder] = useState("recentes");
+  return (
+    <div style={{ minHeight: 420, display: "grid", placeItems: "center" }}>
+      <Button ref={anchor} variant="outlined" trailingIcon={symbol("arrow_drop_down")} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+        Abrir menu
+      </Button>
+      <Menu open={open} onClose={() => setOpen(false)} anchor={anchor} placement={placement} label={label}>
+        {selectable === "nenhum" && (
+          <>
+            <MenuItem icon={icons ? "send" : undefined} shortcut={shortcuts ? "Ctrl+T" : undefined} onClick={onSelect}>
+              Tramitar
+            </MenuItem>
+            <MenuItem icon={icons ? "share" : undefined} shortcut={shortcuts ? "Ctrl+S" : undefined} onClick={onSelect}>
+              Compartilhar
+            </MenuItem>
+            <MenuItem icon={icons ? "sell" : undefined} supportingText={supportingText ? "Prazo, audiência ou urgência" : undefined} onClick={onSelect}>
+              Marcadores
+            </MenuItem>
+            <MenuItem icon={icons ? "archive" : undefined} disabled={disabledItem} onClick={onSelect}>
+              Arquivar
+            </MenuItem>
+            {destructive && (
+              <>
+                <MenuDivider />
+                <MenuItem icon={icons ? "delete" : undefined} destructive onClick={onSelect}>
+                  Excluir
+                </MenuItem>
+              </>
+            )}
+          </>
+        )}
+        {selectable === "checkbox" &&
+          ["prazo", "audiencia", "urgente"].map((item) => (
+            <MenuItem
+              key={item}
+              type="checkbox"
+              checked={checked.includes(item)}
+              onClick={() => setChecked((list) => (list.includes(item) ? list.filter((value) => value !== item) : [...list, item]))}
+            >
+              {item === "prazo" ? "Prazo" : item === "audiencia" ? "Audiência" : "Urgente"}
+            </MenuItem>
+          ))}
+        {selectable === "radio" &&
+          [
+            ["recentes", "Mais recentes"],
+            ["antigos", "Mais antigos"],
+            ["prazo", "Prazo mais próximo"],
+          ].map(([value, text]) => (
+            <MenuItem key={value} type="radio" checked={order === value} onClick={() => setOrder(value)}>
+              {text}
+            </MenuItem>
+          ))}
+      </Menu>
+    </div>
+  );
+}
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  argTypes: {
+    placement: { control: "select", options: ["bottom-start", "bottom-end", "top-start", "top-end"] },
+    label: { control: "text", description: "Nome acessível do menu" },
+    icons: { name: "ícones", control: "boolean", description: "`icon` nos itens" },
+    supportingText: { name: "texto de apoio", control: "boolean", description: "`supportingText` num item" },
+    shortcuts: { name: "atalhos", control: "boolean", description: "`shortcut` nos itens" },
+    disabledItem: { name: "item desabilitado", control: "boolean" },
+    destructive: { name: "ação destrutiva", control: "boolean", description: "`destructive`, depois de um `MenuDivider`" },
+    selectable: { name: "seleção", control: "inline-radio", options: ["nenhum", "checkbox", "radio"], description: "`type` dos itens" },
+    onSelect: { control: false },
+  },
+  args: {
+    placement: "bottom-start",
+    label: "Ações do processo",
+    icons: true,
+    supportingText: true,
+    shortcuts: false,
+    disabledItem: true,
+    destructive: true,
+    selectable: "nenhum",
+    onSelect: fn(),
+  },
+  render: (args) => <PlaygroundMenu {...args} />,
+};
 
 export const Acoes: Story = {
   name: "Ações",

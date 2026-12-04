@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { fn } from "storybook/test";
 import { useState } from "react";
 import { IconButton } from "../IconButton";
 import { TextField } from "./TextField";
@@ -6,6 +7,7 @@ import { TextField } from "./TextField";
 const meta: Meta<typeof TextField> = {
   title: "Componentes/TextField",
   component: TextField,
+  decorators: [(Story) => <div style={{ maxWidth: 400 }}>{Story()}</div>],
   parameters: {
     docs: {
       description: {
@@ -16,14 +18,38 @@ const meta: Meta<typeof TextField> = {
     layout: "padded",
   },
   argTypes: {
-    error: { control: "text" },
+    label: { control: "text" },
+    type: { control: "select", options: ["text", "email", "password", "number", "tel", "url", "search", "date", "time"] },
+    placeholder: { control: "text" },
+    supportingText: { control: "text" },
+    error: { control: "text", description: "Texto de erro (ou `true` para só marcar)" },
+    required: { control: "boolean" },
+    disabled: { control: "boolean" },
+    readOnly: { control: "boolean" },
+    leadingIcon: { control: "select", options: [undefined, "search", "person", "mail", "phone", "gavel"], description: "Nome do símbolo" },
+    trailingIcon: { control: "select", options: [undefined, "visibility", "calendar_today", "info"], description: "Nome do símbolo" },
+    prefix: { control: "text", description: "Texto antes do valor (`R$`)" },
+    suffix: { control: "text", description: "Texto depois do valor (`%`, `dias`)" },
+    maxLength: { control: { type: "number", min: 1 }, description: "Mostra o contador" },
+    multiline: { control: "boolean", description: "Vira `textarea` e cresce com o texto" },
+    rows: { control: { type: "number", min: 1, max: 10 }, description: "Linhas iniciais (multiline)" },
+    maxRows: { control: { type: "number", min: 1, max: 20 }, description: "Limite de crescimento (multiline)" },
     density: { control: "inline-radio", options: [0, -1, -2] },
+    trailing: { control: false },
+    renderInput: { control: false },
+    onChange: { control: false },
   },
   args: {
     label: "Nome da parte",
+    type: "text",
     supportingText: "Como está no documento",
+    required: false,
+    disabled: false,
+    readOnly: false,
+    multiline: false,
+    density: 0,
+    onChange: fn(),
   },
-  decorators: [(Story) => <div style={{ maxWidth: 400 }}>{Story()}</div>],
 };
 
 export default meta;

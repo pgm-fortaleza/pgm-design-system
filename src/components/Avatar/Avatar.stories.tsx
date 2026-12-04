@@ -12,8 +12,14 @@ const meta: Meta<typeof Avatar> = {
       },
     },
   },
-  args: { name: "Maria da Silva", size: "medium" },
-  argTypes: { size: { control: "inline-radio", options: ["extra-small", "small", "medium", "large"] } },
+  argTypes: {
+    name: { control: "text", description: "Nome completo; gera as iniciais e o nome acessível" },
+    src: { control: "select", options: [undefined, "https://i.pravatar.cc/160?img=47", "https://exemplo.invalido/foto.jpg"], description: "Foto. Se não carregar, volta para as iniciais." },
+    size: { control: "inline-radio", options: ["extra-small", "small", "medium", "large"] },
+    decorative: { control: "boolean", description: "Esconde do leitor de tela quando o nome já aparece ao lado" },
+    icon: { control: false },
+  },
+  args: { name: "Maria da Silva", size: "medium", decorative: false },
 };
 
 export default meta;

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { fn } from "storybook/test";
 import { useState } from "react";
 import { SegmentedButton } from "./SegmentedButton";
 
@@ -13,11 +14,62 @@ const meta: Meta<typeof SegmentedButton> = {
       },
     },
   },
+  argTypes: {
+    multiple: { control: "boolean", description: "Permite marcar vários" },
+    label: { control: "text", description: "Nome acessível do grupo" },
+    options: { control: "object", description: "`value`, `label`, `icon` e `disabled` de cada segmento" },
+    density: { control: "inline-radio", options: [0, -1, -2] },
+    disabled: { control: "boolean" },
+    value: { control: false },
+    onChange: { control: false },
+  },
+  args: {
+    multiple: false,
+    label: "Escopo do painel",
+    density: 0,
+    disabled: false,
+    onChange: fn(),
+    options: [
+      { value: "caixa", label: "Minha caixa" },
+      { value: "area", label: "Minha área" },
+      { value: "pgm", label: "Toda a PGM", icon: "public" },
+    ],
+  },
 };
 
 export default meta;
 
 type Story = StoryObj<typeof SegmentedButton>;
+
+export const Playground: Story = {
+  render: function Render(args) {
+    const [single, setSingle] = useState<string | null>(args.options[0]?.value ?? null);
+    const [many, setMany] = useState<string[]>([]);
+    const { multiple, onChange, value: _value, ...rest } = args;
+    return multiple ? (
+      <SegmentedButton
+        {...rest}
+        key="multiple"
+        multiple
+        value={many}
+        onChange={(value) => {
+          (onChange as (value: string[]) => void)(value);
+          setMany(value);
+        }}
+      />
+    ) : (
+      <SegmentedButton
+        {...rest}
+        key="single"
+        value={single}
+        onChange={(value) => {
+          (onChange as (value: string) => void)(value);
+          setSingle(value);
+        }}
+      />
+    );
+  },
+};
 
 function Scope({ density }: { density?: 0 | -1 | -2 }) {
   const [value, setValue] = useState<string>("caixa");

@@ -5,14 +5,17 @@ import {
   useContext,
   useId,
   useLayoutEffect,
+  useMemo,
   type AnchorHTMLAttributes,
   type ButtonHTMLAttributes,
   type HTMLAttributes,
   type MouseEvent,
   type KeyboardEvent,
   type ReactNode,
+  type Ref,
   type RefObject,
 } from "react";
+import { mergeRefs } from "../internal/mergeRefs";
 import { moveFocus, typeahead } from "../internal/focus";
 import popover from "../internal/popover.module.css";
 import { usePopover, type PopoverPlacement } from "../internal/usePopover";
@@ -36,6 +39,7 @@ export interface MenuLinkRenderProps extends AnchorHTMLAttributes<HTMLAnchorElem
   role: "menuitem";
   tabIndex: -1;
   children: ReactNode;
+  ref?: Ref<HTMLAnchorElement>;
 }
 
 interface MenuContextValue {
@@ -51,14 +55,15 @@ function enabledItems(root: HTMLElement | null) {
   return root ? Array.from(root.querySelectorAll<HTMLElement>(ITEMS)) : [];
 }
 
-export function Menu(props: MenuProps) {
+export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(props, ref) {
   if (!props.open) return null;
-  return <MenuSurface {...props} />;
-}
+  return <MenuSurface {...props} ref={ref} />;
+});
 
-function MenuSurface(props: MenuProps) {
+const MenuSurface = forwardRef<HTMLDivElement, MenuProps>(function MenuSurface(props, forwardedRef) {
   const { open, onClose, anchor, placement, label, renderLink, className, onKeyDown, children, ...rest } = props;
   const { ref } = usePopover<HTMLDivElement>({ open, anchor, placement, onOutside: onClose });
+  const setRef = useMemo(() => mergeRefs(ref, forwardedRef), [ref, forwardedRef]);
 
   const closeAndRestore = useCallback(() => {
     onClose();
@@ -93,7 +98,7 @@ function MenuSurface(props: MenuProps) {
     <MenuContext.Provider value={{ select: (close) => (close === "navigate" ? onClose() : close ? closeAndRestore() : undefined), renderLink }}>
       <div
         {...rest}
-        ref={ref}
+        ref={setRef}
         role="menu"
         aria-label={label}
         tabIndex={-1}
@@ -104,7 +109,7 @@ function MenuSurface(props: MenuProps) {
       </div>
     </MenuContext.Provider>
   );
-}
+});
 
 export type MenuItemType = "item" | "checkbox" | "radio";
 
@@ -215,13 +220,14 @@ export interface MenuLinkItemProps extends Omit<AnchorHTMLAttributes<HTMLAnchorE
 
 const defaultLink = ({ children, ...props }: MenuLinkRenderProps) => <a {...props}>{children}</a>;
 
-export function MenuLinkItem(props: MenuLinkItemProps) {
+export const MenuLinkItem = forwardRef<HTMLAnchorElement, MenuLinkItemProps>(function MenuLinkItem(props, ref) {
   const { href, icon, trailingIcon, supportingText, disabled = false, renderLink, onClick, onKeyDown, className, children, ...rest } = props;
   const menu = useContext(MenuContext);
   const render = renderLink ?? menu?.renderLink ?? defaultLink;
 
   return render({
     ...rest,
+    ref,
     href,
     role: "menuitem",
     tabIndex: -1,
@@ -243,7 +249,7 @@ export function MenuLinkItem(props: MenuLinkItemProps) {
     },
     children: itemContent({ leading: icon, trailingIcon, supportingText, children }),
   });
-}
+});
 
 export function MenuDivider() {
   return <div role="separator" className={style.divider} />;

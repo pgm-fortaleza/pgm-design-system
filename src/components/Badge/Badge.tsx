@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import style from "./Badge.module.css";
 
 export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, "children"> {
@@ -14,7 +14,8 @@ export function badgeText(count: number, max = 999) {
   return count > max ? `${max}+` : String(count);
 }
 
-export function Badge({ count, max = 999, dot = false, showZero = false, label, className, children, ...rest }: BadgeProps) {
+export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(props, ref) {
+  const { count, max = 999, dot = false, showZero = false, label, className, children, ...rest } = props;
   const hasCount = count !== undefined && (count > 0 || showZero);
   const visible = hasCount || (dot && count === undefined);
   const small = !hasCount;
@@ -22,6 +23,7 @@ export function Badge({ count, max = 999, dot = false, showZero = false, label, 
   const badge = visible ? (
     <span
       {...rest}
+      ref={ref}
       className={[style.badge, small ? style.small : style.large, children ? style.anchored : undefined, className].filter(Boolean).join(" ")}
       aria-hidden={label ? undefined : true}
     >
@@ -38,4 +40,4 @@ export function Badge({ count, max = 999, dot = false, showZero = false, label, 
       {badge}
     </span>
   );
-}
+});

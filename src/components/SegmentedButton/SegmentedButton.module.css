@@ -91,6 +91,7 @@
 }
 
 .segment .icon {
+  --pgm-icon-size: 1em;
   font-size: var(--pgm-sys-icon-label-large-size);
   line-height: 1;
 }

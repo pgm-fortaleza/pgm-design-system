@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { ComponentProps } from "react";
 import { useRef, useState } from "react";
 import { Avatar } from "../Avatar";
 import { Button } from "../Button";
@@ -9,7 +10,9 @@ import { TopAppBar } from "./TopAppBar";
 
 const symbol = (name: string) => <span className="material-symbols-rounded">{name}</span>;
 
-const meta: Meta<typeof TopAppBar> = {
+type Args = ComponentProps<typeof TopAppBar> & { showLeading: boolean; actionCount: number };
+
+const meta: Meta<Args> = {
   title: "Componentes/TopAppBar",
   component: TopAppBar,
   parameters: {
@@ -21,16 +24,44 @@ const meta: Meta<typeof TopAppBar> = {
       },
     },
   },
-  args: { title: "Portal Admin" },
+  argTypes: {
+    variant: { control: "inline-radio", options: ["small", "center-aligned"] },
+    title: { control: "text" },
+    sticky: { control: "boolean", description: "Presa no topo; troca de cor ao rolar" },
+    scrolled: { control: "select", options: [undefined, false, true], description: "Força a cor de rolagem. Sem valor, segue a rolagem quando `sticky`." },
+    leading: { control: false },
+    actions: { control: false },
+    children: { control: false },
+    scrollTarget: { control: false },
+    showLeading: { name: "botão de menu", control: "boolean", description: "Só na história: preenche `leading`" },
+    actionCount: { name: "ações", control: { type: "range", min: 0, max: 3 }, description: "Só na história: quantos botões em `actions`" },
+  },
+  args: { variant: "small", title: "Portal Admin", sticky: false, showLeading: true, actionCount: 2 },
 };
 
 export default meta;
 
-type Story = StoryObj<typeof TopAppBar>;
+type Story = StoryObj<Args>;
+
+const ACTIONS = [
+  <IconButton key="search" label="Buscar" icon={symbol("search")} />,
+  <IconButton key="notifications" label="Notificações" icon={symbol("notifications")} />,
+  <IconButton key="account" label="Conta" icon={<Avatar name="Maria da Silva" size="small" decorative />} />,
+];
+
+export const Playground: Story = {
+  render: ({ showLeading, actionCount, ...args }) => (
+    <TopAppBar
+      {...args}
+      leading={showLeading ? <IconButton label="Abrir menu" icon={symbol("menu")} /> : undefined}
+      actions={actionCount ? <>{ACTIONS.slice(0, actionCount)}</> : undefined}
+    />
+  ),
+};
 
 export const Small: Story = {
   name: "Pequena",
-  render: (args) => (
+  render: ({ showLeading: _leading, actionCount: _actions, ...args }) => (
     <TopAppBar
       {...args}
       leading={<IconButton label="Abrir menu" icon={symbol("menu")} />}
@@ -47,7 +78,7 @@ export const Small: Story = {
 export const CenterAligned: Story = {
   name: "Título centralizado",
   args: { variant: "center-aligned", title: "Detalhes do processo" },
-  render: (args) => (
+  render: ({ showLeading: _leading, actionCount: _actions, ...args }) => (
     <TopAppBar
       {...args}
       leading={<IconButton label="Voltar" icon={symbol("arrow_back")} />}

@@ -104,7 +104,7 @@ const meta: Meta = {
 
 export default meta;
 
-const CHART = ["blue", "purple", "pink", "red", "orange", "yellow", "green", "gray"];
+const CHART = ["blue", "purple", "pink", "red", "orange", "yellow", "green", "teal", "gray"];
 
 function ChartColors({ theme, mode }: { theme: PgmThemeName; mode: PgmMode }) {
   const values = themeValues(theme, mode);
@@ -115,7 +115,7 @@ function ChartColors({ theme, mode }: { theme: PgmThemeName; mode: PgmMode }) {
       <section className={style.section}>
         <h2 className={style.heading}>Cores de gráfico e status · {mode === "dark" ? "escuro" : "claro"}</h2>
         <p className={style.lead}>
-          Oito famílias iguais em todos os sistemas (Figma Chart Colors), cada uma com cor, container e as cores de texto
+          Nove famílias iguais em todos os sistemas (as oito do Figma Chart Colors e o verde-azulado, gerado com o mesmo tom e croma), cada uma com cor, container e as cores de texto
           sobre elas. Use na ordem abaixo para séries de gráficos e nos estados de status.
         </p>
         <div className={style.grid}>
@@ -158,4 +158,77 @@ export const Papeis: StoryObj = {
 export const Grafico: StoryObj = {
   name: "Cores de gráfico e status",
   render: (_, { globals }) => <ChartColors theme={globals.theme ?? "portal"} mode={globals.mode ?? "light"} />,
+};
+
+const CATEGORICAL = Array.from({ length: 9 }, (_, index) => index + 1);
+const LEGACY = ["primary5", "extra2", "success5", "warning5", "extra4", "danger4", "extra6", "extra8", "neutral5"];
+
+function CategoricalColors({ theme, mode }: { theme: PgmThemeName; mode: PgmMode }) {
+  const values = themeValues(theme, mode);
+  const color = (role: string) => String(values[`pgm-sys-color-${role}`]);
+
+  return (
+    <div className={style.page}>
+      <section className={style.section}>
+        <h2 className={style.heading}>Cores categóricas · {mode === "dark" ? "escuro" : "claro"}</h2>
+        <p className={style.lead}>
+          Nove cores para o usuário distinguir itens que ele mesmo classifica: marcadores do Ágilis Processos e lotes de
+          ajuizamento do Ágilis Dívida. São fixas em todos os temas. Guarde o número (<code>categorical-3</code>), nunca o
+          valor hexadecimal. Os dois Ágilis gravam no banco a variável antiga (<code>var(--primary5)</code> etc.): traduza
+          ao ler, na ordem da coluna "valor antigo", sem migração.
+        </p>
+        <table className={style.table}>
+          <thead>
+            <tr>
+              <th>Cor</th>
+              <th>Container</th>
+              <th>Token</th>
+              <th>Valor antigo</th>
+              <th>Contraste</th>
+            </tr>
+          </thead>
+          <tbody>
+            {CATEGORICAL.map((n) => {
+              const role = `categorical-${n}`;
+              const ratio = contrast(color(`on-${role}-container`), color(`${role}-container`));
+              const surface = contrast(color(role), color("surface"));
+              return (
+                <tr key={n}>
+                  <td>
+                    <span
+                      className={style.badge}
+                      style={{ background: `var(--pgm-sys-color-${role})`, color: `var(--pgm-sys-color-on-${role})` }}
+                    >
+                      {n}
+                    </span>
+                  </td>
+                  <td>
+                    <span
+                      className={style.badge}
+                      style={{
+                        background: `var(--pgm-sys-color-${role}-container)`,
+                        color: `var(--pgm-sys-color-on-${role}-container)`,
+                      }}
+                    >
+                      Marcador {n}
+                    </span>
+                  </td>
+                  <td className={style.code}>--pgm-sys-color-{role}</td>
+                  <td className={style.code}>var(--{LEGACY[n - 1]})</td>
+                  <td>
+                    texto {ratio.toFixed(2).replace(".", ",")}:1 · na superfície {surface.toFixed(2).replace(".", ",")}:1
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </section>
+    </div>
+  );
+}
+
+export const Categoricas: StoryObj = {
+  name: "Cores categóricas",
+  render: (_, { globals }) => <CategoricalColors theme={globals.theme ?? "portal"} mode={globals.mode ?? "light"} />,
 };

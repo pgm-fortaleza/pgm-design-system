@@ -14,10 +14,10 @@ const meta: Meta<typeof Skeleton> = {
   },
   argTypes: {
     shape: { control: "inline-radio", options: ["text", "rect", "circle"] },
-    width: { control: "text" },
-    height: { control: "text" },
+    width: { control: "text", description: "Qualquer medida CSS (`240px`, `60%`)" },
+    height: { control: "text", description: "Qualquer medida CSS" },
   },
-  args: { shape: "text" },
+  args: { shape: "text", width: "240px" },
 };
 
 export default meta;

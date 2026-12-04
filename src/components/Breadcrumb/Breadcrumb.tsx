@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from "react";
+import { forwardRef, useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from "react";
 import style from "./Breadcrumb.module.css";
 
 export interface BreadcrumbItem {
@@ -22,7 +22,7 @@ export interface BreadcrumbProps extends HTMLAttributes<HTMLElement> {
 
 const defaultLink = (_item: BreadcrumbItem, props: BreadcrumbLinkProps) => <a {...props} />;
 
-export function Breadcrumb(props: BreadcrumbProps) {
+export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(function Breadcrumb(props, ref) {
   const {
     items,
     label = "Você está em",
@@ -46,7 +46,7 @@ export function Breadcrumb(props: BreadcrumbProps) {
   const visible = collapse ? [items[0], null, ...items.slice(items.length - (maxItems - 1))] : items;
 
   return (
-    <nav {...rest} aria-label={label} className={[style.breadcrumb, className].filter(Boolean).join(" ")}>
+    <nav {...rest} ref={ref} aria-label={label} className={[style.breadcrumb, className].filter(Boolean).join(" ")}>
       <ol ref={listRef} className={style.list}>
         {visible.map((item, index) => {
           const last = index === visible.length - 1;
@@ -82,4 +82,4 @@ export function Breadcrumb(props: BreadcrumbProps) {
       </ol>
     </nav>
   );
-}
+});

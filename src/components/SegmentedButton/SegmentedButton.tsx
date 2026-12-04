@@ -1,4 +1,5 @@
-import { useRef, type KeyboardEvent, type ReactNode } from "react";
+import { forwardRef, useMemo, useRef, type HTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
+import { mergeRefs } from "../internal/mergeRefs";
 import { moveFocus } from "../internal/focus";
 import style from "./SegmentedButton.module.css";
 
@@ -10,12 +11,11 @@ export interface SegmentedButtonOption {
   ariaLabel?: string;
 }
 
-interface Common {
+interface Common extends Omit<HTMLAttributes<HTMLDivElement>, "onChange" | "children" | "defaultValue"> {
   options: ReadonlyArray<SegmentedButtonOption>;
   label: string;
   density?: 0 | -1 | -2;
   disabled?: boolean;
-  className?: string;
 }
 
 export interface SingleSegmentedButtonProps extends Common {
@@ -32,9 +32,10 @@ export interface MultipleSegmentedButtonProps extends Common {
 
 export type SegmentedButtonProps = SingleSegmentedButtonProps | MultipleSegmentedButtonProps;
 
-export function SegmentedButton(props: SegmentedButtonProps) {
-  const { options, label, density, disabled = false, className } = props;
+export const SegmentedButton = forwardRef<HTMLDivElement, SegmentedButtonProps>(function SegmentedButton(props, ref) {
+  const { options, label, density, disabled = false, className, multiple: _multiple, value: _value, onChange: _onChange, onKeyDown, ...rest } = props;
   const groupRef = useRef<HTMLDivElement>(null);
+  const setRef = useMemo(() => mergeRefs(groupRef, ref), [ref]);
   const selectedValues = props.multiple ? props.value : props.value === null ? [] : [props.value];
   const isSelected = (value: string) => selectedValues.includes(value);
   const focusable = props.multiple ? undefined : (options.find((option) => isSelected(option.value) && !option.disabled) ?? options.find((option) => !option.disabled))?.value;
@@ -64,13 +65,17 @@ export function SegmentedButton(props: SegmentedButtonProps) {
 
   return (
     <div
-      ref={groupRef}
+      {...rest}
+      ref={setRef}
       role={props.multiple ? "group" : "radiogroup"}
       aria-label={label}
       aria-disabled={disabled || undefined}
       data-pgm-density={density}
       className={[style.group, className].filter(Boolean).join(" ")}
-      onKeyDown={handleKeyDown}
+      onKeyDown={(event) => {
+        onKeyDown?.(event);
+        if (!event.defaultPrevented) handleKeyDown(event);
+      }}
     >
       {options.map((option) => {
         const selected = isSelected(option.value);
@@ -101,4 +106,4 @@ export function SegmentedButton(props: SegmentedButtonProps) {
       })}
     </div>
   );
-}
+});

@@ -178,6 +178,7 @@
   }
 
   .icon {
+    --pgm-icon-size: 1em;
     display: inline-flex;
     font-size: var(--pgm-icon-button-icon-size, var(--_icon));
     line-height: 1;

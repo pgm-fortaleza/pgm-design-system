@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { forwardRef, type ForwardedRef, type HTMLAttributes, type ReactElement, type ReactNode, type Ref } from "react";
 import { EmptyState } from "../EmptyState";
 import { Skeleton } from "../Skeleton";
 import style from "./Table.module.css";
@@ -14,7 +14,7 @@ export interface TableColumn<T> {
   srOnlyHeader?: boolean;
 }
 
-export interface TableProps<T> {
+export interface TableProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
   caption: string;
   columns: ReadonlyArray<TableColumn<T>>;
   rows: ReadonlyArray<T>;
@@ -23,7 +23,6 @@ export interface TableProps<T> {
   loadingRows?: number;
   emptyState?: ReactNode;
   renderCompactRow?(row: T): ReactNode;
-  className?: string;
 }
 
 const aligns: Record<TableAlign, string> = {
@@ -34,7 +33,8 @@ const aligns: Record<TableAlign, string> = {
 
 const placeholders = (count: number) => Array.from({ length: count }, (_, index) => index);
 
-export function Table<T>({
+function TableInner<T>(
+  {
   caption,
   columns,
   rows,
@@ -44,11 +44,14 @@ export function Table<T>({
   emptyState,
   renderCompactRow,
   className,
-}: TableProps<T>) {
+  ...rest
+  }: TableProps<T>,
+  ref: ForwardedRef<HTMLDivElement>,
+) {
   const empty = !loading && rows.length === 0;
 
   return (
-    <div className={[style.container, className].filter(Boolean).join(" ")} aria-busy={loading}>
+    <div {...rest} ref={ref} className={[style.container, className].filter(Boolean).join(" ")} aria-busy={loading}>
       <table className={[style.table, renderCompactRow ? style.hideOnCompact : undefined].filter(Boolean).join(" ")}>
         <caption className={style.visuallyHidden}>{caption}</caption>
         <thead>
@@ -120,3 +123,7 @@ export function Table<T>({
     </div>
   );
 }
+
+export const Table = forwardRef(TableInner) as <T>(
+  props: TableProps<T> & { ref?: Ref<HTMLDivElement> },
+) => ReactElement | null;

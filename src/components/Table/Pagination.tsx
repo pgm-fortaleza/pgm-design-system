@@ -1,7 +1,8 @@
+import { forwardRef, type HTMLAttributes } from "react";
 import { IconButton } from "../IconButton";
 import style from "./Table.module.css";
 
-export interface PaginationProps {
+export interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "children"> {
   page: number;
   perPage: number;
   total: number;
@@ -21,7 +22,8 @@ const chevron = (path: string) => (
   </svg>
 );
 
-export function Pagination({
+export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
+  {
   page,
   perPage,
   total,
@@ -31,7 +33,11 @@ export function Pagination({
   previousLabel = "Página anterior",
   nextLabel = "Próxima página",
   formatRange = defaultRange,
-}: PaginationProps) {
+  className,
+  ...rest
+  },
+  ref,
+) {
   if (total <= perPage) return null;
 
   const lastPage = Math.ceil(total / perPage);
@@ -39,7 +45,7 @@ export function Pagination({
   const last = Math.min(page * perPage, total);
 
   return (
-    <nav className={style.pagination} aria-label={label}>
+    <nav {...rest} ref={ref} className={[style.pagination, className].filter(Boolean).join(" ")} aria-label={label}>
       <span className={style.paginationRange} aria-live="polite">
         {formatRange(first, last, total)}
       </span>
@@ -59,4 +65,4 @@ export function Pagination({
       />
     </nav>
   );
-}
+});

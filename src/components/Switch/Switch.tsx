@@ -9,12 +9,13 @@ export interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>,
 }
 
 export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(props, ref) {
-  const { id: idProp, label, icons = false, labelPlacement = "end", disabled, className, ...rest } = props;
+  const { id: idProp, label, icons = false, labelPlacement = "end", disabled, className, style: inline, ...rest } = props;
   const id = useStableId(idProp);
 
   return (
     <label
       htmlFor={id}
+      style={inline}
       className={[
         style.root,
         icons ? style.withIcons : undefined,

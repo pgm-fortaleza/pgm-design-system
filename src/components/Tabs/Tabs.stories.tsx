@@ -1,8 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { ComponentProps } from "react";
 import { useState } from "react";
 import { Tabs, type TabItem, type TabsProps } from "./Tabs";
 
-const meta: Meta<typeof Tabs> = {
+type Args = ComponentProps<typeof Tabs> & { set: "detalhe do processo" | "caixas com contagem" | "com ícone" };
+
+const meta: Meta<Args> = {
   title: "Componentes/Tabs",
   component: Tabs,
   parameters: {
@@ -14,14 +17,26 @@ const meta: Meta<typeof Tabs> = {
     },
   },
   argTypes: {
-    variant: { control: "inline-radio", options: ["primary", "secondary"] },
-    scrollable: { control: "boolean" },
+    variant: { control: "inline-radio", options: ["primary", "secondary"], description: "`primary` no topo da página; `secondary` dentro de um conteúdo" },
+    scrollable: { control: "boolean", description: "Rola na horizontal em vez de dividir a largura" },
+    keepMounted: { control: "boolean", description: "Mantém os painéis escondidos montados" },
+    label: { control: "text", description: "Nome acessível da lista de abas" },
+    items: { control: false, description: "`value`, `label`, `icon`, `count`, `disabled` e `content`" },
+    set: {
+      name: "abas",
+      control: "inline-radio",
+      options: ["detalhe do processo", "caixas com contagem", "com ícone"],
+      description: "Só na história: conjunto de abas de exemplo",
+    },
+    value: { control: false },
+    onChange: { control: false },
+    classNames: { control: false },
   },
 };
 
 export default meta;
 
-type Story = StoryObj<typeof Tabs>;
+type Story = StoryObj<Args>;
 
 function Controlled({ items, ...props }: Omit<TabsProps, "value" | "onChange">) {
   const [value, setValue] = useState(items[0].value);
@@ -36,6 +51,12 @@ const boxes: TabItem[] = [
   { value: "arquivados", label: "Arquivados" },
 ];
 
+const icons: TabItem[] = [
+  { value: "inicio", label: "Início", icon: "home" },
+  { value: "agenda", label: "Agenda", icon: "calendar_month" },
+  { value: "relatorios", label: "Relatórios", icon: "bar_chart" },
+];
+
 const detail: TabItem[] = [
   { value: "resumo", label: "Resumo", content: <p className="pgm-body-medium">Execução de título extrajudicial · Município de Fortaleza.</p> },
   { value: "partes", label: "Partes", content: <p className="pgm-body-medium">Polo ativo: Município de Fortaleza. Polo passivo: Maria Fictícia da Silva.</p> },
@@ -44,8 +65,12 @@ const detail: TabItem[] = [
 ];
 
 export const Playground: Story = {
-  args: { label: "Detalhe do processo", variant: "primary", scrollable: false, items: detail },
-  render: (args) => <Controlled {...args} />,
+  args: { label: "Detalhe do processo", variant: "primary", scrollable: false, keepMounted: false, set: "detalhe do processo" },
+  render: ({ set, value: _value, onChange: _onChange, items: _items, ...args }) => (
+    <div style={{ maxWidth: 720 }}>
+      <Controlled key={set} {...args} items={set === "caixas com contagem" ? boxes : set === "com ícone" ? icons : detail} />
+    </div>
+  ),
 };
 
 export const CaixasComContagem: Story = {

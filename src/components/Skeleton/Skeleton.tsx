@@ -1,13 +1,12 @@
-import type { CSSProperties } from "react";
+import { forwardRef, type CSSProperties, type HTMLAttributes } from "react";
 import style from "./Skeleton.module.css";
 
 export type SkeletonShape = "text" | "rect" | "circle";
 
-export interface SkeletonProps {
+export interface SkeletonProps extends Omit<HTMLAttributes<HTMLSpanElement>, "children"> {
   shape?: SkeletonShape;
   width?: CSSProperties["width"];
   height?: CSSProperties["height"];
-  className?: string;
 }
 
 const shapes: Record<SkeletonShape, string> = {
@@ -16,12 +15,15 @@ const shapes: Record<SkeletonShape, string> = {
   circle: style.circle,
 };
 
-export function Skeleton({ shape = "text", width, height, className }: SkeletonProps) {
+export const Skeleton = forwardRef<HTMLSpanElement, SkeletonProps>(function Skeleton(props, ref) {
+  const { shape = "text", width, height, className, style: inline, ...rest } = props;
   return (
     <span
       aria-hidden="true"
+      {...rest}
+      ref={ref}
       className={[style.skeleton, shapes[shape], className].filter(Boolean).join(" ")}
-      style={{ width, height }}
+      style={{ width, height, ...inline }}
     />
   );
-}
+});

@@ -40,7 +40,7 @@ export interface TextFieldProps extends NativeProps {
 
 const ALWAYS_FLOATING = new Set(["date", "time", "datetime-local", "month", "week"]);
 
-export const TextField = forwardRef<HTMLInputElement & HTMLTextAreaElement, TextFieldProps>(function TextField(props, ref) {
+export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, TextFieldProps>(function TextField(props, ref) {
   const {
     id: idProp,
     label,
@@ -56,6 +56,7 @@ export const TextField = forwardRef<HTMLInputElement & HTMLTextAreaElement, Text
     maxRows,
     density,
     className,
+    style: inline,
     placeholder,
     maxLength,
     value,
@@ -115,12 +116,13 @@ export const TextField = forwardRef<HTMLInputElement & HTMLTextAreaElement, Text
       counter={counter}
       density={density}
       className={className}
+      style={inline}
     >
       {(control) => {
         const shared = {
           ...rest,
           ...control,
-          ref: mergeRefs(ref, inner),
+          ref: mergeRefs<HTMLInputElement & HTMLTextAreaElement>(ref as Ref<HTMLInputElement & HTMLTextAreaElement>, inner),
           value,
           defaultValue,
           maxLength,

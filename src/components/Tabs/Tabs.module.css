@@ -163,6 +163,7 @@
 }
 
 .tab .icon {
+  --pgm-icon-size: 1em;
   font-size: var(--pgm-sys-icon-body-large-size);
   line-height: 1;
 }

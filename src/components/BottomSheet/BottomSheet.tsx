@@ -1,4 +1,5 @@
-import { useId, type DialogHTMLAttributes, type ReactNode } from "react";
+import { forwardRef, useId, useMemo, type DialogHTMLAttributes, type ReactNode } from "react";
+import { mergeRefs } from "../internal/mergeRefs";
 import { useModalDialog, useSwipeToClose } from "../internal/useModalDialog";
 import style from "./BottomSheet.module.css";
 
@@ -12,7 +13,8 @@ export interface BottomSheetProps extends Omit<DialogHTMLAttributes<HTMLDialogEl
   children?: ReactNode;
 }
 
-export function BottomSheet({
+export const BottomSheet = forwardRef<HTMLDialogElement, BottomSheetProps>(function BottomSheet(
+  {
   open,
   onClose,
   title,
@@ -22,15 +24,27 @@ export function BottomSheet({
   className,
   children,
   ...rest
-}: BottomSheetProps) {
+  },
+  forwardedRef,
+) {
   const titleId = useId();
   const dialog = useModalDialog(open, onClose, dismissible);
+  const setRef = useMemo(() => mergeRefs(dialog.ref, forwardedRef), [dialog.ref, forwardedRef]);
   const swipe = useSwipeToClose("y", 1, () => dismissible && onClose(), 80);
 
   return (
     <dialog
       {...rest}
       {...dialog}
+      ref={setRef}
+      onMouseDown={(event) => {
+        dialog.onMouseDown(event);
+        rest.onMouseDown?.(event);
+      }}
+      onClick={(event) => {
+        dialog.onClick(event);
+        rest.onClick?.(event);
+      }}
       aria-labelledby={title ? titleId : undefined}
       aria-label={title ? undefined : label}
       className={[style.sheet, className].filter(Boolean).join(" ")}
@@ -50,4 +64,4 @@ export function BottomSheet({
       </div>
     </dialog>
   );
-}
+});

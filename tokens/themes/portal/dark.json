@@ -309,6 +309,166 @@
         "$type": "color",
         "$value": "#DEE3E5"
       },
+      "chart-teal": {
+        "$type": "color",
+        "$value": "#81D5CD"
+      },
+      "chart-on-teal": {
+        "$type": "color",
+        "$value": "#003734"
+      },
+      "chart-teal-container": {
+        "$type": "color",
+        "$value": "#00504B"
+      },
+      "chart-on-teal-container": {
+        "$type": "color",
+        "$value": "#9DF2E9"
+      },
+      "categorical-1": {
+        "$type": "color",
+        "$value": "{sys.color.chart-blue}"
+      },
+      "on-categorical-1": {
+        "$type": "color",
+        "$value": "{sys.color.chart-on-blue}"
+      },
+      "categorical-1-container": {
+        "$type": "color",
+        "$value": "{sys.color.chart-blue-container}"
+      },
+      "on-categorical-1-container": {
+        "$type": "color",
+        "$value": "{sys.color.chart-on-blue-container}"
+      },
+      "categorical-2": {
+        "$type": "color",
+        "$value": "{sys.color.chart-teal}"
+      },
+      "on-categorical-2": {
+        "$type": "color",
+        "$value": "{sys.color.chart-on-teal}"
+      },
+      "categorical-2-container": {
+        "$type": "color",
+        "$value": "{sys.color.chart-teal-container}"
+      },
+      "on-categorical-2-container": {
+        "$type": "color",
+        "$value": "{sys.color.chart-on-teal-container}"
+      },
+      "categorical-3": {
+        "$type": "color",
+        "$value": "{sys.color.chart-green}"
+      },
+      "on-categorical-3": {
+        "$type": "color",
+        "$value": "{sys.color.chart-on-green}"
+      },
+      "categorical-3-container": {
+        "$type": "color",
+        "$value": "{sys.color.chart-green-container}"
+      },
+      "on-categorical-3-container": {
+        "$type": "color",
+        "$value": "{sys.color.chart-on-green-container}"
+      },
+      "categorical-4": {
+        "$type": "color",
+        "$value": "{sys.color.chart-yellow}"
+      },
+      "on-categorical-4": {
+        "$type": "color",
+        "$value": "{sys.color.chart-on-yellow}"
+      },
+      "categorical-4-container": {
+        "$type": "color",
+        "$value": "{sys.color.chart-yellow-container}"
+      },
+      "on-categorical-4-container": {
+        "$type": "color",
+        "$value": "{sys.color.chart-on-yellow-container}"
+      },
+      "categorical-5": {
+        "$type": "color",
+        "$value": "{sys.color.chart-orange}"
+      },
+      "on-categorical-5": {
+        "$type": "color",
+        "$value": "{sys.color.chart-on-orange}"
+      },
+      "categorical-5-container": {
+        "$type": "color",
+        "$value": "{sys.color.chart-orange-container}"
+      },
+      "on-categorical-5-container": {
+        "$type": "color",
+        "$value": "{sys.color.chart-on-orange-container}"
+      },
+      "categorical-6": {
+        "$type": "color",
+        "$value": "{sys.color.chart-red}"
+      },
+      "on-categorical-6": {
+        "$type": "color",
+        "$value": "{sys.color.chart-on-red}"
+      },
+      "categorical-6-container": {
+        "$type": "color",
+        "$value": "{sys.color.chart-red-container}"
+      },
+      "on-categorical-6-container": {
+        "$type": "color",
+        "$value": "{sys.color.chart-on-red-container}"
+      },
+      "categorical-7": {
+        "$type": "color",
+        "$value": "{sys.color.chart-pink}"
+      },
+      "on-categorical-7": {
+        "$type": "color",
+        "$value": "{sys.color.chart-on-pink}"
+      },
+      "categorical-7-container": {
+        "$type": "color",
+        "$value": "{sys.color.chart-pink-container}"
+      },
+      "on-categorical-7-container": {
+        "$type": "color",
+        "$value": "{sys.color.chart-on-pink-container}"
+      },
+      "categorical-8": {
+        "$type": "color",
+        "$value": "{sys.color.chart-purple}"
+      },
+      "on-categorical-8": {
+        "$type": "color",
+        "$value": "{sys.color.chart-on-purple}"
+      },
+      "categorical-8-container": {
+        "$type": "color",
+        "$value": "{sys.color.chart-purple-container}"
+      },
+      "on-categorical-8-container": {
+        "$type": "color",
+        "$value": "{sys.color.chart-on-purple-container}"
+      },
+      "categorical-9": {
+        "$type": "color",
+        "$value": "{sys.color.chart-gray}"
+      },
+      "on-categorical-9": {
+        "$type": "color",
+        "$value": "{sys.color.chart-on-gray}"
+      },
+      "categorical-9-container": {
+        "$type": "color",
+        "$value": "{sys.color.chart-gray-container}"
+      },
+      "on-categorical-9-container": {
+        "$type": "color",
+        "$value": "{sys.color.chart-on-gray-container}"
+      },
       "info": {
         "$type": "color",
         "$value": "{sys.color.chart-blue}"

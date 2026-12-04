@@ -29,7 +29,7 @@ Todos os temas têm os mesmos papéis (`primary`, `on-primary`, `surface-contain
 Não há registry npm. Cada sistema instala uma versão fixa direto do repositório:
 
 ```sh
-npm i github:pgm-fortaleza/pgm-design-system#v0.3.0
+npm i github:pgm-fortaleza/pgm-design-system#v0.5.0
 ```
 
 ```js
@@ -40,12 +40,43 @@ import "@pgm/design-system/ui/style.css";
 ```
 
 ```tsx
-import { Button, StatusTag, Table } from "@pgm/design-system/ui";
+import { Button, Icon, StatusTag, Table } from "@pgm/design-system/ui";
+import { formatCurrency, formatCpfCnpj, formatDate } from "@pgm/design-system/format";
 ```
+
+O pacote declara `exports` e também `typesVersions`, então os subcaminhos `ui`, `format` e `tokens` funcionam com TypeScript 4 e `moduleResolution: "node"` (o padrão do Create React App).
+
+**Jest 27 (Create React App).** O Jest dessa versão não lê `exports` e não transforma ESM dentro de `node_modules`. No `package.json` da aplicação:
+
+```json
+"jest": {
+  "moduleNameMapper": {
+    "^@pgm/design-system/ui$": "<rootDir>/node_modules/@pgm/design-system/dist/ui/index.js",
+    "^@pgm/design-system/format$": "<rootDir>/node_modules/@pgm/design-system/dist/format/index.js",
+    "^@pgm/design-system/tokens$": "<rootDir>/node_modules/@pgm/design-system/dist/tokens/js/index.cjs",
+    "^@pgm/design-system/.+\\.css$": "identity-obj-proxy"
+  },
+  "transformIgnorePatterns": ["node_modules/(?!@pgm/design-system)"]
+}
+```
+
+O jsdom do Jest 27 não abre `<dialog>`. Para testar `Dialog`, `BottomSheet` e a `NavigationDrawer` modal, defina `HTMLDialogElement.prototype.showModal` e `close` no `setupTests` (basta marcar e desmarcar o atributo `open`).
 
 `typescale.css` traz as classes de tipografia (`pgm-title-large`, `pgm-body-medium`…); veja Fundações › Tipografia.
 
-Fontes (Google Fonts): Montserrat; Lora, Roboto, Roboto Serif e Google Sans Flex nos Ágilis; ícones Material Symbols Rounded com a classe `material-symbols-rounded`.
+Fontes (Google Fonts): Montserrat; Lora, Roboto, Roboto Serif e Google Sans Flex nos Ágilis; ícones Material Symbols Rounded, pelo componente `Icon` ou pela classe `material-symbols-rounded`.
+
+## Atributos, `ref` e `data-cy`
+
+Todo componente repassa `ref`, `className`, `style` e os demais atributos (`data-cy`, `aria-*`, `id`, eventos). Um teste do pacote confere isso em todos os componentes exportados.
+
+- **Componentes de exibição** (botão, chip, tabela, abas, diálogo...): tudo vai para o elemento raiz.
+- **Campos** (`TextField`, `Select`, `DatePicker`, `DateRangePicker`, `Checkbox`, `Radio`, `Switch`): `className` e `style` vão para o contêiner; `ref`, `data-cy` e os demais atributos vão para o controle (o `input` ou o `combobox`), que é onde o Cypress digita e onde o react-hook-form põe o foco.
+- **`RadioGroup`**: `className`, `style` e `data-cy` vão para o `fieldset`; `ref` vai para a primeira opção, para o foco de validação.
+
+## Utilitários
+
+`@pgm/design-system/format` reúne a formatação em pt-BR, sem dependências: dinheiro, número, percentual, data e hora, CPF, CNPJ (inclusive o alfanumérico), telefone e CEP, com máscaras para digitação e validação dos dígitos verificadores. Veja Utilitários › Formatação.
 
 ## Personalizar
 

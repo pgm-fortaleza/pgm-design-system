@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
+import { fn } from "storybook/test";
 import { Button } from "../Button";
 import { BottomSheet } from "./BottomSheet";
 
@@ -14,6 +15,16 @@ const meta: Meta<typeof BottomSheet> = {
       },
     },
   },
+  argTypes: {
+    open: { control: false, description: "Controlado pela aplicação; na história, pelo botão" },
+    onClose: { control: false },
+    title: { control: "text", description: "Título no topo da folha" },
+    label: { control: "text", description: "Nome acessível quando não há `title`" },
+    dragHandle: { control: "boolean", description: "Alça para arrastar e fechar" },
+    dismissible: { control: "boolean", description: "Esc, clique no fundo e arrastar fecham" },
+    children: { control: false },
+  },
+  args: { title: "Links úteis", label: "Links úteis", dragHandle: true, dismissible: true, onClose: fn() },
 };
 
 export default meta;
@@ -24,14 +35,21 @@ const links = ["Prefeitura de Fortaleza", "Diário Oficial do Município", "Port
 
 export const UsefulLinks: Story = {
   name: "Links úteis",
-  render: function Render() {
+  render: function Render(args) {
     const [open, setOpen] = useState(false);
     return (
       <>
         <Button variant="tonal" onClick={() => setOpen(true)}>
           Links úteis
         </Button>
-        <BottomSheet open={open} onClose={() => setOpen(false)} title="Links úteis">
+        <BottomSheet
+          {...args}
+          open={open}
+          onClose={() => {
+            args.onClose();
+            setOpen(false);
+          }}
+        >
           <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gap: 4 }}>
             {links.map((label) => (
               <li key={label}>
@@ -44,6 +62,28 @@ export const UsefulLinks: Story = {
               </li>
             ))}
           </ul>
+        </BottomSheet>
+      </>
+    );
+  },
+};
+
+export const SemTitulo: Story = {
+  name: "Sem título, só ações",
+  args: { title: undefined, label: "Ações do processo" },
+  render: function Render(args) {
+    const [open, setOpen] = useState(false);
+    return (
+      <>
+        <Button variant="tonal" onClick={() => setOpen(true)}>
+          Ações
+        </Button>
+        <BottomSheet {...args} open={open} onClose={() => setOpen(false)}>
+          <div style={{ display: "grid", gap: 8 }}>
+            <Button variant="text" onClick={() => setOpen(false)}>Tramitar</Button>
+            <Button variant="text" onClick={() => setOpen(false)}>Anexar documento</Button>
+            <Button variant="text" onClick={() => setOpen(false)}>Arquivar</Button>
+          </div>
         </BottomSheet>
       </>
     );

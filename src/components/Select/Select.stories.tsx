@@ -19,6 +19,73 @@ export default meta;
 
 type Story = StoryObj;
 
+interface PlaygroundArgs {
+  label: string;
+  multiple: boolean;
+  searchable: boolean;
+  clearable: boolean;
+  disabled: boolean;
+  required: boolean;
+  error: string;
+  supportingText: string;
+  placeholder: string;
+  leadingIcon: string | undefined;
+  density: 0 | -1 | -2;
+  maxChips: number;
+  withDescription: boolean;
+}
+
+function PlaygroundSelect({ multiple, withDescription, error, leadingIcon, ...args }: PlaygroundArgs) {
+  const [one, setOne] = useState<Unidade | null>(null);
+  const [many, setMany] = useState<Unidade[]>([]);
+  const common = {
+    ...args,
+    ...porUnidade,
+    error: error || undefined,
+    leadingIcon: leadingIcon || undefined,
+    getOptionDescription: withDescription ? porUnidade.getOptionDescription : undefined,
+    options: UNIDADES,
+  };
+  return multiple ? (
+    <Select key="multiple" {...common} multiple value={many} onChange={setMany} />
+  ) : (
+    <Select key="single" {...common} value={one} onChange={setOne} />
+  );
+}
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  argTypes: {
+    label: { control: "text" },
+    multiple: { control: "boolean", description: "Vários valores, com chips no campo" },
+    searchable: { control: "boolean", description: "Digita para filtrar" },
+    clearable: { control: "boolean", description: "Botão para limpar" },
+    disabled: { control: "boolean" },
+    required: { control: "boolean" },
+    error: { control: "text", description: "Texto de erro" },
+    supportingText: { control: "text" },
+    placeholder: { control: "text" },
+    leadingIcon: { control: "select", options: [undefined, "search", "account_balance", "apartment"] },
+    density: { control: "inline-radio", options: [0, -1, -2] },
+    maxChips: { control: { type: "number", min: 1, max: 5 }, description: "Só no múltiplo: acima disso mostra \"+N\"" },
+    withDescription: { name: "com descrição", control: "boolean", description: "Usa `getOptionDescription` (a sigla)" },
+  },
+  args: {
+    label: "Unidade de destino",
+    multiple: false,
+    searchable: false,
+    clearable: true,
+    disabled: false,
+    required: false,
+    error: "",
+    supportingText: "Para onde o processo vai",
+    placeholder: "",
+    density: 0,
+    maxChips: 2,
+    withDescription: true,
+  },
+  render: (args) => <PlaygroundSelect {...args} />,
+};
+
 interface Unidade {
   id: number;
   sigla: string;

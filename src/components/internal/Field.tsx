@@ -1,4 +1,4 @@
-import { useRef, type MouseEvent, type ReactNode } from "react";
+import { useRef, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import style from "./Field.module.css";
 
 export interface FieldControlProps {
@@ -28,6 +28,7 @@ export interface FieldProps {
   counter?: ReactNode;
   density?: 0 | -1 | -2;
   className?: string;
+  style?: CSSProperties;
   containerClassName?: string;
   bodyClassName?: string;
   containerRef?: (element: HTMLDivElement | null) => void;
@@ -54,6 +55,7 @@ export function Field(props: FieldProps) {
     counter,
     density,
     className,
+    style: inline,
     containerClassName,
     bodyClassName,
     containerRef,
@@ -75,6 +77,7 @@ export function Field(props: FieldProps) {
   return (
     <div
       data-pgm-density={density}
+      style={inline}
       className={[
         style.field,
         invalid ? style.error : undefined,
