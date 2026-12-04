@@ -198,6 +198,6 @@
   }
 }
 
-.icon > * {
+.icon > :global(.material-symbols-rounded) {
   font-size: inherit;
 }
