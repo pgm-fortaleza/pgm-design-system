@@ -12,7 +12,10 @@
 
   .snackbar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
+    gap: 0 var(--pgm-sys-space-100);
     box-sizing: border-box;
     max-width: 560px;
     min-height: 48px;
@@ -21,7 +24,7 @@
     background: var(--pgm-sys-color-inverse-surface);
     box-shadow: var(--pgm-sys-elevation-level3);
     pointer-events: auto;
-    animation: enter 150ms ease-out;
+    animation: enter var(--pgm-sys-motion-expressive-fast-effects-duration) var(--pgm-sys-motion-expressive-fast-effects-easing);
   }
 
   .message {
@@ -31,6 +34,71 @@
     font-weight: var(--pgm-sys-typescale-body-medium-weight);
     line-height: var(--pgm-sys-typescale-body-medium-line-height);
     letter-spacing: var(--pgm-sys-typescale-body-medium-tracking);
+  }
+
+  .snackbar:has(.actions) {
+    padding-block: var(--pgm-sys-space-50);
+    padding-inline-end: var(--pgm-sys-space-100);
+  }
+
+  .snackbar:has(.actions) .message {
+    padding-block: var(--pgm-sys-space-100);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--pgm-sys-space-50);
+    margin-inline-start: auto;
+  }
+
+  .action {
+    --_state-layer: 0;
+
+    position: relative;
+    box-sizing: border-box;
+    min-height: 40px;
+    padding: 0 var(--pgm-sys-space-150);
+    border: 0;
+    border-radius: var(--pgm-sys-shape-corner-full);
+    background: transparent;
+    color: var(--pgm-sys-color-inverse-primary);
+    font-family: var(--pgm-sys-typescale-label-large-font);
+    font-size: var(--pgm-sys-typescale-label-large-size);
+    font-weight: var(--pgm-sys-typescale-label-large-weight);
+    line-height: var(--pgm-sys-typescale-label-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-label-large-tracking);
+    cursor: pointer;
+    isolation: isolate;
+  }
+
+  .action::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: currentColor;
+    opacity: var(--_state-layer);
+    transition: opacity var(--pgm-sys-motion-expressive-fast-effects-duration) var(--pgm-sys-motion-expressive-fast-effects-easing);
+  }
+
+  .action:hover {
+    --_state-layer: var(--pgm-sys-state-hover-opacity);
+  }
+
+  .action:focus-visible {
+    --_state-layer: var(--pgm-sys-state-focus-opacity);
+    outline: 3px solid var(--pgm-sys-color-inverse-primary);
+    outline-offset: 2px;
+  }
+
+  .action:active {
+    --_state-layer: var(--pgm-sys-state-pressed-opacity);
+  }
+
+  .close {
+    --pgm-icon-button-icon-color: var(--pgm-sys-color-inverse-on-surface);
   }
 
   @keyframes enter {

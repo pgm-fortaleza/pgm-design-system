@@ -5,6 +5,9 @@
     --_outline: transparent;
     --_outline-width: 0px;
     --_state-layer: 0;
+    --_width: var(--pgm-icon-button-width, calc(2 * var(--_hpad) + var(--_icon)));
+    --_height: var(--pgm-icon-button-height, calc(2 * (var(--_vpad) + 2px * var(--pgm-density, 0)) + var(--_icon)));
+    --_round-radius: calc(min(var(--_width), var(--_height)) / 2);
 
     position: relative;
     display: inline-flex;
@@ -12,8 +15,8 @@
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    width: var(--pgm-icon-button-width, calc(2 * var(--_hpad) + var(--_icon)));
-    height: var(--pgm-icon-button-height, calc(2 * (var(--_vpad) + 2px * var(--pgm-density, 0)) + var(--_icon)));
+    width: var(--_width);
+    height: var(--_height);
     padding: 0;
     border: var(--pgm-icon-button-outline-width, var(--_outline-width)) solid var(--pgm-icon-button-outline-color, var(--_outline));
     border-radius: var(--pgm-icon-button-shape, var(--_radius));
@@ -159,7 +162,7 @@
   .extraLarge.wide { --_hpad: 72px; }
 
   .round {
-    --_radius: var(--pgm-sys-shape-corner-full);
+    --_radius: var(--_round-radius);
   }
 
   .square {
@@ -171,7 +174,7 @@
   }
 
   .square.selected {
-    --_radius: var(--pgm-sys-shape-corner-full);
+    --_radius: var(--_round-radius);
   }
 
   .icon {

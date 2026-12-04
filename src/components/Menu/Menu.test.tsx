@@ -1,8 +1,9 @@
+import type React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useRef, useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { Menu, MenuDivider, MenuGroup, MenuItem } from "./Menu";
+import { Menu, MenuDivider, MenuGroup, MenuItem, MenuLinkItem, type MenuLinkRenderProps } from "./Menu";
 
 function Actions({ onEdit = () => {}, onDelete = () => {} }: { onEdit?(): void; onDelete?(): void }) {
   const anchor = useRef<HTMLButtonElement>(null);
@@ -156,5 +157,90 @@ describe("Menu", () => {
     expect(screen.getByRole("menu")).toBeInTheDocument();
     await user.click(screen.getByRole("menuitemradio", { name: /prazo/ }));
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+  });
+});
+
+function Services({ renderLink }: { renderLink?(props: MenuLinkRenderProps): React.ReactNode }) {
+  const anchor = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button ref={anchor} type="button" onClick={() => setOpen(true)}>
+        Serviços
+      </button>
+      <Menu open={open} onClose={() => setOpen(false)} anchor={anchor} label="Serviços" renderLink={renderLink}>
+        <MenuLinkItem href="/consultar/debitos" icon="mintmark" onClick={(event) => event.preventDefault()}>
+          Consultar débitos
+        </MenuLinkItem>
+        <MenuLinkItem href="/biblioteca" target="_blank" rel="noopener noreferrer" trailingIcon="open_in_new">
+          Biblioteca
+        </MenuLinkItem>
+        <MenuLinkItem href="/arquivo" disabled>
+          Arquivo
+        </MenuLinkItem>
+      </Menu>
+    </>
+  );
+}
+
+describe("MenuLinkItem", () => {
+  it("renders links as menu items", async () => {
+    render(<Services />);
+    await userEvent.click(screen.getByRole("button", { name: "Serviços" }));
+    const link = screen.getByRole("menuitem", { name: "Biblioteca" });
+    expect(link.tagName).toBe("A");
+    expect(link).toHaveAttribute("href", "/biblioteca");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(screen.getByRole("menuitem", { name: "Consultar débitos" })).toHaveFocus();
+  });
+
+  it("uses the router link from the menu", async () => {
+    const renderLink = vi.fn(({ href, children, ...props }: MenuLinkRenderProps) => (
+      <a {...props} href={`#${href}`} data-router="true">
+        {children}
+      </a>
+    ));
+    render(<Services renderLink={renderLink} />);
+    await userEvent.click(screen.getByRole("button", { name: "Serviços" }));
+    expect(screen.getByRole("menuitem", { name: "Biblioteca" })).toHaveAttribute("data-router", "true");
+    expect(renderLink).toHaveBeenCalledTimes(3);
+  });
+
+  it("closes the menu when a link is followed", async () => {
+    render(<Services renderLink={({ children, ...props }) => <a {...props} onClick={(event) => { props.onClick?.(event); event.preventDefault(); }}>{children}</a>} />);
+    await userEvent.click(screen.getByRole("button", { name: "Serviços" }));
+    await userEvent.click(screen.getByRole("menuitem", { name: "Biblioteca" }));
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+  });
+
+  it("follows the link with the space key", async () => {
+    const onClick = vi.fn((event: React.MouseEvent) => event.preventDefault());
+    function One() {
+      const anchor = useRef<HTMLButtonElement>(null);
+      return (
+        <>
+          <button ref={anchor} type="button">
+            Abrir
+          </button>
+          <Menu open onClose={() => {}} anchor={anchor}>
+            <MenuLinkItem href="/noticias" onClick={onClick}>
+              Notícias
+            </MenuLinkItem>
+          </Menu>
+        </>
+      );
+    }
+    render(<One />);
+    await userEvent.keyboard(" ");
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not follow a disabled link", async () => {
+    render(<Services />);
+    await userEvent.click(screen.getByRole("button", { name: "Serviços" }));
+    const link = screen.getByRole("menuitem", { name: "Arquivo" });
+    expect(link).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(link);
+    expect(screen.getByRole("menu")).toBeInTheDocument();
   });
 });

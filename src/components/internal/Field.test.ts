@@ -18,3 +18,23 @@ describe("Field outline states", () => {
     }
   });
 });
+
+describe("Field notch", () => {
+  const legend = rules.find((rule) => rule.selector === ".legend");
+  const outline = rules.find((rule) => rule.selector === ".outline");
+
+  it("resets the legend so host styles do not widen the notch", () => {
+    expect(legend?.body).toMatch(/float:\s*none/);
+    expect(legend?.body).toMatch(/width:\s*auto/);
+    expect(legend?.body).toMatch(/margin:\s*0/);
+  });
+
+  it("measures the notch with the floating label typescale", () => {
+    expect(legend?.body).toContain("letter-spacing: var(--pgm-sys-typescale-body-small-tracking)");
+    expect(legend?.body).toContain("font-size: var(--pgm-sys-typescale-body-small-size)");
+  });
+
+  it("keeps the notch aligned with the label for any outline width", () => {
+    expect(outline?.body).toContain("padding: 0 calc(var(--_label-x) - var(--pgm-sys-space-50) - var(--_outline-width))");
+  });
+});

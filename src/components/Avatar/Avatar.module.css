@@ -1,0 +1,72 @@
+@layer pgm.components {
+  .avatar {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--_size);
+    height: var(--_size);
+    border-radius: var(--pgm-avatar-shape, var(--pgm-sys-shape-corner-full));
+    background: var(--pgm-avatar-container-color, var(--pgm-sys-color-primary-container));
+    color: var(--pgm-avatar-label-color, var(--pgm-sys-color-on-primary-container));
+    font-family: var(--_font);
+    font-size: var(--_font-size);
+    font-weight: var(--_font-weight);
+    line-height: 1;
+    letter-spacing: var(--_tracking);
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .extraSmall {
+    --_size: 24px;
+    --_icon: var(--pgm-sys-icon-body-small-size);
+    --_font: var(--pgm-sys-typescale-label-small-font);
+    --_font-size: var(--pgm-sys-typescale-label-small-size);
+    --_font-weight: var(--pgm-sys-typescale-label-small-weight);
+    --_tracking: var(--pgm-sys-typescale-label-small-tracking);
+  }
+
+  .small {
+    --_size: 32px;
+    --_icon: var(--pgm-sys-icon-label-large-size);
+    --_font: var(--pgm-sys-typescale-label-large-font);
+    --_font-size: var(--pgm-sys-typescale-label-large-size);
+    --_font-weight: var(--pgm-sys-typescale-label-large-weight);
+    --_tracking: var(--pgm-sys-typescale-label-large-tracking);
+  }
+
+  .medium {
+    --_size: 40px;
+    --_icon: var(--pgm-sys-icon-body-large-size);
+    --_font: var(--pgm-sys-typescale-title-medium-font);
+    --_font-size: var(--pgm-sys-typescale-title-medium-size);
+    --_font-weight: var(--pgm-sys-typescale-title-medium-weight);
+    --_tracking: var(--pgm-sys-typescale-title-medium-tracking);
+  }
+
+  .large {
+    --_size: 56px;
+    --_icon: var(--pgm-sys-icon-headline-small-size);
+    --_font: var(--pgm-sys-typescale-title-large-font);
+    --_font-size: var(--pgm-sys-typescale-title-large-size);
+    --_font-weight: var(--pgm-sys-typescale-title-large-weight);
+    --_tracking: var(--pgm-sys-typescale-title-large-tracking);
+  }
+
+  .image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .icon {
+    display: inline-flex;
+    font-size: var(--_icon);
+  }
+}
+
+.icon > * {
+  font-size: inherit;
+}

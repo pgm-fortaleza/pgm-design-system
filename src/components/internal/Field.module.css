@@ -132,7 +132,7 @@
     box-sizing: border-box;
     min-width: 0;
     margin: 0;
-    padding: 0 var(--pgm-sys-space-150);
+    padding: 0 calc(var(--_label-x) - var(--pgm-sys-space-50) - var(--_outline-width));
     border: var(--_outline-width) solid var(--_outline);
     border-radius: inherit;
     text-align: start;
@@ -142,14 +142,21 @@
 
   .legend {
     display: block;
+    float: none;
     box-sizing: border-box;
+    width: auto;
     max-width: 0.01px;
     height: 11px;
+    margin: 0;
     padding: 0;
     overflow: hidden;
     visibility: hidden;
+    color: inherit;
+    font-family: var(--pgm-sys-typescale-body-small-font);
     font-size: var(--pgm-sys-typescale-body-small-size);
+    font-weight: var(--pgm-sys-typescale-body-small-weight);
     line-height: 11px;
+    letter-spacing: var(--pgm-sys-typescale-body-small-tracking);
     white-space: nowrap;
   }
 

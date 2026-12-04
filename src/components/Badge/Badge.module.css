@@ -1,0 +1,63 @@
+@layer pgm.components {
+  .wrapper {
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+  }
+
+  .badge {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border-radius: var(--pgm-sys-shape-corner-full);
+    background: var(--pgm-badge-color, var(--pgm-sys-color-error));
+    color: var(--pgm-badge-label-color, var(--pgm-sys-color-on-error));
+    pointer-events: none;
+  }
+
+  .small {
+    width: 6px;
+    height: 6px;
+  }
+
+  .large {
+    min-width: 16px;
+    height: 16px;
+    padding: 0 var(--pgm-sys-space-50);
+    font-family: var(--pgm-sys-typescale-label-small-font);
+    font-size: var(--pgm-sys-typescale-label-small-size);
+    font-weight: var(--pgm-sys-typescale-label-small-weight);
+    line-height: 16px;
+    letter-spacing: var(--pgm-sys-typescale-label-small-tracking);
+    white-space: nowrap;
+  }
+
+  .anchored {
+    position: absolute;
+    z-index: 1;
+  }
+
+  .anchored.small {
+    top: var(--pgm-badge-offset-y, 6px);
+    right: var(--pgm-badge-offset-x, 6px);
+  }
+
+  .anchored.large {
+    top: var(--pgm-badge-offset-y, 2px);
+    left: calc(100% - var(--pgm-badge-offset-x, 20px));
+  }
+
+  .visuallyHidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    border: 0;
+    white-space: nowrap;
+  }
+}

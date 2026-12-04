@@ -3,7 +3,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { Button } from "../Button";
 import { Dialog } from "../Dialog";
 import { IconButton } from "../IconButton";
-import { Menu, MenuDivider, MenuGroup, MenuItem, type MenuPlacement } from "./Menu";
+import { Menu, MenuDivider, MenuGroup, MenuItem, MenuLinkItem, type MenuPlacement } from "./Menu";
 
 const meta: Meta<typeof Menu> = {
   title: "Componentes/Menu",
@@ -162,4 +162,41 @@ function InDialog() {
 export const DentroDeDialogo: Story = {
   name: "Dentro de diálogo",
   render: () => <InDialog />,
+};
+
+export const Links: Story = {
+  name: "Itens como link",
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "`MenuLinkItem` é um `<a role=\"menuitem\">`: abre com Enter ou espaço, fecha o menu ao navegar e aceita `target`/`rel`. Para o React Router, passe `renderLink` no `Menu` (vale para todos os itens) ou no item.",
+      },
+    },
+  },
+  render: () => (
+    <div style={{ minHeight: 360 }}>
+      <WithAnchor
+        trigger={({ ref, open, toggle }) => (
+          <Button ref={ref} variant="text" trailingIcon={symbol("arrow_drop_down")} aria-haspopup="menu" aria-expanded={open} onClick={toggle}>
+            Serviços
+          </Button>
+        )}
+      >
+        <MenuLinkItem href="#debitos" icon="mintmark">
+          Consultar débitos
+        </MenuLinkItem>
+        <MenuLinkItem href="#parcelamentos" icon="checkbook">
+          Consultar parcelamentos
+        </MenuLinkItem>
+        <MenuLinkItem href="https://exemplo.gov.br" target="_blank" rel="noopener noreferrer" icon="local_library" trailingIcon="open_in_new">
+          Biblioteca digital
+        </MenuLinkItem>
+        <MenuDivider />
+        <MenuLinkItem href="#servicos" icon="info">
+          Ver todos os serviços
+        </MenuLinkItem>
+      </WithAnchor>
+    </div>
+  ),
 };

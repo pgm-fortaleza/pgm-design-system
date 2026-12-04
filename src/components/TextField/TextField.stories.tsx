@@ -122,3 +122,30 @@ export const ComMascara: Story = {
   name: "Com máscara",
   render: () => <Cpf />,
 };
+
+const hostReset = `
+@layer host-reset {
+  .host-reset legend { float: left; width: 100%; max-width: 100%; padding: 0; margin-bottom: .5rem; font-size: 1.5rem; line-height: inherit; letter-spacing: 1px; white-space: normal; }
+  .host-reset fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
+}
+`;
+
+export const ComResetDoBootstrap: Story = {
+  name: "Com reset do Bootstrap",
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Mesmos campos com as regras de `legend` e `fieldset` do reboot do Bootstrap numa camada abaixo de `pgm.components`, como a aplicação deve carregar CSS legado (`@layer reboot, pgm.components;`). O recorte da borda continua do tamanho do rótulo, com 4px de folga de cada lado, com borda de 1px ou 2px (foco).",
+      },
+    },
+  },
+  render: () => (
+    <div className="host-reset" style={{ display: "grid", gap: 24, maxWidth: 360 }}>
+      <style>{hostReset}</style>
+      <TextField label="Nome completo" defaultValue="Maria da Silva" />
+      <TextField label="CPF ou CNPJ" autoFocus />
+      <TextField label="Inscrição" error="Informe a inscrição" defaultValue="123" />
+    </div>
+  ),
+};
