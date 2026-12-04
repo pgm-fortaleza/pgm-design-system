@@ -1,9 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { ComponentProps } from "react";
 import { useEffect, useState } from "react";
 import { CircularProgress } from "./CircularProgress";
 import { LinearProgress } from "./LinearProgress";
 
-const meta: Meta<typeof LinearProgress> = {
+type Args = ComponentProps<typeof CircularProgress> & { kind: "linear" | "circular"; indeterminate: boolean };
+
+const meta: Meta<Args> = {
   title: "Componentes/Progress",
   component: LinearProgress,
   parameters: {
@@ -15,21 +18,28 @@ const meta: Meta<typeof LinearProgress> = {
     },
   },
   argTypes: {
-    value: { control: { type: "range", min: 0, max: 100 } },
+    kind: { name: "tipo", control: "inline-radio", options: ["linear", "circular"], description: "Só na história: `LinearProgress` ou `CircularProgress`" },
+    indeterminate: { name: "indeterminado", control: "boolean", description: "Sem `value`: gira até terminar" },
+    value: { control: { type: "range", min: 0, max: 100 }, description: "0 a 100" },
+    label: { control: "text", description: "Nome acessível" },
+    size: { control: { type: "range", min: 24, max: 96, step: 4 }, description: "Só no circular, em px" },
   },
-  args: { label: "Carregando processos", value: 40 },
+  args: { kind: "linear", indeterminate: false, label: "Carregando processos", value: 40, size: 48 },
 };
 
 export default meta;
 
-type Story = StoryObj<typeof LinearProgress>;
+type Story = StoryObj<Args>;
 
 export const Playground: Story = {
-  render: (args) => (
-    <div style={{ maxWidth: 360 }}>
-      <LinearProgress {...args} />
-    </div>
-  ),
+  render: ({ kind, indeterminate, value, size, ...args }) =>
+    kind === "circular" ? (
+      <CircularProgress {...args} size={size} value={indeterminate ? undefined : value} />
+    ) : (
+      <div style={{ maxWidth: 360 }}>
+        <LinearProgress {...args} value={indeterminate ? undefined : value} />
+      </div>
+    ),
 };
 
 export const Linear: Story = {

@@ -1,12 +1,16 @@
 import {
   createContext,
+  forwardRef,
   useContext,
   useId,
+  useMemo,
   type AnchorHTMLAttributes,
   type HTMLAttributes,
   type MouseEvent,
   type ReactNode,
+  type Ref,
 } from "react";
+import { mergeRefs } from "../internal/mergeRefs";
 import { IconButton } from "../IconButton";
 import { useModalDialog, useSwipeToClose } from "../internal/useModalDialog";
 import style from "./NavigationDrawer.module.css";
@@ -17,6 +21,7 @@ export interface NavigationDrawerLinkProps extends AnchorHTMLAttributes<HTMLAnch
   href: string;
   className: string;
   children: ReactNode;
+  ref?: Ref<HTMLAnchorElement>;
 }
 
 export interface NavigationDrawerProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
@@ -45,7 +50,7 @@ const closeIcon = (
   </svg>
 );
 
-export function NavigationDrawer(props: NavigationDrawerProps) {
+export const NavigationDrawer = forwardRef<HTMLElement, NavigationDrawerProps>(function NavigationDrawer(props, ref) {
   const {
     label,
     variant = "standard",
@@ -63,6 +68,7 @@ export function NavigationDrawer(props: NavigationDrawerProps) {
   const modal = variant === "modal";
   const dialog = useModalDialog(modal && open, onClose);
   const swipe = useSwipeToClose("x", -1, onClose);
+  const setDialogRef = useMemo(() => mergeRefs<HTMLDialogElement>(dialog.ref, ref as Ref<HTMLDialogElement>), [dialog.ref, ref]);
 
   const surface = (
     <>
@@ -83,7 +89,7 @@ export function NavigationDrawer(props: NavigationDrawerProps) {
 
   if (!modal) {
     return (
-      <div {...rest} className={[style.drawer, style.standard, className].filter(Boolean).join(" ")}>
+      <div {...rest} ref={ref as Ref<HTMLDivElement>} className={[style.drawer, style.standard, className].filter(Boolean).join(" ")}>
         {surface}
       </div>
     );
@@ -93,6 +99,15 @@ export function NavigationDrawer(props: NavigationDrawerProps) {
     <dialog
       {...(rest as HTMLAttributes<HTMLDialogElement>)}
       {...dialog}
+      ref={setDialogRef}
+      onMouseDown={(event) => {
+        dialog.onMouseDown(event);
+        rest.onMouseDown?.(event as never);
+      }}
+      onClick={(event) => {
+        dialog.onClick(event);
+        rest.onClick?.(event as never);
+      }}
       aria-label={label}
       className={[style.drawer, style.modal, className].filter(Boolean).join(" ")}
       {...swipe}
@@ -100,7 +115,7 @@ export function NavigationDrawer(props: NavigationDrawerProps) {
       {surface}
     </dialog>
   );
-}
+});
 
 export interface NavigationDrawerItemProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "children"> {
   href: string;
@@ -113,13 +128,14 @@ export interface NavigationDrawerItemProps extends Omit<AnchorHTMLAttributes<HTM
 
 const defaultLink = ({ children, ...props }: NavigationDrawerLinkProps) => <a {...props}>{children}</a>;
 
-export function NavigationDrawerItem(props: NavigationDrawerItemProps) {
+export const NavigationDrawerItem = forwardRef<HTMLAnchorElement, NavigationDrawerItemProps>(function NavigationDrawerItem(props, ref) {
   const { href, icon, active = false, badge, renderLink, onClick, className, children, ...rest } = props;
   const drawer = useContext(DrawerContext);
   const render = renderLink ?? drawer.renderLink ?? defaultLink;
 
   return render({
     ...rest,
+    ref,
     href,
     "aria-current": active ? "page" : rest["aria-current"],
     className: [style.item, active ? style.active : undefined, className].filter(Boolean).join(" "),
@@ -139,24 +155,25 @@ export function NavigationDrawerItem(props: NavigationDrawerItemProps) {
       </>
     ),
   });
-}
+});
 
-export interface NavigationDrawerSectionProps {
+export interface NavigationDrawerSectionProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
   label: ReactNode;
   children: ReactNode;
 }
 
-export function NavigationDrawerSection({ label, children }: NavigationDrawerSectionProps) {
+export const NavigationDrawerSection = forwardRef<HTMLDivElement, NavigationDrawerSectionProps>(function NavigationDrawerSection(props, ref) {
+  const { label, className, children, ...rest } = props;
   const id = useId();
   return (
-    <div role="group" aria-labelledby={id} className={style.section}>
+    <div role="group" aria-labelledby={id} {...rest} ref={ref} className={[style.section, className].filter(Boolean).join(" ")}>
       <span id={id} className={style.sectionLabel}>
         {label}
       </span>
       {children}
     </div>
   );
-}
+});
 
 export function NavigationDrawerDivider() {
   return <hr className={style.divider} />;

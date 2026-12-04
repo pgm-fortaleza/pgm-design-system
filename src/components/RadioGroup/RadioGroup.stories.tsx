@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { fn } from "storybook/test";
 import { useState } from "react";
 import { RadioGroup } from "./RadioGroup";
 
@@ -13,10 +14,29 @@ const meta: Meta<typeof RadioGroup> = {
       },
     },
   },
+  argTypes: {
+    label: { control: "text" },
+    options: { control: "object", description: "`value`, `label` e `disabled` de cada opção" },
+    orientation: { control: "inline-radio", options: ["vertical", "horizontal"] },
+    supportingText: { control: "text" },
+    error: { control: "text", description: "Texto de erro (ou `true` para só marcar)" },
+    required: { control: "boolean" },
+    disabled: { control: "boolean" },
+    defaultValue: { control: "text" },
+    value: { control: false },
+    name: { control: "text" },
+    onChange: { control: false },
+    onValueChange: { control: false },
+    onBlur: { control: false },
+  },
   args: {
     label: "Tipo de parte",
     name: "tipo",
     defaultValue: "pf",
+    orientation: "vertical",
+    required: false,
+    disabled: false,
+    onValueChange: fn(),
     options: [
       { value: "pf", label: "Pessoa física" },
       { value: "pj", label: "Pessoa jurídica" },

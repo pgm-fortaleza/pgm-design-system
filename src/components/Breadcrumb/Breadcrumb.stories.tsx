@@ -12,7 +12,16 @@ const meta: Meta<typeof Breadcrumb> = {
       },
     },
   },
+  argTypes: {
+    items: { control: "object", description: "Itens do caminho; o último é a página atual" },
+    maxItems: { control: { type: "number", min: 2, max: 8 }, description: "Acima disso, recolhe o meio em \"…\"" },
+    label: { control: "text", description: "Nome acessível da navegação" },
+    expandLabel: { control: "text", description: "Rótulo do botão \"…\"" },
+    renderLink: { control: false },
+  },
   args: {
+    label: "Você está em",
+    expandLabel: "Mostrar o caminho completo",
     items: [
       { label: "Início", href: "#inicio" },
       { label: "Caixa de processos", href: "#caixa" },

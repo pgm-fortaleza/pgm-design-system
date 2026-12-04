@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { fn } from "storybook/test";
 import { useState } from "react";
 import { Checkbox } from "./Checkbox";
 
@@ -13,7 +14,16 @@ const meta: Meta<typeof Checkbox> = {
       },
     },
   },
-  args: { label: "Processo sigiloso" },
+  argTypes: {
+    label: { control: "text" },
+    checked: { control: "select", options: [undefined, false, true], description: "Sem valor, o componente controla o próprio estado" },
+    indeterminate: { control: "boolean", description: "Parte dos itens selecionada (\"selecionar todos\")" },
+    error: { control: "boolean" },
+    disabled: { control: "boolean" },
+    required: { control: "boolean" },
+    onChange: { control: false },
+  },
+  args: { label: "Processo sigiloso", indeterminate: false, error: false, disabled: false, required: false, onChange: fn() },
 };
 
 export default meta;

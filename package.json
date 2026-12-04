@@ -16,6 +16,7 @@
   "files": [
     "dist/tokens",
     "dist/ui",
+    "dist/format",
     "NOTICE"
   ],
   "exports": {
@@ -32,16 +33,34 @@
       "import": "./dist/ui/index.js"
     },
     "./ui/style.css": "./dist/ui/style.css",
+    "./format": {
+      "types": "./dist/format/index.d.ts",
+      "import": "./dist/format/index.js"
+    },
     "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "ui": [
+        "./dist/ui/index.d.ts"
+      ],
+      "format": [
+        "./dist/format/index.d.ts"
+      ],
+      "tokens": [
+        "./dist/tokens/js/index.d.ts"
+      ]
+    }
   },
   "engines": {
     "node": ">=22.12"
   },
   "scripts": {
     "themes": "node scripts/generate-themes.mjs",
-    "build": "npm run build:tokens && npm run build:ui",
+    "build": "npm run build:tokens && npm run build:ui && npm run build:format",
     "build:tokens": "node scripts/build-tokens.mjs && node scripts/build-catalog.mjs",
     "build:ui": "vite build --config vite.lib.config.ts && tsc -p tsconfig.build.json",
+    "build:format": "rm -rf dist/format && tsc -p tsconfig.format.json",
     "changeset": "changeset",
     "version": "changeset version",
     "storybook": "npm run build && storybook dev -p 6006",

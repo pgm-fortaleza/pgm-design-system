@@ -51,6 +51,7 @@
   }
 
   .icon {
+    --pgm-icon-size: 1em;
     display: inline-flex;
     color: var(--pgm-sys-color-primary);
     font-size: 32px;

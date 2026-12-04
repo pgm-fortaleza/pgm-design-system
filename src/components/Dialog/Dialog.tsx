@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, type DialogHTMLAttributes, type ReactNode } from "react";
+import { forwardRef, useEffect, useId, useMemo, useRef, type DialogHTMLAttributes, type ReactNode } from "react";
+import { mergeRefs } from "../internal/mergeRefs";
 import { IconButton } from "../IconButton";
 import style from "./Dialog.module.css";
 
@@ -33,7 +34,8 @@ const sizes: Record<DialogSize, string> = {
   large: style.large,
 };
 
-export function Dialog({
+export const Dialog = forwardRef<HTMLDialogElement, DialogProps>(function Dialog(
+  {
   open,
   onClose,
   title,
@@ -47,8 +49,11 @@ export function Dialog({
   classNames = {},
   children,
   ...rest
-}: DialogProps) {
+  },
+  forwardedRef,
+) {
   const ref = useRef<HTMLDialogElement>(null);
+  const setRef = useMemo(() => mergeRefs(ref, forwardedRef), [forwardedRef]);
   const pressedOnBackdrop = useRef(false);
   const titleId = useId();
 
@@ -69,7 +74,7 @@ export function Dialog({
   return (
     <dialog
       {...rest}
-      ref={ref}
+      ref={setRef}
       className={[style.dialog, sizes[size], className].filter(Boolean).join(" ")}
       aria-labelledby={title ? titleId : undefined}
       onCancel={(event) => {
@@ -120,4 +125,4 @@ export function Dialog({
       )}
     </dialog>
   );
-}
+});

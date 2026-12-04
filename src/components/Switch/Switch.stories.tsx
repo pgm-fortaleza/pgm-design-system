@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { fn } from "storybook/test";
 import { Switch } from "./Switch";
 
 const meta: Meta<typeof Switch> = {
@@ -12,7 +13,15 @@ const meta: Meta<typeof Switch> = {
       },
     },
   },
-  args: { label: "Receber avisos por e-mail" },
+  argTypes: {
+    label: { control: "text" },
+    checked: { control: "select", options: [undefined, false, true], description: "Sem valor, o componente controla o próprio estado" },
+    icons: { control: "boolean", description: "Ícones de marcado e desmarcado no botão" },
+    labelPlacement: { control: "inline-radio", options: ["end", "start"] },
+    disabled: { control: "boolean" },
+    onChange: { control: false },
+  },
+  args: { label: "Receber avisos por e-mail", icons: false, labelPlacement: "end", disabled: false, onChange: fn() },
 };
 
 export default meta;

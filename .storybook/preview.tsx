@@ -104,7 +104,7 @@ const preview: Preview = {
     a11y: { test: "todo" },
     options: {
       storySort: {
-        order: ["Introdução", "Fundações", ["Cores", "Tipografia", "Ícones", "Forma e espaço", "Estados e movimento"], "Componentes"],
+        order: ["Introdução", "Fundações", ["Cores", "Tipografia", "Ícones", "Forma e espaço", "Estados e movimento"], "Componentes", "Utilitários"],
       },
     },
   },

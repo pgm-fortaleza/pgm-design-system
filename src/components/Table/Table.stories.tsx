@@ -71,7 +71,9 @@ const compactRow = (row: Contact) => (
   </>
 );
 
-const meta: Meta<typeof Table<Contact>> = {
+type Args = TableProps<Contact> & { rowCount: number; compact: boolean };
+
+const meta: Meta<Args> = {
   title: "Componentes/Table",
   component: Table<Contact>,
   parameters: {
@@ -83,25 +85,40 @@ const meta: Meta<typeof Table<Contact>> = {
     },
   },
   argTypes: {
-    loading: { control: "boolean" },
+    caption: { control: "text", description: "Título da tabela, lido por leitores de tela" },
+    loading: { control: "boolean", description: "Linhas-esqueleto e `aria-busy`" },
     loadingRows: { control: { type: "number", min: 1, max: 10 } },
-    caption: { control: "text" },
+    rowCount: { name: "linhas", control: { type: "range", min: 0, max: 12 }, description: "Só na história: quantas linhas de exemplo" },
+    compact: { name: "lista no celular", control: "boolean", description: "Passa `renderCompactRow` (abaixo de 840px vira lista)" },
+    emptyState: { control: "text", description: "Texto quando não há linhas (vira `EmptyState`)" },
+    columns: { control: false },
+    rows: { control: false },
+    rowKey: { control: false },
+    renderCompactRow: { control: false },
   },
   args: {
     caption: "Contatos",
     columns,
     rows: CONTACTS.slice(0, 5),
+    rowCount: 5,
+    compact: false,
+    emptyState: "Nenhum contato encontrado",
     rowKey: (row: Contact) => row.id,
     loading: false,
     loadingRows: 5,
   },
+  render: ({ rowCount: _rowCount, compact: _compact, ...args }) => <Table<Contact> {...args} />,
 };
 
 export default meta;
 
-type Story = StoryObj<TableProps<Contact>>;
+type Story = StoryObj<Args>;
 
-export const Playground: Story = {};
+export const Playground: Story = {
+  render: ({ rowCount, compact, rows: _rows, ...args }) => (
+    <Table<Contact> {...args} rows={CONTACTS.slice(0, rowCount)} renderCompactRow={compact ? compactRow : undefined} />
+  ),
+};
 
 export const Carregando: Story = {
   args: { loading: true },
@@ -122,7 +139,7 @@ export const ListaCompacta: Story = {
 
 export const ComPaginacao: Story = {
   name: "Com paginação",
-  render: function Render(args) {
+  render: function Render({ rowCount: _rowCount, compact: _compact, ...args }) {
     const [page, setPage] = useState(1);
     const perPage = 5;
     return (

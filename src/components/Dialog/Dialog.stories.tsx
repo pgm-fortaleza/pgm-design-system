@@ -4,6 +4,14 @@ import { fn } from "storybook/test";
 import { Button } from "../Button";
 import { Dialog, type DialogProps } from "./Dialog";
 
+const ICONS = {
+  nenhum: undefined,
+  delete: <span className="material-symbols-rounded">delete</span>,
+  warning: <span className="material-symbols-rounded">warning</span>,
+  schedule: <span className="material-symbols-rounded">schedule</span>,
+  info: <span className="material-symbols-rounded">info</span>,
+};
+
 const meta: Meta<typeof Dialog> = {
   title: "Componentes/Dialog",
   component: Dialog,
@@ -17,16 +25,23 @@ const meta: Meta<typeof Dialog> = {
   },
   argTypes: {
     size: { control: "inline-radio", options: ["small", "medium", "large"] },
-    dismissible: { control: "boolean" },
+    dismissible: { control: "boolean", description: "Esc e clique no fundo fecham" },
     title: { control: "text" },
-    closeLabel: { control: "text" },
+    closeLabel: { control: "text", description: "Rótulo do botão X; vazio esconde o botão" },
+    icon: { control: "select", options: ["nenhum", "delete", "warning", "schedule", "info"], mapping: ICONS, description: "Ícone acima do título (diálogo básico)" },
+    children: { control: "text", description: "Conteúdo" },
     open: { control: false },
+    onClose: { control: false },
+    actions: { control: false },
+    headerActions: { control: false },
+    classNames: { control: false },
   },
   args: {
     title: "Excluir item",
     closeLabel: "Fechar",
     size: "small",
     dismissible: true,
+    children: "O item sai da lista e não pode ser recuperado.",
     onClose: fn(),
   },
 };
@@ -70,6 +85,14 @@ function WithTrigger({ trigger, renderActions, ...args }: TriggerProps) {
     </>
   );
 }
+
+export const Playground: Story = {
+  render: ({ children, ...args }) => (
+    <WithTrigger {...args} trigger="Abrir diálogo">
+      <p style={{ margin: 0 }}>{children}</p>
+    </WithTrigger>
+  ),
+};
 
 export const Confirmacao: Story = {
   name: "Confirmação",

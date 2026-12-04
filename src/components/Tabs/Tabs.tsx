@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type HTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
+import { forwardRef, useEffect, useId, useRef, type HTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
 import { moveFocus } from "../internal/focus";
 import style from "./Tabs.module.css";
 
@@ -32,7 +32,7 @@ export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChang
 
 const count = new Intl.NumberFormat("pt-BR");
 
-export function Tabs(props: TabsProps) {
+export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(props, ref) {
   const {
     items,
     value,
@@ -67,7 +67,7 @@ export function Tabs(props: TabsProps) {
   };
 
   return (
-    <div {...rest} className={[style.tabs, style[variant], className].filter(Boolean).join(" ")}>
+    <div {...rest} ref={ref} className={[style.tabs, style[variant], className].filter(Boolean).join(" ")}>
       <div
         ref={listRef}
         role="tablist"
@@ -129,4 +129,4 @@ export function Tabs(props: TabsProps) {
         })}
     </div>
   );
-}
+});

@@ -10,7 +10,7 @@ export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement
 }
 
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(props, ref) {
-  const { id: idProp, label, indeterminate = false, error = false, disabled, className, ...rest } = props;
+  const { id: idProp, label, indeterminate = false, error = false, disabled, className, style: inline, ...rest } = props;
   const id = useStableId(idProp);
   const inner = useRef<HTMLInputElement>(null);
 
@@ -21,6 +21,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
   return (
     <label
       htmlFor={id}
+      style={inline}
       className={[style.root, error ? style.error : undefined, disabled ? style.disabled : undefined, className].filter(Boolean).join(" ")}
     >
       <span className={style.control}>

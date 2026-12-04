@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { fn } from "storybook/test";
 import { useRef, useState } from "react";
 import { Menu, MenuItem } from "../Menu";
 import { Chip } from "./Chip";
@@ -16,8 +17,18 @@ const meta: Meta<typeof Chip> = {
   },
   argTypes: {
     variant: { control: "inline-radio", options: ["assist", "filter", "input", "suggestion"] },
+    children: { control: "text" },
+    icon: { control: "select", options: [undefined, "event", "gavel", "person", "attach_file", "filter_list"], description: "Nome do símbolo à esquerda" },
+    selected: { control: "select", options: [undefined, false, true], description: "Só para `filter`" },
+    elevated: { control: "boolean" },
+    menu: { control: "boolean", description: "Seta de menu à direita (filtro que abre opções)" },
+    removeLabel: { control: "text", description: "Rótulo do botão de remover (`input`)" },
+    disabled: { control: "boolean" },
+    onClick: { control: false },
+    onSelectedChange: { control: false },
+    onRemove: { control: false },
   },
-  args: { children: "Agendar audiência", icon: "event", variant: "assist" },
+  args: { children: "Agendar audiência", icon: "event", variant: "assist", elevated: false, menu: false, disabled: false, removeLabel: "Remover", onClick: fn(), onSelectedChange: fn(), onRemove: fn() },
 };
 
 export default meta;

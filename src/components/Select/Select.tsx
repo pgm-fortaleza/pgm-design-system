@@ -4,7 +4,9 @@ import {
   useMemo,
   useRef,
   useState,
+  type CSSProperties,
   type FocusEvent,
+  type HTMLAttributes,
   type KeyboardEvent,
   type ReactElement,
   type ReactNode,
@@ -30,7 +32,8 @@ export interface SelectOptionGroup<T> {
 
 export type SelectItem<T> = T | SelectOptionGroup<T>;
 
-interface SelectBaseProps<T> {
+interface SelectBaseProps<T>
+  extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "defaultValue" | "children" | "placeholder" | "onBlur" | "id" | "className" | "style"> {
   label: ReactNode;
   options?: ReadonlyArray<SelectItem<T>>;
   getOptionLabel?(option: T): string;
@@ -52,6 +55,7 @@ interface SelectBaseProps<T> {
   leadingIcon?: string;
   density?: 0 | -1 | -2;
   className?: string;
+  style?: CSSProperties;
   noOptionsText?: string;
   loadingText?: string;
   minQueryText?: string;
@@ -115,7 +119,12 @@ function SelectInner<T>(props: SelectProps<T>, ref: Ref<HTMLElement>) {
     minQueryText,
     clearLabel = "Limpar seleção",
     onBlur,
-  } = props;
+    style: inline,
+    multiple: _multiple,
+    value: _value,
+    onChange: _onChange,
+    ...rest
+  } = props as SelectProps<T> & { multiple?: boolean };
   const id = useStableId(idProp);
   const listboxId = `${id}-listbox`;
   const typingSearch = searchable || Boolean(loadOptions);
@@ -358,6 +367,7 @@ function SelectInner<T>(props: SelectProps<T>, ref: Ref<HTMLElement>) {
         floating={hasValue || open || Boolean(text) || (props.multiple && hasValue)}
         focused={open}
         density={density}
+        style={inline}
         className={[className, style.select, props.multiple ? style.multiple : undefined].filter(Boolean).join(" ")}
         bodyClassName={props.multiple ? style.body : undefined}
         containerRef={(element) => {
@@ -390,6 +400,7 @@ function SelectInner<T>(props: SelectProps<T>, ref: Ref<HTMLElement>) {
             <>
               {chips}
               <input
+                {...(rest as HTMLAttributes<HTMLInputElement>)}
                 {...fieldControl}
                 ref={mergeRefs(ref as Ref<HTMLInputElement>, control as Ref<HTMLInputElement>)}
                 role="combobox"
@@ -420,6 +431,7 @@ function SelectInner<T>(props: SelectProps<T>, ref: Ref<HTMLElement>) {
             <>
               {chips}
               <div
+                {...(rest as HTMLAttributes<HTMLDivElement>)}
                 id={fieldControl.id}
                 ref={mergeRefs(ref as Ref<HTMLDivElement>, control as Ref<HTMLDivElement>)}
                 role="combobox"

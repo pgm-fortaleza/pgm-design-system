@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, forwardRef, useCallback, useContext, useEffect, useMemo, useRef, useState, type HTMLAttributes, type ReactNode } from "react";
 import { IconButton } from "../IconButton";
 import style from "./Snackbar.module.css";
 
@@ -7,7 +7,7 @@ export interface SnackbarAction {
   onClick(): void;
 }
 
-export interface SnackbarProps {
+export interface SnackbarProps extends Omit<HTMLAttributes<HTMLDivElement>, "children" | "role"> {
   message: string | null;
   onClose(): void;
   duration?: number;
@@ -22,7 +22,8 @@ const closeIcon = (
   </svg>
 );
 
-export function Snackbar({ message, onClose, duration, action, closeLabel, messageKey }: SnackbarProps) {
+export const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snackbar(props, ref) {
+  const { message, onClose, duration, action, closeLabel, messageKey, className, ...rest } = props;
   const timeout = duration ?? (action ? 8000 : 4000);
 
   useEffect(() => {
@@ -32,7 +33,7 @@ export function Snackbar({ message, onClose, duration, action, closeLabel, messa
   }, [message, messageKey, timeout, onClose]);
 
   return (
-    <div className={style.region} role="status" aria-live="polite">
+    <div {...rest} ref={ref} className={[style.region, className].filter(Boolean).join(" ")} role="status" aria-live="polite">
       {message && (
         <div key={messageKey} className={style.snackbar}>
           <span className={style.message}>{message}</span>
@@ -57,7 +58,7 @@ export function Snackbar({ message, onClose, duration, action, closeLabel, messa
       )}
     </div>
   );
-}
+});
 
 export interface SnackbarOptions {
   message: string;

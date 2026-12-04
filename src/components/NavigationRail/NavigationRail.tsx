@@ -1,4 +1,4 @@
-import { Fragment, useId, type MouseEventHandler, type ReactNode } from "react";
+import { Fragment, forwardRef, useId, type HTMLAttributes, type MouseEventHandler, type ReactNode } from "react";
 import style from "./NavigationRail.module.css";
 
 export interface NavigationRailItem {
@@ -23,21 +23,21 @@ export interface NavigationRailLinkProps {
   children: ReactNode;
 }
 
-export interface NavigationRailProps {
+export interface NavigationRailProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
   label: string;
   sections: ReadonlyArray<NavigationRailSection>;
   onNavigate?(): void;
   renderLink?(props: NavigationRailLinkProps): ReactNode;
-  className?: string;
 }
 
 const defaultLink = ({ children, ...props }: NavigationRailLinkProps) => <a {...props}>{children}</a>;
 
-export function NavigationRail({ label, sections, onNavigate, renderLink = defaultLink, className }: NavigationRailProps) {
+export const NavigationRail = forwardRef<HTMLElement, NavigationRailProps>(function NavigationRail(props, ref) {
+  const { label, sections, onNavigate, renderLink = defaultLink, className, ...rest } = props;
   const id = useId();
 
   return (
-    <nav aria-label={label} className={[style.rail, className].filter(Boolean).join(" ")}>
+    <nav {...rest} ref={ref} aria-label={label} className={[style.rail, className].filter(Boolean).join(" ")}>
       {sections
         .filter((section) => section.items.length > 0)
         .map((section) => {
@@ -72,4 +72,4 @@ export function NavigationRail({ label, sections, onNavigate, renderLink = defau
         })}
     </nav>
   );
-}
+});

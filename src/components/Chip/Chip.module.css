@@ -170,6 +170,7 @@
 }
 
 .chip .icon {
+  --pgm-icon-size: 1em;
   flex-shrink: 0;
   color: var(--_icon-color);
   font-size: var(--pgm-chip-icon-size, 18px);

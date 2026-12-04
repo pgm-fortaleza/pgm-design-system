@@ -8,6 +8,7 @@ export * from "./Chip";
 export * from "./DatePicker";
 export * from "./Dialog";
 export * from "./EmptyState";
+export * from "./Icon";
 export * from "./IconButton";
 export * from "./Menu";
 export * from "./NavigationDrawer";

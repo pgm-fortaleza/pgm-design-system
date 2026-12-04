@@ -236,6 +236,7 @@
 }
 
 .item .icon {
+  --pgm-icon-size: 1em;
   flex-shrink: 0;
   width: var(--pgm-sys-icon-body-large-size);
   font-size: var(--pgm-sys-icon-body-large-size);

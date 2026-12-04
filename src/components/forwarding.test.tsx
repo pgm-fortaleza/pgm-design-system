@@ -1,0 +1,100 @@
+import { render } from "@testing-library/react";
+import { createRef, type ReactElement, type Ref } from "react";
+import { describe, expect, it } from "vitest";
+import * as ui from ".";
+
+const noop = () => {};
+const PROPS = { className: "pgm-alvo", style: { marginTop: "7px" }, "data-cy": "alvo" } as const;
+
+type Kind = "root" | "control" | "group";
+type Case = [name: string, kind: Kind, build: (ref: Ref<never>) => ReactElement];
+
+const anchor = { current: document.createElement("button") };
+
+const CASES: Case[] = [
+  ["Avatar", "root", (ref) => <ui.Avatar ref={ref} name="Maria da Silva" {...PROPS} />],
+  ["Badge", "root", (ref) => <ui.Badge ref={ref} count={3} {...PROPS} />],
+  ["BottomSheet", "root", (ref) => <ui.BottomSheet ref={ref} open onClose={noop} label="Filtros" {...PROPS}>Conteúdo</ui.BottomSheet>],
+  ["Breadcrumb", "root", (ref) => <ui.Breadcrumb ref={ref} items={[{ label: "Início", href: "/" }, { label: "Processos" }]} {...PROPS} />],
+  ["Button", "root", (ref) => <ui.Button ref={ref} {...PROPS}>Salvar</ui.Button>],
+  ["Checkbox", "control", (ref) => <ui.Checkbox ref={ref} label="Sigiloso" {...PROPS} />],
+  ["Chip", "root", (ref) => <ui.Chip ref={ref} {...PROPS}>Audiência</ui.Chip>],
+  ["CircularProgress", "root", (ref) => <ui.CircularProgress ref={ref} label="Carregando" {...PROPS} />],
+  ["DatePicker", "control", (ref) => <ui.DatePicker ref={ref} label="Data" value={null} onChange={noop} {...PROPS} />],
+  ["DateRangePicker", "control", (ref) => <ui.DateRangePicker ref={ref} label="Período" value={{ start: null, end: null }} onChange={noop} {...PROPS} />],
+  ["Dialog", "root", (ref) => <ui.Dialog ref={ref} open onClose={noop} title="Excluir" {...PROPS}>Conteúdo</ui.Dialog>],
+  ["EmptyState", "root", (ref) => <ui.EmptyState ref={ref} title="Nada por aqui" {...PROPS} />],
+  ["Icon", "root", (ref) => <ui.Icon ref={ref} name="search" {...PROPS} />],
+  ["IconButton", "root", (ref) => <ui.IconButton ref={ref} icon="search" label="Buscar" {...PROPS} />],
+  ["LinearProgress", "root", (ref) => <ui.LinearProgress ref={ref} label="Carregando" {...PROPS} />],
+  ["Menu", "root", (ref) => <ui.Menu ref={ref} open onClose={noop} anchor={anchor} {...PROPS}><ui.MenuItem>Editar</ui.MenuItem></ui.Menu>],
+  ["MenuItem", "root", (ref) => <ui.Menu open onClose={noop} anchor={anchor}><ui.MenuItem ref={ref} {...PROPS}>Editar</ui.MenuItem></ui.Menu>],
+  ["MenuLinkItem", "root", (ref) => <ui.Menu open onClose={noop} anchor={anchor}><ui.MenuLinkItem ref={ref} href="/a" {...PROPS}>Abrir</ui.MenuLinkItem></ui.Menu>],
+  ["NavigationDrawer", "root", (ref) => <ui.NavigationDrawer ref={ref} label="Menu" {...PROPS}><ui.NavigationDrawerItem href="/">Início</ui.NavigationDrawerItem></ui.NavigationDrawer>],
+  ["NavigationDrawerItem", "root", (ref) => <ui.NavigationDrawer label="Menu"><ui.NavigationDrawerItem ref={ref} href="/" {...PROPS}>Início</ui.NavigationDrawerItem></ui.NavigationDrawer>],
+  ["NavigationDrawerSection", "root", (ref) => <ui.NavigationDrawer label="Menu"><ui.NavigationDrawerSection ref={ref} label="Seção" {...PROPS}><ui.NavigationDrawerItem href="/">Início</ui.NavigationDrawerItem></ui.NavigationDrawerSection></ui.NavigationDrawer>],
+  ["NavigationRail", "root", (ref) => <ui.NavigationRail ref={ref} label="Menu" sections={[{ key: "s", label: "Seção", items: [{ key: "i", label: "Início", href: "/", icon: "home" }] }]} {...PROPS} />],
+  ["Pagination", "root", (ref) => <ui.Pagination ref={ref} page={1} perPage={10} total={30} onChange={noop} {...PROPS} />],
+  ["Pill", "root", (ref) => <ui.Pill ref={ref} selected={false} onChange={noop} {...PROPS}>Urgente</ui.Pill>],
+  ["Radio", "control", (ref) => <ui.Radio ref={ref} label="Sim" value="s" {...PROPS} />],
+  ["RadioGroup", "group", (ref) => <ui.RadioGroup ref={ref} label="Tipo" name="tipo" options={[{ value: "a", label: "A" }]} {...PROPS} />],
+  ["SegmentedButton", "root", (ref) => <ui.SegmentedButton ref={ref} label="Escopo" value="a" onChange={noop} options={[{ value: "a", label: "A" }, { value: "b", label: "B" }]} {...PROPS} />],
+  ["Select", "control", (ref) => <ui.Select ref={ref} label="Assunto" value={null} onChange={noop} options={["A", "B"]} {...PROPS} />],
+  ["Skeleton", "root", (ref) => <ui.Skeleton ref={ref} {...PROPS} />],
+  ["Snackbar", "root", (ref) => <ui.Snackbar ref={ref} message="Salvo" onClose={noop} {...PROPS} />],
+  ["StatusTag", "root", (ref) => <ui.StatusTag ref={ref} {...PROPS}>Ativo</ui.StatusTag>],
+  ["Switch", "control", (ref) => <ui.Switch ref={ref} label="Avisos" {...PROPS} />],
+  ["Table", "root", (ref) => <ui.Table ref={ref} caption="Processos" columns={[{ key: "n", header: "Número", render: (row: { n: string }) => row.n }]} rows={[{ n: "1" }]} rowKey={(row) => row.n} {...PROPS} />],
+  ["Tabs", "root", (ref) => <ui.Tabs ref={ref} items={[{ value: "a", label: "A", content: "Conteúdo" }]} value="a" onChange={noop} {...PROPS} />],
+  ["TextField", "control", (ref) => <ui.TextField ref={ref} label="Nome" {...PROPS} />],
+  ["TopAppBar", "root", (ref) => <ui.TopAppBar ref={ref} title="Portal" {...PROPS} />],
+];
+
+describe("repasse de ref, className, style e atributos", () => {
+  it("cobre todos os componentes exportados", () => {
+    const exported = Object.entries(ui)
+      .filter(([name, value]) => /^[A-Z]/.test(name) && (typeof value === "function" || typeof value === "object"))
+      .map(([name]) => name);
+    const covered = new Set(CASES.map(([name]) => name));
+    const ignored = new Set(["MenuDivider", "MenuGroup", "NavigationDrawerDivider", "SnackbarProvider", "Tooltip"]);
+    expect(exported.filter((name) => !covered.has(name) && !ignored.has(name))).toEqual([]);
+  });
+
+  it.each(CASES)("%s", (_, kind, build) => {
+    const ref = createRef<HTMLElement>();
+    const { baseElement } = render(build(ref as Ref<never>));
+    const target = baseElement.querySelector<HTMLElement>('[data-cy="alvo"]');
+    const styled = baseElement.querySelector<HTMLElement>(".pgm-alvo");
+
+    expect(ref.current).toBeInstanceOf(HTMLElement);
+    expect(target).not.toBeNull();
+    expect(styled).not.toBeNull();
+    expect(styled!.style.marginTop).toBe("7px");
+
+    if (kind === "root") {
+      expect(target).toBe(ref.current);
+      expect(styled).toBe(ref.current);
+    } else if (kind === "control") {
+      expect(ref.current!.matches("input, button, textarea, [role=combobox]")).toBe(true);
+      expect(target).toBe(ref.current);
+    } else {
+      expect(ref.current!.matches("input")).toBe(true);
+      expect(target).toBe(styled);
+    }
+  });
+});
+
+describe("tipos de ref", () => {
+  it("TextField aceita ref de input e de textarea", () => {
+    const input = createRef<HTMLInputElement>();
+    const area = createRef<HTMLTextAreaElement>();
+    render(
+      <>
+        <ui.TextField ref={input} label="Nome" />
+        <ui.TextField ref={area} label="Observação" multiline />
+      </>,
+    );
+    expect(input.current).toBeInstanceOf(HTMLInputElement);
+    expect(area.current).toBeInstanceOf(HTMLTextAreaElement);
+  });
+});

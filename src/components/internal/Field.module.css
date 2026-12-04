@@ -261,6 +261,7 @@
 }
 
 .container .icon {
+  --pgm-icon-size: 1em;
   flex-shrink: 0;
   color: var(--_icon);
   font-size: var(--pgm-sys-icon-body-large-size);
@@ -268,5 +269,6 @@
 }
 
 .container .errorIcon {
+  --pgm-icon-size: 1em;
   color: var(--pgm-sys-color-error);
 }

@@ -131,6 +131,7 @@
   }
 
   .icon {
+    --pgm-icon-size: 1em;
     position: absolute;
     opacity: 0;
   }

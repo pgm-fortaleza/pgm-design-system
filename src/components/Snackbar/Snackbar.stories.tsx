@@ -16,11 +16,22 @@ const meta: Meta<typeof Snackbar> = {
   },
   argTypes: {
     message: { control: "text" },
-    duration: { control: { type: "number", min: 1000, step: 500 } },
+    duration: { control: { type: "number", min: 1000, step: 500 }, description: "Em ms. Padrão: 4 s, ou 8 s com ação" },
+    action: {
+      control: "select",
+      options: ["nenhuma", "desfazer", "ver"],
+      mapping: { nenhuma: undefined, desfazer: { label: "Desfazer", onClick: () => undefined }, ver: { label: "Ver", onClick: () => undefined } },
+      description: "Botão de texto à direita",
+    },
+    closeLabel: { control: "text", description: "Rótulo do X; vazio esconde o botão" },
+    onClose: { control: false },
+    messageKey: { control: false },
   },
   args: {
     message: "Contato salvo.",
     duration: 4000,
+    action: "nenhuma" as never,
+    closeLabel: "",
   },
 };
 
@@ -39,7 +50,7 @@ export const Playground: Story = {
           <Button variant="outlined" onClick={() => setMessage("Notícia publicada no portal.")}>Publicar notícia</Button>
           <Button variant="outlined" onClick={() => setMessage("Não foi possível salvar. Tente novamente.")}>Simular erro</Button>
         </div>
-        <Snackbar message={message} duration={args.duration} onClose={close} />
+        <Snackbar message={message} duration={args.duration} action={args.action} closeLabel={args.closeLabel || undefined} onClose={close} />
       </>
     );
   },

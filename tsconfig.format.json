@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "sourceMap": true,
+    "lib": ["ES2020"],
+    "types": [],
+    "rootDir": "src/format",
+    "outDir": "dist/format"
+  },
+  "include": ["src/format"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.stories.tsx"]
+}

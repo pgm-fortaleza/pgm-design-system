@@ -15,12 +15,13 @@ export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 }
 
 export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(props, ref) {
-  const { id: idProp, label, error = false, disabled, className, ...rest } = props;
+  const { id: idProp, label, error = false, disabled, className, style: inline, ...rest } = props;
   const id = useStableId(idProp);
 
   return (
     <label
       htmlFor={id}
+      style={inline}
       className={[style.root, error ? style.error : undefined, disabled ? style.disabled : undefined, className].filter(Boolean).join(" ")}
     >
       <span className={style.control}>

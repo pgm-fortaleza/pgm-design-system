@@ -23,6 +23,103 @@ type Story = StoryObj;
 
 const FERIADOS_2026 = ["2026-12-08", "2026-12-25", "2026-12-31"];
 
+interface PlaygroundArgs {
+  range: boolean;
+  label: string;
+  withTime: boolean;
+  minuteStep: number;
+  minTime: string;
+  maxTime: string;
+  min: string;
+  max: string;
+  weekdaysOnly: boolean;
+  holidays: boolean;
+  minDays: number;
+  maxDays: number;
+  required: boolean;
+  disabled: boolean;
+  readOnly: boolean;
+  error: string;
+  supportingText: string;
+  density: 0 | -1 | -2;
+}
+
+function PlaygroundPicker({ range, weekdaysOnly, holidays, error, minDays, maxDays, withTime, minuteStep, minTime, maxTime, ...args }: PlaygroundArgs) {
+  const [day, setDay] = useState<string | null>(null);
+  const [period, setPeriod] = useState<DateRange>({ start: null, end: null });
+  const common = {
+    ...args,
+    min: args.min || undefined,
+    max: args.max || undefined,
+    error: error || undefined,
+    disabledWeekdays: weekdaysOnly ? [0, 6] : undefined,
+    disabledDates: holidays ? FERIADOS_2026 : undefined,
+  };
+  return (
+    <div style={{ display: "grid", gap: 8 }}>
+      {range ? (
+        <DateRangePicker key="range" {...common} minDays={minDays || undefined} maxDays={maxDays || undefined} value={period} onChange={setPeriod} />
+      ) : (
+        <DatePicker
+          key={`day-${withTime}`}
+          {...common}
+          withTime={withTime}
+          minuteStep={minuteStep}
+          minTime={minTime || undefined}
+          maxTime={maxTime || undefined}
+          value={day}
+          onChange={setDay}
+        />
+      )}
+      <span className="pgm-body-small">Valor: {range ? JSON.stringify(period) : (day ?? "vazio")}</span>
+    </div>
+  );
+}
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  argTypes: {
+    range: { name: "período", control: "boolean", description: "`DateRangePicker` em vez de `DatePicker`" },
+    label: { control: "text" },
+    withTime: { control: "boolean", description: "Data e hora (só `DatePicker`)" },
+    minuteStep: { control: { type: "number", min: 1, max: 60 }, description: "Passo dos minutos (com hora)" },
+    minTime: { control: "text", description: "Hora mínima, `HH:mm`" },
+    maxTime: { control: "text", description: "Hora máxima, `HH:mm`" },
+    min: { control: "text", description: "Data mínima, `aaaa-mm-dd`" },
+    max: { control: "text", description: "Data máxima, `aaaa-mm-dd`" },
+    weekdaysOnly: { name: "só dias úteis", control: "boolean", description: "`disabledWeekdays={[0, 6]}`" },
+    holidays: { name: "sem feriados", control: "boolean", description: "`disabledDates` com os feriados de dezembro" },
+    minDays: { control: { type: "number", min: 0 }, description: "Período mínimo, em dias (só período)" },
+    maxDays: { control: { type: "number", min: 0 }, description: "Período máximo, em dias (só período)" },
+    required: { control: "boolean" },
+    disabled: { control: "boolean" },
+    readOnly: { control: "boolean" },
+    error: { control: "text", description: "Texto de erro" },
+    supportingText: { control: "text" },
+    density: { control: "inline-radio", options: [0, -1, -2] },
+  },
+  args: {
+    range: false,
+    label: "Data da audiência",
+    withTime: false,
+    minuteStep: 15,
+    minTime: "",
+    maxTime: "",
+    min: "",
+    max: "",
+    weekdaysOnly: false,
+    holidays: false,
+    minDays: 0,
+    maxDays: 0,
+    required: false,
+    disabled: false,
+    readOnly: false,
+    error: "",
+    supportingText: "",
+    density: 0,
+  },
+  render: (args) => <PlaygroundPicker {...args} />,
+};
+
 function Simples() {
   const [value, setValue] = useState<string | null>(null);
   return (

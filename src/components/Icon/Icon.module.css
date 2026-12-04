@@ -1,0 +1,23 @@
+@layer pgm.components {
+  .icon {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    overflow: hidden;
+    color: var(--pgm-icon-color, inherit);
+    font-family: "Material Symbols Rounded";
+    font-size: var(--pgm-icon-size, 24px);
+    font-style: normal;
+    font-weight: normal;
+    font-feature-settings: "liga";
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    direction: ltr;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+}

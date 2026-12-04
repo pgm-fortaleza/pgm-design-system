@@ -5,6 +5,7 @@ import {
   useState,
   type ChangeEvent,
   type FocusEvent,
+  type InputHTMLAttributes,
   type KeyboardEvent,
   type ReactNode,
 } from "react";
@@ -30,7 +31,9 @@ import {
 import { Surface, isCoarsePointer } from "./Surface";
 import { TimeInput, type TimeValue } from "./TimeInput";
 
-interface CommonProps extends DateRules {
+interface CommonProps
+  extends DateRules,
+    Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "onChange" | "min" | "max" | "type" | "children" | "size" | "label"> {
   label: ReactNode;
   id?: string;
   name?: string;
@@ -120,6 +123,14 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
     unavailableTimeText = "Horário indisponível",
     openLabel = "Abrir calendário",
     onBlur,
+    onKeyDown,
+    style: inline,
+    min: _min,
+    max: _max,
+    disabledWeekdays: _disabledWeekdays,
+    disabledDates: _disabledDates,
+    isDateDisabled: _isDateDisabled,
+    ...rest
   } = props;
   const rules = rulesOf(props);
   const id = useStableId(idProp);
@@ -240,6 +251,7 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
         placeholder={placeholder ?? (withTime ? "dd/mm/aaaa hh:mm" : "dd/mm/aaaa")}
         density={density}
         className={className}
+        style={inline}
         focused={open}
         containerRef={(element) => {
           container.current = element;
@@ -257,6 +269,7 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
       >
         {(control) => (
           <input
+            {...rest}
             {...control}
             ref={mergeRefs(ref, input)}
             inputMode="numeric"
@@ -267,7 +280,10 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
             readOnly={readOnly}
             onChange={handleChange}
             onBlur={handleBlur}
-            onKeyDown={handleKeyDown}
+            onKeyDown={(event) => {
+              onKeyDown?.(event);
+              if (!event.defaultPrevented) handleKeyDown(event);
+            }}
           />
         )}
       </Field>
@@ -330,6 +346,14 @@ export const DateRangePicker = forwardRef<HTMLInputElement, DateRangePickerProps
     unavailableText = "Período indisponível",
     openLabel = "Abrir calendário",
     onBlur,
+    onKeyDown,
+    style: inline,
+    min: _min,
+    max: _max,
+    disabledWeekdays: _disabledWeekdays,
+    disabledDates: _disabledDates,
+    isDateDisabled: _isDateDisabled,
+    ...rest
   } = props;
   const rules = rulesOf(props);
   const id = useStableId(idProp);
@@ -458,6 +482,7 @@ export const DateRangePicker = forwardRef<HTMLInputElement, DateRangePickerProps
         placeholder={placeholder ?? "dd/mm/aaaa – dd/mm/aaaa"}
         density={density}
         className={className}
+        style={inline}
         focused={open}
         containerRef={(element) => {
           container.current = element;
@@ -475,6 +500,7 @@ export const DateRangePicker = forwardRef<HTMLInputElement, DateRangePickerProps
       >
         {(control) => (
           <input
+            {...rest}
             {...control}
             ref={mergeRefs(ref, input)}
             inputMode="numeric"
@@ -486,6 +512,8 @@ export const DateRangePicker = forwardRef<HTMLInputElement, DateRangePickerProps
             onChange={handleChange}
             onBlur={handleBlur}
             onKeyDown={(event) => {
+              onKeyDown?.(event);
+              if (event.defaultPrevented) return;
               if (event.altKey && event.key === "ArrowDown") {
                 event.preventDefault();
                 openPicker();

@@ -38,6 +38,7 @@
 }
 
 .emptyState .icon {
+  --pgm-icon-size: 1em;
   color: var(--pgm-empty-state-icon-color, var(--pgm-sys-color-on-surface-variant));
   font-size: var(--pgm-empty-state-icon-size, var(--pgm-sys-icon-display-small-size));
   line-height: 1;

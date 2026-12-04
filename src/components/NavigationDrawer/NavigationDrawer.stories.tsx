@@ -1,9 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { ComponentProps } from "react";
+import { fn } from "storybook/test";
 import { useState } from "react";
 import { Button } from "../Button";
 import { NavigationDrawer, NavigationDrawerDivider, NavigationDrawerItem, NavigationDrawerSection } from "./NavigationDrawer";
 
-const meta: Meta<typeof NavigationDrawer> = {
+type Args = ComponentProps<typeof NavigationDrawer> & { width: number; showFooter: boolean };
+
+const meta: Meta<Args> = {
   title: "Componentes/NavigationDrawer",
   component: NavigationDrawer,
   parameters: {
@@ -14,11 +18,71 @@ const meta: Meta<typeof NavigationDrawer> = {
       },
     },
   },
+  argTypes: {
+    variant: { control: "inline-radio", options: ["standard", "modal"], description: "`standard` no fluxo da página; `modal` por cima, com fundo" },
+    label: { control: "text", description: "Nome acessível da navegação" },
+    headline: { control: "text", description: "Título acima dos itens" },
+    closeLabel: { control: "text", description: "Rótulo do botão de fechar (só no modal)" },
+    open: { control: false },
+    onClose: { control: false },
+    header: { control: false },
+    footer: { control: false },
+    renderLink: { control: false },
+    children: { control: false },
+    width: { name: "largura (px)", control: { type: "range", min: 240, max: 400, step: 4 }, description: "`--pgm-navigation-drawer-width`" },
+    showFooter: { name: "rodapé", control: "boolean", description: "Só na história: mostra o `footer`" },
+  },
+  args: { variant: "standard", label: "Navegação principal", headline: "", closeLabel: "Fechar menu", width: 300, showFooter: true, onClose: fn() },
 };
 
 export default meta;
 
-type Story = StoryObj<typeof NavigationDrawer>;
+type Story = StoryObj<Args>;
+
+export const Playground: Story = {
+  render: function Render({ width, showFooter, ...args }) {
+    const [open, setOpen] = useState(false);
+    const [active, setActive] = useState("#debitos");
+    const modal = args.variant === "modal";
+    const drawer = (
+      <NavigationDrawer
+        {...args}
+        headline={args.headline || undefined}
+        open={open}
+        onClose={() => {
+          args.onClose?.();
+          setOpen(false);
+        }}
+        style={{ ["--pgm-navigation-drawer-width" as string]: `${width}px` }}
+        footer={
+          showFooter ? (
+            <Button variant="outlined" fullWidth icon={<span className="material-symbols-rounded">admin_panel_settings</span>} href="#atendente">
+              Área do atendente
+            </Button>
+          ) : undefined
+        }
+      >
+        <Items active={active} onSelect={setActive} />
+      </NavigationDrawer>
+    );
+    if (modal) {
+      return (
+        <>
+          <Button variant="tonal" icon={<span className="material-symbols-rounded">menu</span>} onClick={() => setOpen(true)}>
+            Abrir menu
+          </Button>
+          {drawer}
+        </>
+      );
+    }
+    return (
+      <div style={{ display: "flex", gap: 24, minHeight: 640, background: "var(--pgm-sys-color-surface-container)", padding: 8 }}>
+        {drawer}
+        <main style={{ flex: 1, borderRadius: 20, background: "var(--pgm-sys-color-surface)" }} />
+      </div>
+    );
+  },
+};
 
 const services = [
   { href: "#debitos", icon: "mintmark", label: "Consultar débitos" },

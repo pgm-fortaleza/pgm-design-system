@@ -16,6 +16,26 @@ function tone(hex, value) {
 
 const STATUS = { info: "blue", success: "green", warning: "yellow" };
 
+const TEAL_HUE = 190;
+const TEAL_CHROMA = 36;
+const TONES = {
+  light: { "": 40, "on-": 100, container: 90, "on-container": 30 },
+  dark: { "": 80, "on-": 20, container: 30, "on-container": 90 },
+};
+
+function teal(mode) {
+  const palette = TonalPalette.fromHueAndChroma(TEAL_HUE, TEAL_CHROMA);
+  const t = TONES[mode];
+  return {
+    teal: hexFromArgb(palette.tone(t[""])),
+    "on-teal": hexFromArgb(palette.tone(t["on-"])),
+    "teal-container": hexFromArgb(palette.tone(t.container)),
+    "on-teal-container": hexFromArgb(palette.tone(t["on-container"])),
+  };
+}
+
+export const CATEGORICAL = ["blue", "teal", "green", "yellow", "orange", "red", "pink", "purple", "gray"];
+
 for (const [slug, modes] of Object.entries(figma)) {
   for (const [mode, roles] of Object.entries(modes)) {
     const light = modes.light;
@@ -33,9 +53,17 @@ for (const [slug, modes] of Object.entries(figma)) {
       tokens[`on-${group}-fixed-variant`] = color(light[`on-${group}-container`]);
     }
 
-    for (const [name, value] of Object.entries(chart[mode])) {
+    for (const [name, value] of Object.entries({ ...chart[mode], ...teal(mode) })) {
       tokens[`chart-${name}`] = color(value);
     }
+
+    CATEGORICAL.forEach((hue, index) => {
+      const n = index + 1;
+      tokens[`categorical-${n}`] = alias(`chart-${hue}`);
+      tokens[`on-categorical-${n}`] = alias(`chart-on-${hue}`);
+      tokens[`categorical-${n}-container`] = alias(`chart-${hue}-container`);
+      tokens[`on-categorical-${n}-container`] = alias(`chart-on-${hue}-container`);
+    });
 
     for (const [status, hue] of Object.entries(STATUS)) {
       tokens[status] = alias(`chart-${hue}`);

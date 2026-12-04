@@ -1,10 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { ComponentProps } from "react";
 import { IconButton } from "../IconButton";
 import { Badge } from "./Badge";
 
 const symbol = (name: string) => <span className="material-symbols-rounded">{name}</span>;
 
-const meta: Meta<typeof Badge> = {
+type Args = ComponentProps<typeof Badge> & { anchor: "ícone" | "nenhum" };
+
+const meta: Meta<Args> = {
   title: "Componentes/Badge",
   component: Badge,
   parameters: {
@@ -15,19 +18,35 @@ const meta: Meta<typeof Badge> = {
       },
     },
   },
-  args: { count: 4, max: 999 },
+  argTypes: {
+    count: { control: { type: "number", min: 0 }, description: "Número exibido. Sem `count` e com `dot`, mostra só o ponto." },
+    max: { control: { type: "number", min: 1 }, description: "Acima disso, mostra \"max+\"" },
+    dot: { control: "boolean", description: "Ponto pequeno, sem número" },
+    showZero: { control: "boolean", description: "Mostra o selo com zero" },
+    label: { control: "text", description: "Texto completo para o leitor de tela" },
+    anchor: {
+      name: "ancorado em",
+      control: "inline-radio",
+      options: ["ícone", "nenhum"],
+      description: "Só na história: com `children`, o selo fica preso no canto",
+    },
+  },
+  args: { count: 4, max: 999, dot: false, showZero: false, label: "4 notificações novas", anchor: "ícone" },
 };
 
 export default meta;
 
-type Story = StoryObj<typeof Badge>;
+type Story = StoryObj<Args>;
 
 export const Playground: Story = {
-  render: (args) => (
-    <Badge {...args} label={args.count ? `${args.count} notificações novas` : undefined}>
-      <IconButton label="Notificações" icon={symbol("notifications")} />
-    </Badge>
-  ),
+  render: ({ anchor, ...args }) =>
+    anchor === "nenhum" ? (
+      <Badge {...args} />
+    ) : (
+      <Badge {...args}>
+        <IconButton label="Notificações" icon={symbol("notifications")} />
+      </Badge>
+    ),
 };
 
 export const Variants: Story = {
