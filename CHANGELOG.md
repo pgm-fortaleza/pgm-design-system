@@ -1,5 +1,15 @@
 # @pgm/design-system
 
+## 0.4.0
+
+### Minor Changes
+
+- Adiciona `TopAppBar`, `NavigationDrawer` (padrão e modal), `BottomSheet`, `MenuLinkItem` (item de menu como link, com `renderLink` no `Menu`), `SnackbarProvider` com `useSnackbar` (fila, ação e botão de fechar), `Avatar` e `Badge`.
+
+  Corrige a animação do `Button` e do `IconButton` redondos ao pressionar: o canto redondo agora é metade da altura, então a forma passa direto de pílula para o canto pressionado, sem ir e voltar.
+
+  Corrige o recorte da borda dos campos: o `legend` zera `float`, `width` e `margin` herdados de resets como o do Bootstrap, usa o mesmo espaçamento de letras do rótulo e compensa a largura da borda, ficando com 4px de folga de cada lado do rótulo com borda de 1px ou 2px.
+
 ## 0.3.1
 
 ### Patch Changes
@@ -19,7 +29,7 @@
   - `Chip`: `assist`, `filter` (com `menu` para abrir um `Menu`), `input` (remover pelo botão, Backspace ou Delete) e `suggestion`, com `elevated`.
   - `Pill` passa a ser o `Chip variant="filter"` com a API antiga, mantido como nome obsoleto.
 
-- 842af82: Componentes de navegação.
+- Componentes de navegação.
 
   - `Menu`, `MenuItem`, `MenuGroup` e `MenuDivider`: menu do MD3 na camada superior da página (Popover API), com ícone, texto de apoio, atalho, item destrutivo, itens `checkbox` e `radio`, troca de lado quando não cabe e teclado do APG (setas, Home, End, letra inicial, Esc devolve o foco). Funciona dentro do `Dialog`.
   - `Tabs`: abas `primary` e `secondary`, fixas ou roláveis, com ícone, contagem em pílula, painéis opcionais (`content`) e `keepMounted`.

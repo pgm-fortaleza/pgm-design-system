@@ -5,8 +5,10 @@ import {
   useContext,
   useId,
   useLayoutEffect,
+  type AnchorHTMLAttributes,
   type ButtonHTMLAttributes,
   type HTMLAttributes,
+  type MouseEvent,
   type KeyboardEvent,
   type ReactNode,
   type RefObject,
@@ -24,11 +26,21 @@ export interface MenuProps extends Omit<HTMLAttributes<HTMLDivElement>, "childre
   anchor: RefObject<HTMLElement | null>;
   placement?: MenuPlacement;
   label?: string;
+  renderLink?(props: MenuLinkRenderProps): ReactNode;
+  children: ReactNode;
+}
+
+export interface MenuLinkRenderProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
+  href: string;
+  className: string;
+  role: "menuitem";
+  tabIndex: -1;
   children: ReactNode;
 }
 
 interface MenuContextValue {
-  select(close: boolean): void;
+  select(close: boolean | "navigate"): void;
+  renderLink?(props: MenuLinkRenderProps): ReactNode;
 }
 
 const MenuContext = createContext<MenuContextValue | null>(null);
@@ -45,7 +57,7 @@ export function Menu(props: MenuProps) {
 }
 
 function MenuSurface(props: MenuProps) {
-  const { open, onClose, anchor, placement, label, className, onKeyDown, children, ...rest } = props;
+  const { open, onClose, anchor, placement, label, renderLink, className, onKeyDown, children, ...rest } = props;
   const { ref } = usePopover<HTMLDivElement>({ open, anchor, placement, onOutside: onClose });
 
   const closeAndRestore = useCallback(() => {
@@ -78,7 +90,7 @@ function MenuSurface(props: MenuProps) {
   };
 
   return (
-    <MenuContext.Provider value={{ select: (close) => (close ? closeAndRestore() : undefined) }}>
+    <MenuContext.Provider value={{ select: (close) => (close === "navigate" ? onClose() : close ? closeAndRestore() : undefined), renderLink }}>
       <div
         {...rest}
         ref={ref}
@@ -156,6 +168,23 @@ export const MenuItem = forwardRef<HTMLButtonElement, MenuItemProps>(function Me
         menu?.select(closeOnSelect ?? type !== "checkbox");
       }}
     >
+      {itemContent({ leading, selectable, trailingIcon, supportingText, shortcut, children })}
+    </button>
+  );
+});
+
+interface ItemContentProps {
+  leading?: string;
+  selectable?: boolean;
+  trailingIcon?: string;
+  supportingText?: ReactNode;
+  shortcut?: ReactNode;
+  children?: ReactNode;
+}
+
+function itemContent({ leading, selectable, trailingIcon, supportingText, shortcut, children }: ItemContentProps) {
+  return (
+    <>
       {(leading || selectable) && (
         <span aria-hidden="true" className={`material-symbols-rounded ${style.icon}`}>
           {leading}
@@ -171,9 +200,50 @@ export const MenuItem = forwardRef<HTMLButtonElement, MenuItemProps>(function Me
           {trailingIcon}
         </span>
       )}
-    </button>
+    </>
   );
-});
+}
+
+export interface MenuLinkItemProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "role"> {
+  href: string;
+  icon?: string;
+  trailingIcon?: string;
+  supportingText?: ReactNode;
+  disabled?: boolean;
+  renderLink?(props: MenuLinkRenderProps): ReactNode;
+}
+
+const defaultLink = ({ children, ...props }: MenuLinkRenderProps) => <a {...props}>{children}</a>;
+
+export function MenuLinkItem(props: MenuLinkItemProps) {
+  const { href, icon, trailingIcon, supportingText, disabled = false, renderLink, onClick, onKeyDown, className, children, ...rest } = props;
+  const menu = useContext(MenuContext);
+  const render = renderLink ?? menu?.renderLink ?? defaultLink;
+
+  return render({
+    ...rest,
+    href,
+    role: "menuitem",
+    tabIndex: -1,
+    "aria-disabled": disabled || undefined,
+    className: [style.item, className].filter(Boolean).join(" "),
+    onClick: (event: MouseEvent<HTMLAnchorElement>) => {
+      if (disabled) {
+        event.preventDefault();
+        return;
+      }
+      onClick?.(event);
+      if (!event.defaultPrevented) menu?.select("navigate");
+    },
+    onKeyDown: (event) => {
+      onKeyDown?.(event);
+      if (event.defaultPrevented || event.key !== " ") return;
+      event.preventDefault();
+      event.currentTarget.click();
+    },
+    children: itemContent({ leading: icon, trailingIcon, supportingText, children }),
+  });
+}
 
 export function MenuDivider() {
   return <div role="separator" className={style.divider} />;

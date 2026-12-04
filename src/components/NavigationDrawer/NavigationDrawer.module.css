@@ -1,0 +1,248 @@
+@layer pgm.components {
+  .drawer {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: var(--pgm-navigation-drawer-width, 360px);
+    max-width: 100%;
+    color: var(--pgm-sys-color-on-surface-variant);
+  }
+
+  .standard {
+    background: var(--pgm-navigation-drawer-container-color, transparent);
+  }
+
+  .modal {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--pgm-navigation-drawer-width, 360px);
+    max-width: calc(100vw - 56px);
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0 var(--pgm-navigation-drawer-shape, var(--pgm-sys-shape-corner-large)) var(--pgm-navigation-drawer-shape, var(--pgm-sys-shape-corner-large)) 0;
+    background: var(--pgm-navigation-drawer-container-color, var(--pgm-sys-color-surface-container-low));
+    box-shadow: var(--pgm-sys-elevation-level1);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .modal:not([open]) {
+    display: none;
+  }
+
+  .modal[open] {
+    animation: enter var(--pgm-sys-motion-expressive-default-effects-duration) var(--pgm-sys-motion-expressive-default-effects-easing);
+  }
+
+  .modal[open][data-closing] {
+    animation: leave var(--pgm-sys-motion-expressive-fast-effects-duration) var(--pgm-sys-motion-expressive-fast-effects-easing) forwards;
+  }
+
+  .modal::backdrop {
+    background: var(--pgm-sys-color-scrim);
+    animation: fade-in var(--pgm-sys-motion-expressive-default-effects-duration) var(--pgm-sys-motion-expressive-default-effects-easing);
+  }
+
+  .modal[data-closing]::backdrop {
+    animation: fade-out var(--pgm-sys-motion-expressive-fast-effects-duration) var(--pgm-sys-motion-expressive-fast-effects-easing) forwards;
+  }
+
+  .header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--pgm-sys-space-100);
+    min-height: 56px;
+    padding: var(--pgm-sys-space-100) var(--pgm-sys-space-150);
+  }
+
+  .nav {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0;
+    min-height: 0;
+    padding: var(--pgm-sys-space-150);
+    overflow-y: auto;
+  }
+
+  .standard .nav {
+    overflow: visible;
+  }
+
+  .headline {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 0 var(--pgm-sys-space-200);
+    color: var(--pgm-sys-color-on-surface-variant);
+    font-family: var(--pgm-sys-typescale-title-small-font);
+    font-size: var(--pgm-sys-typescale-title-small-size);
+    font-weight: var(--pgm-sys-typescale-title-small-weight);
+    line-height: var(--pgm-sys-typescale-title-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-title-small-tracking);
+  }
+
+  .section {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .section + .section,
+  .item + .section {
+    margin-top: var(--pgm-sys-space-100);
+  }
+
+  .sectionLabel {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 0 var(--pgm-sys-space-200);
+    color: var(--pgm-sys-color-on-surface-variant);
+    font-family: var(--pgm-sys-typescale-title-small-font);
+    font-size: var(--pgm-sys-typescale-title-small-size);
+    font-weight: var(--pgm-sys-typescale-title-small-weight);
+    line-height: var(--pgm-sys-typescale-title-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-title-small-tracking);
+  }
+
+  .item {
+    --_state-layer: 0;
+
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--pgm-sys-space-150);
+    box-sizing: border-box;
+    min-height: var(--pgm-navigation-drawer-item-height, calc(56px + 4px * var(--pgm-density, 0)));
+    padding: 0 var(--pgm-sys-space-300) 0 var(--pgm-sys-space-200);
+    border-radius: var(--pgm-sys-shape-corner-full);
+    color: var(--pgm-sys-color-on-surface-variant);
+    font-family: var(--pgm-sys-typescale-label-large-font);
+    font-size: var(--pgm-sys-typescale-label-large-size);
+    font-weight: var(--pgm-sys-typescale-label-large-weight);
+    line-height: var(--pgm-sys-typescale-label-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-label-large-tracking);
+    text-decoration: none;
+    outline: none;
+    isolation: isolate;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: currentColor;
+    opacity: var(--_state-layer);
+    transition: opacity var(--pgm-sys-motion-expressive-fast-effects-duration) var(--pgm-sys-motion-expressive-fast-effects-easing);
+    pointer-events: none;
+  }
+
+  .item:hover,
+  .item:focus,
+  .item:visited {
+    color: var(--pgm-sys-color-on-surface-variant);
+    text-decoration: none;
+  }
+
+  .item:hover {
+    --_state-layer: var(--pgm-sys-state-hover-opacity);
+  }
+
+  .item:focus-visible {
+    --_state-layer: var(--pgm-sys-state-focus-opacity);
+    outline: 3px solid var(--pgm-sys-color-secondary);
+    outline-offset: -3px;
+  }
+
+  .item:active {
+    --_state-layer: var(--pgm-sys-state-pressed-opacity);
+  }
+
+  .active,
+  .active:hover,
+  .active:focus,
+  .active:visited {
+    background: var(--pgm-navigation-drawer-active-indicator-color, var(--pgm-sys-color-secondary-container));
+    color: var(--pgm-sys-color-on-secondary-container);
+  }
+
+  .label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .badge {
+    flex-shrink: 0;
+  }
+
+  .divider {
+    flex-shrink: 0;
+    width: calc(100% - 2 * var(--pgm-sys-space-200));
+    height: 1px;
+    margin: var(--pgm-sys-space-100) var(--pgm-sys-space-200);
+    border: 0;
+    background: var(--pgm-sys-color-outline-variant);
+    opacity: 1;
+  }
+
+  .footer {
+    flex-shrink: 0;
+    padding: var(--pgm-sys-space-200) var(--pgm-sys-space-300) var(--pgm-sys-space-300);
+  }
+
+  @keyframes enter {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes leave {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .modal[open],
+    .modal[open][data-closing],
+    .modal::backdrop,
+    .modal[data-closing]::backdrop {
+      animation: none;
+    }
+  }
+}
+
+.item .icon {
+  flex-shrink: 0;
+  width: var(--pgm-sys-icon-body-large-size);
+  font-size: var(--pgm-sys-icon-body-large-size);
+  font-variation-settings: "FILL" 0;
+  line-height: 1;
+}
+
+.active .icon {
+  font-variation-settings: "FILL" 1;
+}

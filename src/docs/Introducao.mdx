@@ -51,6 +51,8 @@ Fontes (Google Fonts): Montserrat; Lora, Roboto, Roboto Serif e Google Sans Flex
 
 Os estilos dos componentes ficam na camada `@layer pgm.components`. Qualquer CSS da aplicação fora de camadas vence sem `!important`. Para mudar só uma parte, use as variáveis públicas do componente, como `--pgm-button-container-color` ou `--pgm-icon-button-shape`, listadas na página de cada componente.
 
+CSS legado da aplicação (Bootstrap, resets) deve entrar numa camada declarada antes, para não vencer os componentes: `@layer reboot, bootstrap, pgm.components;` no primeiro CSS carregado e `@import "bootstrap/dist/css/bootstrap.css" layer(bootstrap);`.
+
 Atributos no `<html>` ou num contêiner:
 
 | Atributo | Valores | Efeito |

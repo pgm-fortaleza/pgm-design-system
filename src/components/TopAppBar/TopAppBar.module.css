@@ -1,0 +1,95 @@
+@layer pgm.components {
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--pgm-sys-space-50);
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--pgm-top-app-bar-height, calc(64px + 4px * var(--pgm-density, 0)));
+    padding: var(--pgm-sys-space-100) var(--pgm-sys-space-50);
+    background: var(--pgm-top-app-bar-container-color, var(--pgm-sys-color-surface));
+    color: var(--pgm-top-app-bar-headline-color, var(--pgm-sys-color-on-surface));
+    transition: background-color var(--pgm-sys-motion-expressive-default-effects-duration) var(--pgm-sys-motion-expressive-default-effects-easing);
+  }
+
+  .bar[data-scrolled] {
+    background: var(--pgm-top-app-bar-scrolled-container-color, var(--pgm-sys-color-surface-container));
+  }
+
+  .sticky {
+    position: sticky;
+    top: 0;
+    z-index: var(--pgm-top-app-bar-z-index, 100);
+  }
+
+  .leading,
+  .actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0;
+    color: var(--pgm-top-app-bar-icon-color, var(--pgm-sys-color-on-surface-variant));
+  }
+
+  .leading {
+    color: var(--pgm-top-app-bar-leading-icon-color, var(--pgm-sys-color-on-surface));
+  }
+
+  .title {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: 0 var(--pgm-sys-space-100);
+    overflow: hidden;
+    font-family: var(--pgm-sys-typescale-title-large-font);
+    font-size: var(--pgm-sys-typescale-title-large-size);
+    font-weight: var(--pgm-sys-typescale-title-large-weight);
+    line-height: var(--pgm-sys-typescale-title-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-title-large-tracking);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .content {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: var(--pgm-top-app-bar-content-justify, flex-end);
+    gap: var(--pgm-sys-space-50);
+    min-width: 0;
+  }
+
+  .small .title {
+    flex: 1;
+  }
+
+  .small:has(.content) .title {
+    flex: 0 1 auto;
+  }
+
+  .actions {
+    margin-inline-start: auto;
+  }
+
+  .centerAligned .title {
+    position: absolute;
+    left: 50%;
+    max-width: calc(100% - 2 * var(--pgm-sys-space-1200));
+    transform: translateX(-50%);
+    justify-content: center;
+  }
+
+  .centerAligned {
+    position: relative;
+  }
+
+  .centerAligned.sticky {
+    position: sticky;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bar {
+      transition: none;
+    }
+  }
+}

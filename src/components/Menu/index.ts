@@ -1,2 +1,2 @@
-export { Menu, MenuDivider, MenuGroup, MenuItem } from "./Menu";
-export type { MenuGroupProps, MenuItemProps, MenuItemType, MenuPlacement, MenuProps } from "./Menu";
+export { Menu, MenuDivider, MenuGroup, MenuItem, MenuLinkItem } from "./Menu";
+export type { MenuGroupProps, MenuItemProps, MenuItemType, MenuLinkItemProps, MenuLinkRenderProps, MenuPlacement, MenuProps } from "./Menu";

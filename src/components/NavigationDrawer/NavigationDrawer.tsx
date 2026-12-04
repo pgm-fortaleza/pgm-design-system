@@ -1,0 +1,163 @@
+import {
+  createContext,
+  useContext,
+  useId,
+  type AnchorHTMLAttributes,
+  type HTMLAttributes,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
+import { IconButton } from "../IconButton";
+import { useModalDialog, useSwipeToClose } from "../internal/useModalDialog";
+import style from "./NavigationDrawer.module.css";
+
+export type NavigationDrawerVariant = "standard" | "modal";
+
+export interface NavigationDrawerLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
+  href: string;
+  className: string;
+  children: ReactNode;
+}
+
+export interface NavigationDrawerProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
+  label: string;
+  variant?: NavigationDrawerVariant;
+  open?: boolean;
+  onClose?(): void;
+  closeLabel?: string;
+  headline?: ReactNode;
+  header?: ReactNode;
+  footer?: ReactNode;
+  renderLink?(props: NavigationDrawerLinkProps): ReactNode;
+  children: ReactNode;
+}
+
+interface DrawerContextValue {
+  navigate(): void;
+  renderLink?(props: NavigationDrawerLinkProps): ReactNode;
+}
+
+const DrawerContext = createContext<DrawerContextValue>({ navigate: () => undefined });
+
+const closeIcon = (
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" focusable="false">
+    <path d="M3 18v-2h13v2H3Zm16.6-1L14.6 12l5-5L21 8.4 17.4 12l3.6 3.6-1.4 1.4ZM3 13v-2h10v2H3Zm0-5V6h13v2H3Z" />
+  </svg>
+);
+
+export function NavigationDrawer(props: NavigationDrawerProps) {
+  const {
+    label,
+    variant = "standard",
+    open = false,
+    onClose = () => undefined,
+    closeLabel,
+    headline,
+    header,
+    footer,
+    renderLink,
+    className,
+    children,
+    ...rest
+  } = props;
+  const modal = variant === "modal";
+  const dialog = useModalDialog(modal && open, onClose);
+  const swipe = useSwipeToClose("x", -1, onClose);
+
+  const surface = (
+    <>
+      {(closeLabel || header) && modal && (
+        <div className={style.header}>
+          {closeLabel && <IconButton label={closeLabel} icon={closeIcon} onClick={onClose} />}
+          {header}
+        </div>
+      )}
+      {!modal && header && <div className={style.header}>{header}</div>}
+      <nav aria-label={label} className={style.nav}>
+        {headline && <div className={style.headline}>{headline}</div>}
+        <DrawerContext.Provider value={{ navigate: modal ? onClose : () => undefined, renderLink }}>{children}</DrawerContext.Provider>
+      </nav>
+      {footer && <div className={style.footer}>{footer}</div>}
+    </>
+  );
+
+  if (!modal) {
+    return (
+      <div {...rest} className={[style.drawer, style.standard, className].filter(Boolean).join(" ")}>
+        {surface}
+      </div>
+    );
+  }
+
+  return (
+    <dialog
+      {...(rest as HTMLAttributes<HTMLDialogElement>)}
+      {...dialog}
+      aria-label={label}
+      className={[style.drawer, style.modal, className].filter(Boolean).join(" ")}
+      {...swipe}
+    >
+      {surface}
+    </dialog>
+  );
+}
+
+export interface NavigationDrawerItemProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "children"> {
+  href: string;
+  icon?: string;
+  active?: boolean;
+  badge?: ReactNode;
+  renderLink?(props: NavigationDrawerLinkProps): ReactNode;
+  children: ReactNode;
+}
+
+const defaultLink = ({ children, ...props }: NavigationDrawerLinkProps) => <a {...props}>{children}</a>;
+
+export function NavigationDrawerItem(props: NavigationDrawerItemProps) {
+  const { href, icon, active = false, badge, renderLink, onClick, className, children, ...rest } = props;
+  const drawer = useContext(DrawerContext);
+  const render = renderLink ?? drawer.renderLink ?? defaultLink;
+
+  return render({
+    ...rest,
+    href,
+    "aria-current": active ? "page" : rest["aria-current"],
+    className: [style.item, active ? style.active : undefined, className].filter(Boolean).join(" "),
+    onClick: (event: MouseEvent<HTMLAnchorElement>) => {
+      onClick?.(event);
+      if (!event.defaultPrevented) drawer.navigate();
+    },
+    children: (
+      <>
+        {icon && (
+          <span aria-hidden="true" className={`material-symbols-rounded ${style.icon}`}>
+            {icon}
+          </span>
+        )}
+        <span className={style.label}>{children}</span>
+        {badge !== undefined && badge !== null && <span className={style.badge}>{badge}</span>}
+      </>
+    ),
+  });
+}
+
+export interface NavigationDrawerSectionProps {
+  label: ReactNode;
+  children: ReactNode;
+}
+
+export function NavigationDrawerSection({ label, children }: NavigationDrawerSectionProps) {
+  const id = useId();
+  return (
+    <div role="group" aria-labelledby={id} className={style.section}>
+      <span id={id} className={style.sectionLabel}>
+        {label}
+      </span>
+      {children}
+    </div>
+  );
+}
+
+export function NavigationDrawerDivider() {
+  return <hr className={style.divider} />;
+}
