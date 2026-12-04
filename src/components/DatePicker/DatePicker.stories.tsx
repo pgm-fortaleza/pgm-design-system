@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
+import { Dialog } from "../Dialog";
+import { TextField } from "../TextField";
 import { DatePicker, DateRangePicker, type DateRange } from "./DatePicker";
 
 const meta: Meta = {
@@ -109,4 +111,31 @@ export const Estados: Story = {
       <DatePicker label="Somente leitura" value="2026-12-02T10:30" withTime onChange={() => {}} readOnly />
     </div>
   ),
+};
+
+export const DentroDeDialogo: Story = {
+  name: "Dentro de diálogo",
+  parameters: {
+    docs: {
+      description: {
+        story: "O calendário abre por cima do conteúdo do diálogo, com fundo, espaçamento e rolagem próprios.",
+      },
+    },
+  },
+  render: function Render() {
+    const [start, setStart] = useState<string | null>("2026-11-18T13:22");
+    const [end, setEnd] = useState<string | null>("2026-11-18T13:24");
+    return (
+      <Dialog open onClose={() => {}} title="Editar aviso" closeLabel="Fechar" size="medium">
+        <div style={{ display: "grid", gap: 16 }}>
+          <TextField label="Título" defaultValue="Novidade no portal" />
+          <TextField label="Mensagem" multiline rows={4} defaultValue="Informamos que estamos realizando testes controlados em ambiente de produção." />
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+            <DatePicker label="Início" withTime value={start} onChange={setStart} />
+            <DatePicker label="Fim" withTime value={end} onChange={setEnd} />
+          </div>
+        </div>
+      </Dialog>
+    );
+  },
 };

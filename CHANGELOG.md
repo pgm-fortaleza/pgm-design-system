@@ -1,5 +1,11 @@
 # @pgm/design-system
 
+## 0.4.1
+
+### Patch Changes
+
+- Corrige o calendário do `DatePicker` e do `DateRangePicker` aberto sem fundo, sem espaçamento interno e sem rolagem. A regra base dos componentes flutuantes (`popover`) passou a ter especificidade zero (`:where`), então o estilo de cada componente (calendário, `Menu`, lista do `Select`) vence sempre, qualquer que seja a ordem do CSS no pacote. Antes, o calendário perdia para a regra base porque ela vinha depois no `style.css`; o `Menu` e o `Select` só funcionavam pela ordem.
+
 ## 0.4.0
 
 ### Minor Changes
@@ -22,7 +28,7 @@
 
 ### Minor Changes
 
-- 796398b: Campos de formulário e chips.
+- Campos de formulário e chips.
 
   - `TextField`: campo outlined do MD3 com rótulo flutuante, ícones, `trailing` para ações (mostrar senha, limpar), prefixo e sufixo, texto de apoio, erro, contador (`maxLength`), `multiline` com crescimento até `maxRows`, densidade e `renderInput` para máscaras. Funciona com o `register` do react-hook-form.
   - `Checkbox` (com `indeterminate` e erro), `RadioGroup` e `Radio` (fieldset com legenda, horizontal ou vertical, erro) e `Switch` (com ícones e rótulo antes ou depois), todos sobre os inputs nativos e compatíveis com o `register`.
@@ -43,7 +49,7 @@
   - `DateRangePicker`: início e fim no mesmo campo e no calendário, com `minDays` e `maxDays`.
   - Regras de dias proibidos nos dois: `min`, `max`, `disabledWeekdays`, `disabledDates` e `isDateDisabled`. Data digitada fora das regras mostra o erro e não é enviada.
 
-- 50fb784: Classes de tipografia, indicadores de progresso e estado vazio.
+- Classes de tipografia, indicadores de progresso e estado vazio.
 
   - `tokens/css/typescale.css`: classes `pgm-<papel>` e `pgm-<papel>--emphasized` para os 15 papéis do MD3, com os mesmos nomes usados no Portal.
   - `LinearProgress` e `CircularProgress`: determinado (`value` de 0 a 100) e indeterminado, com intervalo entre indicador e trilha e marcador de fim do MD3, e variáveis `--pgm-progress-*`.
