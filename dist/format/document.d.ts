@@ -1,0 +1,9 @@
+export declare function onlyDigits(value: string | null | undefined): string;
+export declare function normalizeDocument(value: string | null | undefined): string;
+export declare function formatCpf(value: string | null | undefined): string;
+export declare function formatCnpj(value: string | null | undefined): string;
+export declare function isCpfLike(value: string | null | undefined): boolean;
+export declare function formatCpfCnpj(value: string | null | undefined): string;
+export declare function isValidCpf(value: string | null | undefined): boolean;
+export declare function isValidCnpj(value: string | null | undefined): boolean;
+export declare function isValidCpfCnpj(value: string | null | undefined): boolean;
