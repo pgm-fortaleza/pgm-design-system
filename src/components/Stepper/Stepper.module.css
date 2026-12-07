@@ -1,0 +1,215 @@
+@layer pgm.components {
+  .stepper {
+    min-width: 0;
+    color: var(--pgm-sys-color-on-surface-variant);
+  }
+
+  .progress {
+    display: none;
+    margin: 0 0 var(--pgm-sys-space-100);
+    font-family: var(--pgm-sys-typescale-label-medium-font);
+    font-size: var(--pgm-sys-typescale-label-medium-size);
+    font-weight: var(--pgm-sys-typescale-label-medium-weight);
+    line-height: var(--pgm-sys-typescale-label-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-label-medium-tracking);
+  }
+
+  .list {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .horizontal .list {
+    align-items: center;
+    gap: var(--pgm-sys-space-100);
+  }
+
+  .vertical .list {
+    flex-direction: column;
+  }
+
+  .step {
+    display: flex;
+    min-width: 0;
+  }
+
+  .horizontal .step {
+    flex: 1 1 auto;
+    align-items: center;
+    gap: var(--pgm-sys-space-100);
+  }
+
+  .horizontal .step:last-child {
+    flex: 0 0 auto;
+  }
+
+  .vertical .step {
+    position: relative;
+    flex-direction: column;
+  }
+
+  .button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--pgm-sys-space-100);
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--pgm-sys-shape-corner-small);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+  }
+
+  .vertical .button {
+    align-items: flex-start;
+    gap: var(--pgm-sys-space-150);
+  }
+
+  button.button {
+    cursor: pointer;
+  }
+
+  button.button:hover .label {
+    text-decoration: underline;
+  }
+
+  button.button:focus-visible {
+    outline: 3px solid var(--pgm-sys-color-secondary);
+    outline-offset: 2px;
+  }
+
+  .marker {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--pgm-sys-color-outline);
+    border-radius: 50%;
+    font-family: var(--pgm-sys-typescale-label-medium-font);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .current .marker {
+    border-color: transparent;
+    background: var(--pgm-sys-color-primary);
+    color: var(--pgm-sys-color-on-primary);
+  }
+
+  .complete .marker {
+    border-color: transparent;
+    background: var(--pgm-sys-color-primary-container);
+    color: var(--pgm-sys-color-on-primary-container);
+  }
+
+  .error .marker {
+    border-color: transparent;
+    background: var(--pgm-sys-color-error);
+    color: var(--pgm-sys-color-on-error);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .label {
+    white-space: nowrap;
+    font-family: var(--pgm-sys-typescale-label-large-font);
+    font-size: var(--pgm-sys-typescale-label-large-size);
+    font-weight: var(--pgm-sys-typescale-label-large-weight);
+    line-height: var(--pgm-sys-typescale-label-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-label-large-tracking);
+  }
+
+  .vertical .label {
+    white-space: normal;
+  }
+
+  .vertical .text {
+    padding-top: 2px;
+  }
+
+  .current .label,
+  .complete .label {
+    color: var(--pgm-sys-color-on-surface);
+  }
+
+  .error .label {
+    color: var(--pgm-sys-color-error);
+  }
+
+  .supporting {
+    font-family: var(--pgm-sys-typescale-body-small-font);
+    font-size: var(--pgm-sys-typescale-body-small-size);
+    font-weight: var(--pgm-sys-typescale-body-small-weight);
+    line-height: var(--pgm-sys-typescale-body-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-body-small-tracking);
+  }
+
+  .disabled {
+    opacity: var(--pgm-sys-state-disabled-opacity);
+  }
+
+  .connector {
+    flex: 1 1 12px;
+    min-width: 12px;
+    height: 1px;
+    background: var(--pgm-sys-color-outline-variant);
+  }
+
+  .complete .connector {
+    background: var(--pgm-sys-color-primary);
+  }
+
+  .vertical .connector {
+    flex: none;
+    width: 1px;
+    min-width: 0;
+    height: auto;
+    min-height: 24px;
+    margin: var(--pgm-sys-space-50) 0 var(--pgm-sys-space-50) 11.5px;
+  }
+
+  .visuallyHidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    border: 0;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 599px) {
+    .horizontal .progress {
+      display: block;
+    }
+
+    .horizontal .step:not(.current, .error) .text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
+}
+
+.marker > :global(.material-symbols-rounded) {
+  font-size: 16px;
+  font-variation-settings: "FILL" 1, "wght" 600;
+}

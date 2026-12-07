@@ -1,0 +1,178 @@
+@layer pgm.components {
+  .accordion {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pgm-accordion-gap, var(--pgm-sys-space-150));
+  }
+
+  .section {
+    box-sizing: border-box;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--pgm-sys-color-on-surface);
+  }
+
+  .outlined {
+    border: 1px solid var(--pgm-sys-color-outline-variant);
+    border-radius: var(--pgm-expandable-shape, var(--pgm-sys-shape-corner-medium));
+    background: var(--pgm-expandable-container-color, var(--pgm-sys-color-surface-container-lowest));
+  }
+
+  .filled {
+    border-radius: var(--pgm-expandable-shape, var(--pgm-sys-shape-corner-medium));
+    background: var(--pgm-expandable-container-color, var(--pgm-sys-color-surface-container-highest));
+  }
+
+  .plain {
+    border-bottom: 1px solid var(--pgm-sys-color-outline-variant);
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    gap: var(--pgm-sys-space-100);
+    padding-inline-end: var(--pgm-sys-space-100);
+  }
+
+  .heading {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font: inherit;
+  }
+
+  .trigger {
+    --_state-layer: 0;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--pgm-sys-space-150);
+    box-sizing: border-box;
+    width: 100%;
+    min-height: calc(64px + 8px * var(--pgm-density, 0));
+    padding: var(--pgm-sys-space-100) var(--pgm-sys-space-100) var(--pgm-sys-space-100) var(--pgm-sys-space-200);
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    isolation: isolate;
+  }
+
+  .plain .trigger {
+    padding-inline-start: 0;
+  }
+
+  .trigger::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--pgm-sys-color-on-surface);
+    opacity: var(--_state-layer);
+    pointer-events: none;
+  }
+
+  .trigger:hover:not(:disabled) {
+    --_state-layer: var(--pgm-sys-state-hover-opacity);
+  }
+
+  .trigger:focus-visible {
+    outline: 3px solid var(--pgm-sys-color-secondary);
+    outline-offset: -3px;
+  }
+
+  .trigger:disabled {
+    cursor: not-allowed;
+  }
+
+  .disabled .titles,
+  .disabled .chevron {
+    opacity: var(--pgm-sys-state-disabled-opacity);
+  }
+
+  .chevron {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    color: var(--pgm-sys-color-on-surface-variant);
+    transition: transform var(--pgm-sys-motion-expressive-fast-spatial-duration) var(--pgm-sys-motion-expressive-fast-spatial-easing);
+  }
+
+  .expanded .chevron {
+    transform: rotate(180deg);
+  }
+
+  .endChevron {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+  }
+
+  .leading {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .titles {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .title {
+    font-family: var(--pgm-sys-typescale-title-medium-font);
+    font-size: var(--pgm-sys-typescale-title-medium-size);
+    font-weight: var(--pgm-sys-typescale-title-medium-weight);
+    line-height: var(--pgm-sys-typescale-title-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-title-medium-tracking);
+  }
+
+  .supporting {
+    color: var(--pgm-sys-color-on-surface-variant);
+    font-family: var(--pgm-sys-typescale-body-medium-font);
+    font-size: var(--pgm-sys-typescale-body-medium-size);
+    font-weight: var(--pgm-sys-typescale-body-medium-weight);
+    line-height: var(--pgm-sys-typescale-body-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-body-medium-tracking);
+  }
+
+  .meta,
+  .actions {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--pgm-sys-space-50);
+  }
+
+  .panel {
+    padding: var(--pgm-sys-space-200);
+    border-top: 1px solid var(--pgm-sys-color-outline-variant);
+  }
+
+  .plain .panel {
+    padding-inline: 0;
+    border-top: 0;
+  }
+
+  .panel.flush {
+    padding: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chevron {
+      transition: none;
+    }
+  }
+}
+
+.chevron > :global(.material-symbols-rounded) {
+  font-size: 24px;
+}
