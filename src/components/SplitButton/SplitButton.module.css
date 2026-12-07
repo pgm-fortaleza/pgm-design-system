@@ -1,0 +1,45 @@
+@layer pgm.components {
+  .split {
+    --_inner: var(--pgm-split-button-inner-shape, var(--pgm-sys-shape-corner-extra-small));
+
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: stretch;
+    gap: 2px;
+    vertical-align: middle;
+  }
+
+  .large {
+    --_inner: var(--pgm-split-button-inner-shape, var(--pgm-sys-shape-corner-small));
+  }
+
+  .extraLarge {
+    --_inner: var(--pgm-split-button-inner-shape, var(--pgm-sys-shape-corner-medium));
+  }
+
+  .leading {
+    --pgm-button-shape: calc(var(--_height) / 2) var(--_inner) var(--_inner) calc(var(--_height) / 2);
+  }
+
+  .trailing {
+    --pgm-button-shape: var(--_inner) calc(var(--_height) / 2) calc(var(--_height) / 2) var(--_inner);
+  }
+
+  .trailing.open {
+    --pgm-button-shape: calc(var(--_height) / 2);
+  }
+
+  .arrow {
+    transition: transform var(--pgm-sys-motion-expressive-fast-spatial-duration) var(--pgm-sys-motion-expressive-fast-spatial-easing);
+  }
+
+  .open .arrow {
+    transform: rotate(180deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arrow {
+      transition: none;
+    }
+  }
+}

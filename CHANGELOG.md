@@ -1,5 +1,26 @@
 # @pgm/design-system
 
+## 0.6.0
+
+### Minor Changes
+
+- Tabelas e barra de ações da v0.6.0.
+
+  - `Table` com seleção (`selectedKeys`, `onSelectionChange`, `isRowSelectable`, `getRowLabel`): checkbox em cada linha e no cabeçalho (todos da página, com estado misto) e menu com "Todos os N resultados" (`allResultsSelected`, `onAllResultsSelectedChange`, `totalCount`), "Todos da página" e "Nenhum". A lista compacta do celular também seleciona.
+  - `Table` com linha de total (`totals`, `totalsLabel`), área de ferramentas (`toolbar`), rodapé (`footer`, para a `Pagination`), linha clicável (`onRowClick`, com Enter e espaço, sem disparar nos controles de dentro), densidade (`density`), coluna numérica (`numeric`) e atributos por linha (`rowProps`, para `data-cy`).
+  - Primitivas para tabelas montadas à mão: `TableContainer`, `TableToolbar`, `TableHead`, `TableBody`, `TableFooter`, `TableRow` (`selected`, `total`, `onActivate`), `TableCell` e `TableCheckboxCell`.
+  - `ActionBar`: barra de ações da seleção no rodapé, com resumo lido quando muda, texto de apoio, "Desmarcar todos" (`onClear`) e ações; `sticky` (encosta nas bordas do conteúdo do `AppShell`), `fixed` ou `static`.
+  - `useAppShell()` passa a informar `inside`; o conteúdo do `AppShell` expõe `--pgm-app-shell-bleed-inline` e `--pgm-app-shell-bleed-bottom`.
+
+- Busca, botão dividido, dica rica, cabeçalho de detalhe e indicador da v0.6.0.
+
+  - `Search`: barra de busca do MD3 com sugestões enquanto digita (combobox com lista na camada do topo). Setas navegam, Enter escolhe a sugestão ativa ou envia (`onSubmit`), Esc fecha e, na segunda vez, limpa; botão de limpar, carregamento (`loading`), texto sem resultado (`emptyText`), texto de apoio, `leading` e `trailing`, tamanhos de 56 e 48 px e `inputProps`. Sugestões com `label`, `supportingText`, `leading`, `trailing` e `disabled`, tipadas por genérico.
+  - `SplitButton`: ação principal e seta que abre um `Menu` com as variações, nas variantes `filled`, `tonal`, `outlined` e `elevated`, com tom, tamanho e densidade do `Button`; `menuDisabled`, `buttonProps` e `menuButtonProps` (para `data-cy`).
+  - `RichTooltip`: dica com título, texto e ações. Sem ações abre ao passar o mouse ou focar e descreve o elemento; com ações (ou `persistent`) abre no clique como diálogo não modal. Pode ser controlada (`open`, `onOpenChange`).
+  - `DetailHeader`: cabeçalho de página de detalhe com trilha, sobretítulo, título, status, texto de apoio, avatar, ações e resumo em lista de descrição (`items`, com `emphasis` no valor principal); `plain`, `filled` ou `outlined`, e `sticky` para o resumo ficar visível.
+  - `MetricCard`: indicador com rótulo, valor, variação com seta (direção pelo sinal ou por `trend`, cor invertida com `sentiment`, lida como "Alta", "Queda" ou "Estável"), texto de apoio, ícone, ação no canto, conteúdo extra e carregamento.
+  - `ButtonDensity` passa a ser exportado.
+
 ## 0.5.1
 
 ### Patch Changes
