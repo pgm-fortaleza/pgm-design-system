@@ -6,9 +6,11 @@ export type ButtonVariant = "filled" | "tonal" | "outlined" | "text" | "elevated
 export type ButtonSize = "extra-small" | "small" | "medium" | "large" | "extra-large";
 export type ButtonShape = "round" | "square";
 export type ButtonDensity = 0 | -1 | -2;
+export type ButtonTone = "default" | "error";
 
 interface BaseProps {
   variant?: ButtonVariant;
+  tone?: ButtonTone;
   size?: ButtonSize;
   shape?: ButtonShape;
   density?: ButtonDensity;
@@ -51,6 +53,7 @@ const sizes: Record<ButtonSize, string> = {
 export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(function Button(props, ref) {
   const {
     variant = "filled",
+    tone = "default",
     size = "small",
     shape = "round",
     density,
@@ -75,6 +78,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
   const classes = [
     style.button,
     variants[variant],
+    tone === "error" ? style.error : undefined,
     sizes[size],
     shape === "square" ? style.square : style.round,
     toggle ? (selected ? style.selected : style.unselected) : undefined,

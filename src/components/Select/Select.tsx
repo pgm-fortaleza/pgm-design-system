@@ -20,6 +20,7 @@ import { mergeRefs } from "../internal/mergeRefs";
 import popover from "../internal/popover.module.css";
 import { usePopover } from "../internal/usePopover";
 import { useStableId } from "../internal/useStableId";
+import { Menu, MenuItem } from "../Menu";
 import { LinearProgress } from "../Progress";
 import style from "./Select.module.css";
 
@@ -31,6 +32,14 @@ export interface SelectOptionGroup<T> {
 }
 
 export type SelectItem<T> = T | SelectOptionGroup<T>;
+
+export interface SelectOptionAction<T> {
+  label: string;
+  icon?: string;
+  destructive?: boolean;
+  disabled?: boolean;
+  onSelect(option: T): void;
+}
 
 interface SelectBaseProps<T>
   extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "defaultValue" | "children" | "placeholder" | "onBlur" | "id" | "className" | "style"> {
@@ -60,6 +69,12 @@ interface SelectBaseProps<T>
   loadingText?: string;
   minQueryText?: string;
   clearLabel?: string;
+  creatable?: boolean;
+  onCreateOption?(text: string): T | void | Promise<T | void>;
+  formatCreateLabel?(text: string): string;
+  optionActions?(option: T): ReadonlyArray<SelectOptionAction<T>>;
+  optionActionsLabel?(option: T): string;
+  optionActionsHint?: string;
   onBlur?(event: FocusEvent<HTMLElement>): void;
 }
 
@@ -91,6 +106,9 @@ const defaultValue = (option: unknown) =>
 
 const symbol = (name: string) => <span className="material-symbols-rounded">{name}</span>;
 
+const defaultCreateLabel = (text: string) => `Criar "${text}"`;
+
+
 function SelectInner<T>(props: SelectProps<T>, ref: Ref<HTMLElement>) {
   const {
     label,
@@ -118,6 +136,12 @@ function SelectInner<T>(props: SelectProps<T>, ref: Ref<HTMLElement>) {
     loadingText = "Carregando opções",
     minQueryText,
     clearLabel = "Limpar seleção",
+    creatable = false,
+    onCreateOption,
+    formatCreateLabel = defaultCreateLabel,
+    optionActions,
+    optionActionsLabel,
+    optionActionsHint = "Seta para a direita abre as ações da opção",
     onBlur,
     style: inline,
     multiple: _multiple,
@@ -127,7 +151,8 @@ function SelectInner<T>(props: SelectProps<T>, ref: Ref<HTMLElement>) {
   } = props as SelectProps<T> & { multiple?: boolean };
   const id = useStableId(idProp);
   const listboxId = `${id}-listbox`;
-  const typingSearch = searchable || Boolean(loadOptions);
+  const typingSearch = searchable || Boolean(loadOptions) || creatable;
+  const actionsLabel = optionActionsLabel ?? ((option: T) => `Ações de ${getOptionLabel(option)}`);
   const selectedList: ReadonlyArray<T> = props.multiple ? props.value : props.value === null ? [] : [props.value];
   const selectedKeys = new Set(selectedList.map(getOptionValue));
   const hasValue = selectedList.length > 0;
@@ -140,7 +165,14 @@ function SelectInner<T>(props: SelectProps<T>, ref: Ref<HTMLElement>) {
   const [active, setActive] = useState(-1);
   const [remote, setRemote] = useState<ReadonlyArray<SelectItem<T>>>([]);
   const [loading, setLoading] = useState(false);
+  const [creating, setCreating] = useState(false);
+  const [actionsFor, setActionsFor] = useState<number | null>(null);
+  const actionsAnchor = useRef<HTMLElement | null>(null);
+  const actionsMenu = useRef<HTMLDivElement | null>(null);
+  const acted = useRef(false);
   const request = useRef(0);
+  const latest = useRef(props);
+  latest.current = props;
 
   const text = query ?? "";
   const tooShort = Boolean(loadOptions) && text.length < minQueryLength;
@@ -172,7 +204,7 @@ function SelectInner<T>(props: SelectProps<T>, ref: Ref<HTMLElement>) {
   const source = loadOptions ? remote : options;
 
   const { rows, flat } = useMemo(() => {
-    const wanted = searchable && !loadOptions && text ? normalize(text) : "";
+    const wanted = (searchable || creatable) && !loadOptions && text ? normalize(text) : "";
     const matches = (option: T) => !wanted || normalize(getOptionLabel(option)).includes(wanted);
     const list: T[] = [];
     const out: Array<Row<T>> = [];
@@ -185,17 +217,32 @@ function SelectInner<T>(props: SelectProps<T>, ref: Ref<HTMLElement>) {
       }
     });
     return { rows: out, flat: list };
-  }, [source, searchable, loadOptions, text, getOptionLabel]);
+  }, [source, searchable, creatable, loadOptions, text, getOptionLabel]);
 
-  const enabled = (index: number) => index >= 0 && index < flat.length && !isOptionDisabled?.(flat[index]);
-  const firstEnabled = () => flat.findIndex((_, index) => enabled(index));
+  const trimmed = text.trim();
+  const canCreate =
+    creatable &&
+    Boolean(onCreateOption) &&
+    trimmed.length > 0 &&
+    !loading &&
+    !creating &&
+    !flat.some((option) => normalize(getOptionLabel(option)) === normalize(trimmed));
+  const createIndex = canCreate ? flat.length : -1;
+  const count = flat.length + (canCreate ? 1 : 0);
+
+  const enabled = (index: number) =>
+    index === createIndex || (index >= 0 && index < flat.length && !isOptionDisabled?.(flat[index]));
+  const firstEnabled = () => {
+    for (let index = 0; index < count; index += 1) if (enabled(index)) return index;
+    return -1;
+  };
   const lastEnabled = () => {
-    for (let index = flat.length - 1; index >= 0; index -= 1) if (enabled(index)) return index;
+    for (let index = count - 1; index >= 0; index -= 1) if (enabled(index)) return index;
     return -1;
   };
   const nextEnabled = (from: number, direction: 1 | -1) => {
-    for (let step = 1; step <= flat.length; step += 1) {
-      const index = (from + direction * step + flat.length) % flat.length;
+    for (let step = 1; step <= count; step += 1) {
+      const index = (from + direction * step + count) % count;
       if (enabled(index)) return index;
     }
     return -1;
@@ -203,8 +250,8 @@ function SelectInner<T>(props: SelectProps<T>, ref: Ref<HTMLElement>) {
 
   useEffect(() => {
     if (!open) return;
-    if (active >= flat.length) setActive(firstEnabled());
-  }, [flat.length, open]);
+    if (active >= count) setActive(firstEnabled());
+  }, [count, open]);
 
   useEffect(() => {
     if (!open || active < 0) return;
@@ -216,9 +263,18 @@ function SelectInner<T>(props: SelectProps<T>, ref: Ref<HTMLElement>) {
     setOpen(false);
     setActive(-1);
     setQuery(null);
+    setActionsFor(null);
   };
 
-  const { ref: popoverRef } = usePopover<HTMLDivElement>({ open, anchor: container, matchWidth: true, onOutside: close });
+  const { ref: popoverRef } = usePopover<HTMLDivElement>({
+    open,
+    anchor: container,
+    matchWidth: true,
+    onOutside: (event) => {
+      if (actionsMenu.current?.contains(event.target as Node)) return;
+      close();
+    },
+  });
 
   const openList = (target?: "first" | "last") => {
     if (disabled || open) return;
@@ -229,15 +285,55 @@ function SelectInner<T>(props: SelectProps<T>, ref: Ref<HTMLElement>) {
 
   const choose = (option: T) => {
     if (isOptionDisabled?.(option)) return;
+    const current = latest.current;
     const key = getOptionValue(option);
-    if (props.multiple) {
-      const next = selectedKeys.has(key) ? props.value.filter((item) => getOptionValue(item) !== key) : [...props.value, option];
-      props.onChange(next);
+    if (current.multiple) {
+      const has = current.value.some((item) => getOptionValue(item) === key);
+      const next = has ? current.value.filter((item) => getOptionValue(item) !== key) : [...current.value, option];
+      current.onChange(next as Hold<T>[]);
       if (typingSearch) setQuery(null);
     } else {
-      props.onChange(option);
+      current.onChange(option as Hold<T>);
       close();
     }
+  };
+
+  const create = () => {
+    if (!canCreate || !onCreateOption) return;
+    const result = onCreateOption(trimmed);
+    const finish = (created: T | void) => {
+      setCreating(false);
+      setQuery(null);
+      if (created !== undefined && created !== null) choose(created as T);
+    };
+    if (result && typeof (result as Promise<T | void>).then === "function") {
+      setCreating(true);
+      (result as Promise<T | void>).then(finish, () => setCreating(false));
+    } else {
+      finish(result as T | void);
+    }
+  };
+
+  const pick = (index: number) => {
+    if (index === createIndex) create();
+    else if (index >= 0 && index < flat.length) choose(flat[index]);
+  };
+
+  const actionsOf = (index: number) => (optionActions && index >= 0 && index < flat.length ? optionActions(flat[index]) : []);
+
+  const openActions = (index: number) => {
+    if (!actionsOf(index).length) return;
+    actionsAnchor.current = document.getElementById(`${id}-option-${index}-actions`) ?? document.getElementById(`${id}-option-${index}`);
+    acted.current = false;
+    setActive(index);
+    setActionsFor(index);
+  };
+
+  const closeActions = () => {
+    setActionsFor(null);
+    if (acted.current) close();
+    acted.current = false;
+    control.current?.focus();
   };
 
   const remove = (option: T) => {
@@ -265,11 +361,20 @@ function SelectInner<T>(props: SelectProps<T>, ref: Ref<HTMLElement>) {
     } else if (key === "Enter" || (key === " " && !typingSearch)) {
       if (open && active >= 0) {
         event.preventDefault();
-        choose(flat[active]);
+        pick(active);
       } else if (!open && !typingSearch) {
         event.preventDefault();
         openList();
       }
+    } else if (
+      key === "ArrowRight" &&
+      open &&
+      active >= 0 &&
+      actionsOf(active).length > 0 &&
+      (!typingSearch || (event.target as HTMLInputElement).selectionStart === (event.target as HTMLInputElement).value.length)
+    ) {
+      event.preventDefault();
+      openActions(active);
     } else if (key === "Escape") {
       if (open) {
         event.preventDefault();
@@ -322,6 +427,7 @@ function SelectInner<T>(props: SelectProps<T>, ref: Ref<HTMLElement>) {
     const selected = selectedKeys.has(getOptionValue(option));
     const off = Boolean(isOptionDisabled?.(option));
     const description = getOptionDescription?.(option);
+    const actions = optionActions ? optionActions(option) : [];
     return (
       <div
         key={`${getOptionValue(option)}-${index}`}
@@ -329,6 +435,7 @@ function SelectInner<T>(props: SelectProps<T>, ref: Ref<HTMLElement>) {
         role="option"
         aria-selected={selected}
         aria-disabled={off || undefined}
+        aria-describedby={actions.length ? `${id}-actions-hint` : undefined}
         className={[style.option, index === active ? style.active : undefined, selected ? style.selected : undefined].filter(Boolean).join(" ")}
         onMouseDown={(event) => event.preventDefault()}
         onMouseMove={() => {
@@ -341,15 +448,33 @@ function SelectInner<T>(props: SelectProps<T>, ref: Ref<HTMLElement>) {
           <span className={style.optionLabel}>{getOptionLabel(option)}</span>
           {description && <span className={style.optionDescription}>{description}</span>}
         </span>
+        {actions.length > 0 && (
+          <span
+            id={`${id}-option-${index}-actions`}
+            aria-hidden="true"
+            title={actionsLabel(option)}
+            className={[style.optionActions, actionsFor === index ? style.optionActionsOpen : undefined].filter(Boolean).join(" ")}
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={(event) => {
+              event.stopPropagation();
+              if (actionsFor === index) closeActions();
+              else openActions(index);
+            }}
+          >
+            <span className="material-symbols-rounded">more_vert</span>
+          </span>
+        )}
       </div>
     );
   };
+
+  const actionOption = actionsFor !== null && actionsFor < flat.length ? flat[actionsFor] : null;
 
   const status = loading
     ? loadingText
     : tooShort
       ? (minQueryText ?? `Digite pelo menos ${minQueryLength} caracteres`)
-      : flat.length === 0
+      : flat.length === 0 && !canCreate
         ? noOptionsText
         : null;
 
@@ -480,12 +605,71 @@ function SelectInner<T>(props: SelectProps<T>, ref: Ref<HTMLElement>) {
               renderOption(row.option, row.index)
             ),
           )}
+          {canCreate && (
+            <div
+              id={`${id}-option-${createIndex}`}
+              role="option"
+              aria-selected={false}
+              className={[style.option, style.create, createIndex === active ? style.active : undefined].filter(Boolean).join(" ")}
+              onMouseDown={(event) => event.preventDefault()}
+              onMouseMove={() => {
+                if (createIndex !== active) setActive(createIndex);
+              }}
+              onClick={create}
+            >
+              <span aria-hidden="true" className={`material-symbols-rounded ${style.createIcon}`}>
+                add
+              </span>
+              <span className={style.optionText}>
+                <span className={style.optionLabel}>{formatCreateLabel(trimmed)}</span>
+              </span>
+            </div>
+          )}
+          {creating && <LinearProgress label={loadingText} className={style.progress} />}
           {status && (
             <div role="status" className={style.status}>
               {status}
             </div>
           )}
         </div>
+      )}
+      {open && optionActions && (
+        <span id={`${id}-actions-hint`} hidden>
+          {optionActionsHint}
+        </span>
+      )}
+      {open && actionOption !== null && (
+        <Menu
+          ref={actionsMenu}
+          open
+          anchor={actionsAnchor}
+          placement="bottom-end"
+          label={actionsLabel(actionOption)}
+          onClose={closeActions}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft") {
+              event.preventDefault();
+              closeActions();
+            } else if (event.key === "Tab") {
+              acted.current = true;
+            }
+          }}
+        >
+          {optionActions!(actionOption).map((action) => (
+            <MenuItem
+              key={action.label}
+              icon={action.icon}
+              destructive={action.destructive}
+              disabled={action.disabled}
+              onSelect={() => {
+                acted.current = true;
+                action.onSelect(actionOption);
+              }}
+            >
+              {action.label}
+            </MenuItem>
+          ))}
+        </Menu>
       )}
     </>
   );

@@ -14,7 +14,7 @@ const meta: Meta = {
       },
     },
   },
-  decorators: [(Story) => <div style={{ maxWidth: 360, minHeight: 560 }}>{Story()}</div>],
+  decorators: [(Story, context) => <div style={{ maxWidth: context.parameters.fieldWidth ?? (context.args.withTime && context.args.range ? 440 : 360), minHeight: 560 }}>{Story()}</div>],
 };
 
 export default meta;
@@ -58,7 +58,16 @@ function PlaygroundPicker({ range, weekdaysOnly, holidays, error, minDays, maxDa
   return (
     <div style={{ display: "grid", gap: 8 }}>
       {range ? (
-        <DateRangePicker key="range" {...common} minDays={minDays || undefined} maxDays={maxDays || undefined} value={period} onChange={setPeriod} />
+        <DateRangePicker
+          key={`range-${withTime}`}
+          {...common}
+          withTime={withTime}
+          minuteStep={minuteStep}
+          minDays={minDays || undefined}
+          maxDays={maxDays || undefined}
+          value={period}
+          onChange={setPeriod}
+        />
       ) : (
         <DatePicker
           key={`day-${withTime}`}
@@ -80,7 +89,7 @@ export const Playground: StoryObj<PlaygroundArgs> = {
   argTypes: {
     range: { name: "período", control: "boolean", description: "`DateRangePicker` em vez de `DatePicker`" },
     label: { control: "text" },
-    withTime: { control: "boolean", description: "Data e hora (só `DatePicker`)" },
+    withTime: { control: "boolean", description: "Data e hora. No período, o início e o fim ganham hora (`dd/mm/aaaa hh:mm – dd/mm/aaaa hh:mm`)" },
     minuteStep: { control: { type: "number", min: 1, max: 60 }, description: "Passo dos minutos (com hora)" },
     minTime: { control: "text", description: "Hora mínima, `HH:mm`" },
     maxTime: { control: "text", description: "Hora máxima, `HH:mm`" },
@@ -197,6 +206,39 @@ function Periodo() {
 export const PeriodoDeDatas: Story = {
   name: "Período",
   render: () => <Periodo />,
+};
+
+function PeriodoComHoraDemo() {
+  const [value, setValue] = useState<DateRange>({ start: "2026-12-01T08:00", end: "2026-12-05T18:00" });
+  return (
+    <div style={{ display: "grid", gap: 8 }}>
+      <DateRangePicker
+        label="Período de exibição"
+        withTime
+        minuteStep={5}
+        value={value}
+        onChange={setValue}
+        supportingText="O aviso aparece entre o início e o fim"
+      />
+      <span className="pgm-body-small">
+        Valor: {value.start ?? "vazio"} até {value.end ?? "vazio"}
+      </span>
+    </div>
+  );
+}
+
+export const PeriodoComHora: Story = {
+  name: "Período com hora",
+  parameters: {
+    fieldWidth: 440,
+    docs: {
+      description: {
+        story:
+          "`withTime` no `DateRangePicker`: escolha o início e o fim no calendário e ajuste os dois horários antes do OK. Sem hora informada, o início abre em `defaultStartTime` (00:00) e o fim em `defaultEndTime` (23:59). O valor vai em `aaaa-mm-ddThh:mm`.",
+      },
+    },
+  },
+  render: () => <PeriodoComHoraDemo />,
 };
 
 export const Estados: Story = {

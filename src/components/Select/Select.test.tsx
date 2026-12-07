@@ -225,3 +225,143 @@ describe("Select", () => {
     expect(onSubmit).toHaveBeenCalledWith({ fluxo: flows[0] }, expect.anything());
   });
 });
+
+function Creatable(props: { onCreate(text: string): Flow | Promise<Flow> | void; multiple?: boolean }) {
+  const [options, setOptions] = useState<Flow[]>(flows);
+  const [value, setValue] = useState<Flow | null>(null);
+  return (
+    <Select
+      label="Marcador"
+      creatable
+      options={options}
+      {...byFlow}
+      value={value}
+      onChange={setValue}
+      onCreateOption={(text) => {
+        const created = props.onCreate(text);
+        const add = (flow: Flow | void) => {
+          if (flow) setOptions((current) => [...current, flow]);
+          return flow;
+        };
+        return created instanceof Promise ? created.then(add) : add(created);
+      }}
+    />
+  );
+}
+
+describe("Select creatable", () => {
+  it("offers to create a missing option and selects what onCreateOption returns", async () => {
+    const user = userEvent.setup();
+    const onCreate = vi.fn((nome: string) => ({ id: 9, nome }));
+    render(<Creatable onCreate={onCreate} />);
+    const combo = screen.getByRole("combobox", { name: "Marcador" });
+    await user.type(combo, "Sigiloso");
+    const create = screen.getByRole("option", { name: 'Criar "Sigiloso"' });
+    expect(create).toBeInTheDocument();
+    await user.keyboard("{Enter}");
+    expect(onCreate).toHaveBeenCalledWith("Sigiloso");
+    expect(combo).toHaveValue("Sigiloso");
+    expect(combo).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("hides the create option when the text matches an option, ignoring case and accents", async () => {
+    const user = userEvent.setup();
+    render(<Creatable onCreate={() => undefined} />);
+    await user.type(screen.getByRole("combobox", { name: "Marcador" }), "execucao fiscal");
+    expect(screen.queryByRole("option", { name: /Criar/ })).toBeNull();
+    expect(screen.getByRole("option", { name: "Execução fiscal" })).toBeInTheDocument();
+  });
+
+  it("waits for an async creation", async () => {
+    const user = userEvent.setup();
+    let resolve: (flow: Flow) => void = () => {};
+    const onCreate = vi.fn(() => new Promise<Flow>((done) => (resolve = done)));
+    render(<Creatable onCreate={onCreate} />);
+    const combo = screen.getByRole("combobox", { name: "Marcador" });
+    await user.type(combo, "Recurso");
+    await user.click(screen.getByRole("option", { name: 'Criar "Recurso"' }));
+    expect(screen.getByRole("progressbar")).toBeInTheDocument();
+    await act(async () => resolve({ id: 10, nome: "Recurso" }));
+    expect(combo).toHaveValue("Recurso");
+  });
+});
+
+function WithActions(props: { onEdit(flow: Flow): void; onDelete(flow: Flow): void }) {
+  const [value, setValue] = useState<Flow | null>(null);
+  return (
+    <Select
+      label="Modelo"
+      options={flows}
+      {...byFlow}
+      value={value}
+      onChange={setValue}
+      optionActions={(flow) =>
+        flow.id === 2
+          ? [
+              { label: "Editar", icon: "edit", onSelect: props.onEdit },
+              { label: "Excluir", icon: "delete", destructive: true, onSelect: props.onDelete },
+            ]
+          : []
+      }
+    />
+  );
+}
+
+describe("Select optionActions", () => {
+  it("opens the actions of the active option with ArrowRight and runs one", async () => {
+    const user = userEvent.setup();
+    const onDelete = vi.fn();
+    render(<WithActions onEdit={() => {}} onDelete={onDelete} />);
+    const combo = screen.getByRole("combobox", { name: "Modelo" });
+    await user.click(combo);
+    await user.keyboard("{ArrowDown}");
+    const option = screen.getByRole("option", { name: "Administrativo" });
+    expect(combo).toHaveAttribute("aria-activedescendant", option.id);
+    expect(option).toHaveAccessibleDescription("Seta para a direita abre as ações da opção");
+    await user.keyboard("{ArrowRight}");
+    const menu = screen.getByRole("menu", { name: "Ações de Administrativo" });
+    expect(within(menu).getByRole("menuitem", { name: "Editar" })).toHaveFocus();
+    await user.keyboard("{ArrowDown}{Enter}");
+    expect(onDelete).toHaveBeenCalledWith(flows[1]);
+    expect(screen.queryByRole("menu")).toBeNull();
+    expect(combo).toHaveAttribute("aria-expanded", "false");
+    expect(combo).toHaveFocus();
+  });
+
+  it("goes back to the list with ArrowLeft or Escape", async () => {
+    const user = userEvent.setup();
+    render(<WithActions onEdit={() => {}} onDelete={() => {}} />);
+    const combo = screen.getByRole("combobox", { name: "Modelo" });
+    await user.click(combo);
+    await user.keyboard("{ArrowDown}{ArrowRight}");
+    expect(screen.getByRole("menu")).toBeInTheDocument();
+    await user.keyboard("{ArrowLeft}");
+    expect(screen.queryByRole("menu")).toBeNull();
+    expect(combo).toHaveAttribute("aria-expanded", "true");
+    expect(combo).toHaveFocus();
+    await user.keyboard("{ArrowRight}{Escape}");
+    expect(screen.queryByRole("menu")).toBeNull();
+    expect(combo).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("opens the actions by clicking the trigger without choosing the option", async () => {
+    const user = userEvent.setup();
+    const onEdit = vi.fn();
+    render(<WithActions onEdit={onEdit} onDelete={() => {}} />);
+    const combo = screen.getByRole("combobox", { name: "Modelo" });
+    await user.click(combo);
+    const option = screen.getByRole("option", { name: "Administrativo" });
+    await user.click(option.querySelector<HTMLElement>("[title]")!);
+    await user.click(screen.getByRole("menuitem", { name: "Editar" }));
+    expect(onEdit).toHaveBeenCalledWith(flows[1]);
+    expect(combo).toHaveTextContent("");
+  });
+
+  it("does not show the trigger for options without actions", async () => {
+    const user = userEvent.setup();
+    render(<WithActions onEdit={() => {}} onDelete={() => {}} />);
+    await user.click(screen.getByRole("combobox", { name: "Modelo" }));
+    expect(screen.getByRole("option", { name: "Judicial" }).querySelector("[title]")).toBeNull();
+    expect(screen.getByRole("option", { name: "Judicial" })).not.toHaveAttribute("aria-describedby");
+  });
+});

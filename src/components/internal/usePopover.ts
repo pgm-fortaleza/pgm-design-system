@@ -5,7 +5,7 @@ export type PopoverPlacement = "bottom-start" | "bottom-end" | "top-start" | "to
 export interface UsePopoverOptions {
   open: boolean;
   anchor: RefObject<HTMLElement | null>;
-  onOutside(): void;
+  onOutside(event: PointerEvent): void;
   placement?: PopoverPlacement;
   offset?: number;
   matchWidth?: boolean;
@@ -75,7 +75,7 @@ export function usePopover<T extends HTMLElement>(options: UsePopoverOptions) {
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target as Node;
       if (ref.current?.contains(target) || anchor.current?.contains(target)) return;
-      outside.current();
+      outside.current(event);
     };
 
     const observer = typeof ResizeObserver === "function" ? new ResizeObserver(() => position()) : null;

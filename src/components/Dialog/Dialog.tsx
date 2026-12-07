@@ -3,7 +3,7 @@ import { mergeRefs } from "../internal/mergeRefs";
 import { IconButton } from "../IconButton";
 import style from "./Dialog.module.css";
 
-export type DialogSize = "small" | "medium" | "large";
+export type DialogSize = "small" | "medium" | "large" | "fullscreen";
 
 export interface DialogClassNames {
   surface?: string;
@@ -32,6 +32,7 @@ const sizes: Record<DialogSize, string> = {
   small: style.small,
   medium: style.medium,
   large: style.large,
+  fullscreen: style.fullscreen,
 };
 
 export const Dialog = forwardRef<HTMLDialogElement, DialogProps>(function Dialog(
@@ -56,6 +57,18 @@ export const Dialog = forwardRef<HTMLDialogElement, DialogProps>(function Dialog
   const setRef = useMemo(() => mergeRefs(ref, forwardedRef), [forwardedRef]);
   const pressedOnBackdrop = useRef(false);
   const titleId = useId();
+  const fullscreen = size === "fullscreen";
+  const closeButton = closeLabel ? (
+    <IconButton
+      label={closeLabel}
+      onClick={onClose}
+      icon={
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" focusable="false">
+          <path d="M6.4 19 5 17.6 10.6 12 5 6.4 6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4Z" />
+        </svg>
+      }
+    />
+  ) : null;
 
   useEffect(() => {
     const dialog = ref.current;
@@ -95,6 +108,7 @@ export const Dialog = forwardRef<HTMLDialogElement, DialogProps>(function Dialog
         <div className={[style.surface, classNames.surface].filter(Boolean).join(" ")}>
           {(title || closeLabel || headerActions) && (
             <div className={[style.header, classNames.header].filter(Boolean).join(" ")}>
+              {fullscreen && closeButton}
               {icon && (
                 <span className={style.icon} aria-hidden="true">
                   {icon}
@@ -106,17 +120,7 @@ export const Dialog = forwardRef<HTMLDialogElement, DialogProps>(function Dialog
                 </h2>
               )}
               {headerActions}
-              {closeLabel && (
-                <IconButton
-                  label={closeLabel}
-                  onClick={onClose}
-                  icon={
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" focusable="false">
-                      <path d="M6.4 19 5 17.6 10.6 12 5 6.4 6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4Z" />
-                    </svg>
-                  }
-                />
-              )}
+              {!fullscreen && closeButton}
             </div>
           )}
           <div className={[style.content, classNames.content].filter(Boolean).join(" ")}>{children}</div>

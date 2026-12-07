@@ -12,12 +12,13 @@ export interface TimeInputProps {
   onChange(value: TimeValue): void;
   minuteStep?: number;
   error?: string;
+  label?: string;
 }
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
 export const TimeInput = forwardRef<HTMLInputElement, TimeInputProps>(function TimeInput(props, ref) {
-  const { value, onChange, minuteStep = 1, error } = props;
+  const { value, onChange, minuteStep = 1, error, label = "Horário" } = props;
   const id = useStableId();
   const [hoursText, setHoursText] = useState<string | null>(null);
   const [minutesText, setMinutesText] = useState<string | null>(null);
@@ -47,7 +48,7 @@ export const TimeInput = forwardRef<HTMLInputElement, TimeInputProps>(function T
   return (
     <div className={style.time} role="group" aria-labelledby={`${id}-label`} aria-describedby={error ? `${id}-error` : undefined}>
       <span id={`${id}-label`} className={style.timeLabel}>
-        Horário
+        {label}
       </span>
       <div className={style.timeFields}>
         <label className={style.timePart}>

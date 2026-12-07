@@ -24,7 +24,11 @@ const meta: Meta<typeof Dialog> = {
     },
   },
   argTypes: {
-    size: { control: "inline-radio", options: ["small", "medium", "large"] },
+    size: {
+      control: "inline-radio",
+      options: ["small", "medium", "large", "fullscreen"],
+      description: "Largura máxima: 400, 560 ou 760px. `fullscreen` ocupa a tela toda, com o X no início da barra e o conteúdo rolando entre a barra e as ações.",
+    },
     dismissible: { control: "boolean", description: "Esc e clique no fundo fecham" },
     title: { control: "text" },
     closeLabel: { control: "text", description: "Rótulo do botão X; vazio esconde o botão" },
@@ -77,7 +81,7 @@ function WithTrigger({ trigger, renderActions, ...args }: TriggerProps) {
           ) : (
             <>
               <Button variant="text" onClick={close}>Cancelar</Button>
-              <Button onClick={close}>Excluir</Button>
+              <Button tone="error" onClick={close}>Excluir</Button>
             </>
           )
         }
@@ -155,6 +159,50 @@ export const ConteudoLongo: Story = {
           informativo e não substituem documentos oficiais.
         </p>
       ))}
+    </WithTrigger>
+  ),
+};
+
+export const TelaCheia: Story = {
+  name: "Tela cheia",
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "`size=\"fullscreen\"` para visualizar ou elaborar documentos. O conteúdo ocupa toda a altura livre, então um `iframe` com `height: 100%` preenche a área.",
+      },
+    },
+  },
+  args: { title: "Petição inicial.pdf", size: "fullscreen", closeLabel: "Fechar" },
+  render: (args) => (
+    <WithTrigger
+      {...args}
+      trigger="Visualizar documento"
+      headerActions={
+        <Button variant="text" icon={<span className="material-symbols-rounded">download</span>}>
+          Baixar
+        </Button>
+      }
+      renderActions={(close) => (
+        <>
+          <Button variant="text" onClick={close}>Fechar</Button>
+          <Button onClick={close}>Assinar</Button>
+        </>
+      )}
+    >
+      <div
+        style={{
+          flex: 1,
+          display: "grid",
+          placeItems: "center",
+          minHeight: 480,
+          borderRadius: 12,
+          background: "var(--pgm-sys-color-surface-container)",
+          color: "var(--pgm-sys-color-on-surface-variant)",
+        }}
+      >
+        Área do visualizador (iframe do PDF)
+      </div>
     </WithTrigger>
   ),
 };

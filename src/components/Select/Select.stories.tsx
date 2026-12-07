@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
+import { fn } from "storybook/test";
+import { Snackbar } from "../Snackbar";
 import { Select } from "./Select";
 
 const meta: Meta = {
@@ -8,7 +10,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          "Select do MD3 (menu suspenso exposto) com quatro modos: único, com busca (`searchable` filtra local; `loadOptions` busca na API com espera de digitação e `minQueryLength`), múltiplo (`multiple`: checkbox nos itens e chips no campo, `maxChips` mostra \"+N\") e com grupos (`options` aceita `{ label, options }`). Recebe o objeto da API como está: `getOptionLabel`, `getOptionValue`, `getOptionDescription` e `isOptionDisabled`. Teclado do combobox do APG: setas, Home, End, Enter, Esc e letra inicial. Use com o `Controller` do react-hook-form. Variáveis: as do `TextField`, mais `--pgm-select-menu-container-color` e `--pgm-select-menu-shape`.",
+          "Select do MD3 (menu suspenso exposto) com quatro modos: único, com busca (`searchable` filtra local; `loadOptions` busca na API com espera de digitação e `minQueryLength`), múltiplo (`multiple`: checkbox nos itens e chips no campo, `maxChips` mostra \"+N\") e com grupos (`options` aceita `{ label, options }`). Recebe o objeto da API como está: `getOptionLabel`, `getOptionValue`, `getOptionDescription` e `isOptionDisabled`. Teclado do combobox do APG: setas, Home, End, Enter, Esc e letra inicial. `creatable` com `onCreateOption` oferece \"Criar …\" quando o texto digitado não existe; `optionActions` põe um menu ⋮ em cada opção (seta para a direita abre pelo teclado, seta para a esquerda ou Esc volta à lista). Use com o `Controller` do react-hook-form. Variáveis: as do `TextField`, mais `--pgm-select-menu-container-color` e `--pgm-select-menu-shape`.",
       },
     },
   },
@@ -33,18 +35,42 @@ interface PlaygroundArgs {
   density: 0 | -1 | -2;
   maxChips: number;
   withDescription: boolean;
+  creatable: boolean;
+  withActions: boolean;
+  onAction(acao: string, opcao: string): void;
 }
 
-function PlaygroundSelect({ multiple, withDescription, error, leadingIcon, ...args }: PlaygroundArgs) {
+function PlaygroundSelect({ multiple, withDescription, error, leadingIcon, creatable, withActions, onAction, ...args }: PlaygroundArgs) {
   const [one, setOne] = useState<Unidade | null>(null);
   const [many, setMany] = useState<Unidade[]>([]);
+  const [options, setOptions] = useState(UNIDADES);
   const common = {
     ...args,
     ...porUnidade,
     error: error || undefined,
     leadingIcon: leadingIcon || undefined,
     getOptionDescription: withDescription ? porUnidade.getOptionDescription : undefined,
-    options: UNIDADES,
+    options,
+    creatable,
+    onCreateOption: (nome: string) => {
+      const nova = { id: Date.now(), sigla: "NOVA", nome };
+      setOptions((atual) => [...atual, nova]);
+      return nova;
+    },
+    optionActions: withActions
+      ? (unidade: Unidade) => [
+          { label: "Editar", icon: "edit", onSelect: () => onAction("Editar", unidade.nome) },
+          {
+            label: "Excluir",
+            icon: "delete",
+            destructive: true,
+            onSelect: () => {
+              onAction("Excluir", unidade.nome);
+              setOptions((atual) => atual.filter((item) => item.id !== unidade.id));
+            },
+          },
+        ]
+      : undefined,
   };
   return multiple ? (
     <Select key="multiple" {...common} multiple value={many} onChange={setMany} />
@@ -68,6 +94,9 @@ export const Playground: StoryObj<PlaygroundArgs> = {
     density: { control: "inline-radio", options: [0, -1, -2] },
     maxChips: { control: { type: "number", min: 1, max: 5 }, description: "Só no múltiplo: acima disso mostra \"+N\"" },
     withDescription: { name: "com descrição", control: "boolean", description: "Usa `getOptionDescription` (a sigla)" },
+    creatable: { control: "boolean", description: "Oferece \"Criar …\" quando o texto digitado não existe (`onCreateOption`); liga a digitação" },
+    withActions: { name: "optionActions", control: "boolean", description: "Menu ⋮ com Editar e Excluir em cada opção" },
+    onAction: { table: { disable: true } },
   },
   args: {
     label: "Unidade de destino",
@@ -82,6 +111,9 @@ export const Playground: StoryObj<PlaygroundArgs> = {
     density: 0,
     maxChips: 2,
     withDescription: true,
+    creatable: false,
+    withActions: false,
+    onAction: fn(),
   },
   render: (args) => <PlaygroundSelect {...args} />,
 };
@@ -201,6 +233,113 @@ function Grupos() {
 export const ComGrupos: Story = {
   name: "Com grupos",
   render: () => <Grupos />,
+};
+
+interface Marcador {
+  id: string;
+  nome: string;
+}
+
+const criarMarcador = (nome: string) =>
+  new Promise<Marcador>((resolve) => setTimeout(() => resolve({ id: nome.toLowerCase(), nome }), 500));
+
+function CriacaoRapida() {
+  const [options, setOptions] = useState<Marcador[]>(MARCADORES.map((item) => ({ id: item.value, nome: item.label })));
+  const [value, setValue] = useState<Marcador[]>([]);
+  return (
+    <Select
+      multiple
+      creatable
+      label="Marcadores"
+      options={options}
+      getOptionLabel={(item) => item.nome}
+      getOptionValue={(item) => item.id}
+      value={value}
+      onChange={setValue}
+      onCreateOption={async (nome) => {
+        const novo = await criarMarcador(nome);
+        setOptions((atual) => [...atual, novo]);
+        return novo;
+      }}
+      supportingText="Digite um nome que não existe para criar"
+    />
+  );
+}
+
+export const Criavel: Story = {
+  name: "Com criação rápida",
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "`creatable` com `onCreateOption`: a última opção vira \"Criar …\" quando nada tem exatamente o texto digitado. `onCreateOption` pode devolver a opção criada (ou uma Promise dela) para já selecioná-la; enquanto a Promise não termina, a lista mostra o progresso.",
+      },
+    },
+  },
+  render: () => <CriacaoRapida />,
+};
+
+interface Modelo {
+  id: number;
+  nome: string;
+  proprio: boolean;
+}
+
+function AcoesPorOpcao() {
+  const [modelos, setModelos] = useState<Modelo[]>([
+    { id: 1, nome: "Contestação padrão", proprio: false },
+    { id: 2, nome: "Manifestação sobre cálculos", proprio: false },
+    { id: 3, nome: "Minha contestação de IPTU", proprio: true },
+    { id: 4, nome: "Meu recurso de apelação", proprio: true },
+  ]);
+  const [value, setValue] = useState<Modelo | null>(null);
+  const [aviso, setAviso] = useState<string | null>(null);
+  return (
+    <>
+      <Select
+        label="Modelo"
+        options={[
+          { label: "Modelos da unidade", options: modelos.filter((item) => !item.proprio) },
+          { label: "Meus modelos", options: modelos.filter((item) => item.proprio) },
+        ]}
+        getOptionLabel={(item) => item.nome}
+        getOptionValue={(item) => String(item.id)}
+        value={value}
+        onChange={setValue}
+        optionActions={(item) =>
+          item.proprio
+            ? [
+                { label: "Editar", icon: "edit", onSelect: (modelo) => setAviso(`Editar "${modelo.nome}"`) },
+                {
+                  label: "Excluir",
+                  icon: "delete",
+                  destructive: true,
+                  onSelect: (modelo) => {
+                    setModelos((atual) => atual.filter((outro) => outro.id !== modelo.id));
+                    setAviso(`"${modelo.nome}" excluído`);
+                  },
+                },
+              ]
+            : []
+        }
+        supportingText="Os seus modelos têm Editar e Excluir no menu ⋮"
+      />
+      <Snackbar message={aviso} onClose={() => setAviso(null)} />
+    </>
+  );
+}
+
+export const AcoesNaOpcao: Story = {
+  name: "Ações por opção",
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "`optionActions(opção)` devolve as ações daquela opção (lista vazia esconde o ⋮). Pelo teclado: seta para a direita abre o menu da opção ativa, seta para a esquerda ou Esc volta à lista. Escolher uma ação fecha a lista.",
+      },
+    },
+  },
+  render: () => <AcoesPorOpcao />,
 };
 
 export const Estados: Story = {
