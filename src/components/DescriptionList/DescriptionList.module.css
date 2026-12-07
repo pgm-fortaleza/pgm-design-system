@@ -1,0 +1,64 @@
+@layer pgm.components {
+  .list {
+    --_gap-x: var(--pgm-description-list-column-gap, var(--pgm-sys-space-300));
+    --_min: var(--pgm-description-list-min-column-width, 180px);
+
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(max(min(var(--_min), 100%), calc((100% - (var(--_columns) - 1) * var(--_gap-x)) / var(--_columns))), 1fr)
+    );
+    gap: var(--pgm-description-list-row-gap, var(--pgm-sys-space-250)) var(--_gap-x);
+    margin: 0;
+  }
+
+  .item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pgm-sys-space-50);
+    min-width: 0;
+  }
+
+  .full {
+    grid-column: 1 / -1;
+  }
+
+  .label {
+    color: var(--pgm-description-list-label-color, var(--pgm-sys-color-on-surface-variant));
+    font-family: var(--pgm-sys-typescale-label-medium-font);
+    font-size: var(--pgm-sys-typescale-label-medium-size);
+    font-weight: var(--pgm-sys-typescale-label-medium-weight);
+    line-height: var(--pgm-sys-typescale-label-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-label-medium-tracking);
+  }
+
+  .value {
+    margin: 0;
+    color: var(--pgm-description-list-value-color, var(--pgm-sys-color-on-surface));
+    overflow-wrap: anywhere;
+    font-family: var(--pgm-sys-typescale-body-large-font);
+    font-size: var(--pgm-sys-typescale-body-large-size);
+    font-weight: var(--pgm-sys-typescale-body-large-weight);
+    line-height: var(--pgm-sys-typescale-body-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-body-large-tracking);
+  }
+
+  .inline {
+    --pgm-description-list-row-gap: var(--pgm-sys-space-100);
+  }
+
+  .inline .item {
+    display: grid;
+    grid-template-columns: minmax(0, var(--pgm-description-list-label-width, 40%)) minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--pgm-sys-space-200);
+  }
+
+  .inline .value {
+    font-family: var(--pgm-sys-typescale-body-medium-font);
+    font-size: var(--pgm-sys-typescale-body-medium-size);
+    font-weight: var(--pgm-sys-typescale-body-medium-weight);
+    line-height: var(--pgm-sys-typescale-body-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-body-medium-tracking);
+  }
+}
