@@ -1,9 +1,10 @@
-import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { forwardRef, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from "react";
+import type { CategoricalColorNumber } from "../charts";
 import style from "./Chip.module.css";
 
 export type ChipVariant = "assist" | "filter" | "input" | "suggestion";
 
-export interface ChipProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onChange"> {
+export interface ChipProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onChange" | "color"> {
   variant?: ChipVariant;
   icon?: string;
   selected?: boolean;
@@ -12,6 +13,7 @@ export interface ChipProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>,
   elevated?: boolean;
   onRemove?(): void;
   removeLabel?: string;
+  color?: CategoricalColorNumber;
   children: ReactNode;
 }
 
@@ -31,22 +33,35 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(function Chip(props
     elevated = false,
     onRemove,
     removeLabel,
+    color,
     disabled = false,
     type = "button",
     onClick,
     className,
+    style: inline,
     children,
     ...rest
   } = props;
   const filter = variant === "filter";
   const input = variant === "input";
   const leading = filter && selected ? "check" : icon;
+  const dot = color !== undefined && !leading;
+  const css = (color === undefined
+    ? inline
+    : {
+        ...inline,
+        "--_cat": `var(--pgm-sys-color-categorical-${color})`,
+        "--_cat-container": `var(--pgm-sys-color-categorical-${color}-container)`,
+        "--_on-cat-container": `var(--pgm-sys-color-on-categorical-${color}-container)`,
+      }) as CSSProperties | undefined;
+  const marker = dot ? <span aria-hidden="true" className={style.dot} /> : null;
   const classes = [
     style.chip,
     style[variant],
     selected ? style.selected : undefined,
     elevated ? style.elevated : undefined,
-    leading ? style.withLeading : undefined,
+    leading || dot ? style.withLeading : undefined,
+    color !== undefined ? style.categorical : undefined,
     menu || (input && onRemove) ? style.withTrailing : undefined,
     disabled ? style.disabled : undefined,
     className,
@@ -56,8 +71,9 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(function Chip(props
 
   if (input) {
     return (
-      <span className={classes}>
+      <span className={classes} style={css}>
         {leading && symbol(leading, style.leading)}
+        {marker}
         <button
           {...rest}
           ref={ref}
@@ -99,12 +115,14 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(function Chip(props
       aria-pressed={filter && !menu ? selected : undefined}
       aria-haspopup={menu ? "menu" : rest["aria-haspopup"]}
       className={classes}
+      style={css}
       onClick={(event) => {
         onClick?.(event);
         if (!event.defaultPrevented && filter && !menu) onSelectedChange?.(!selected);
       }}
     >
       {leading && symbol(leading, style.leading)}
+      {marker}
       <span className={style.label}>{children}</span>
       {menu && symbol("arrow_drop_down", style.trailing)}
     </button>

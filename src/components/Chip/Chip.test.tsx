@@ -94,3 +94,34 @@ describe("Pill", () => {
     expect(onChange).toHaveBeenCalledWith(true);
   });
 });
+
+describe("Chip com cor categórica", () => {
+  it("shows a dot with the color and fills when selected", () => {
+    const { rerender } = render(
+      <Chip variant="filter" color={3}>
+        Urgente
+      </Chip>,
+    );
+    const chip = screen.getByRole("button", { name: "Urgente" });
+    expect(chip.style.getPropertyValue("--_cat")).toBe("var(--pgm-sys-color-categorical-3)");
+    expect(chip.querySelector("span[aria-hidden='true']:not(.material-symbols-rounded)")).not.toBeNull();
+    rerender(
+      <Chip variant="filter" color={3} selected>
+        Urgente
+      </Chip>,
+    );
+    expect(screen.getByText("check")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Urgente" }).style.getPropertyValue("--_cat-container")).toBe("var(--pgm-sys-color-categorical-3-container)");
+  });
+
+  it("colors an input chip and keeps the caller style", () => {
+    const { container } = render(
+      <Chip variant="input" color={6} style={{ marginTop: "4px" }} onRemove={() => {}}>
+        Lote 12
+      </Chip>,
+    );
+    const root = container.firstElementChild as HTMLElement;
+    expect(root.style.getPropertyValue("--_on-cat-container")).toBe("var(--pgm-sys-color-on-categorical-6-container)");
+    expect(root.style.marginTop).toBe("4px");
+  });
+});

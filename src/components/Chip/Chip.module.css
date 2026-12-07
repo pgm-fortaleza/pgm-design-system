@@ -64,6 +64,29 @@
     color: var(--pgm-chip-selected-label-color, var(--pgm-sys-color-on-secondary-container));
   }
 
+  .dot {
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    margin-inline: 4px;
+    border-radius: var(--pgm-sys-shape-corner-full);
+    background: var(--_cat);
+  }
+
+  .categorical.selected,
+  .categorical.input {
+    --_outline: transparent;
+    --_icon-color: var(--_on-cat-container);
+
+    background: var(--_cat-container);
+    color: var(--_on-cat-container);
+  }
+
+  .categorical.selected .dot,
+  .categorical.input .dot {
+    background: var(--_on-cat-container);
+  }
+
   .elevated {
     --_outline: transparent;
 
