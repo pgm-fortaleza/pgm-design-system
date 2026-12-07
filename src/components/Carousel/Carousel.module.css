@@ -1,0 +1,89 @@
+@layer pgm.components {
+  .carousel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pgm-sys-space-150);
+    min-width: 0;
+  }
+
+  .track {
+    display: flex;
+    gap: var(--pgm-carousel-gap, var(--pgm-sys-space-100));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-radius: var(--pgm-carousel-shape, var(--pgm-sys-shape-corner-extra-large));
+  }
+
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .track:focus-visible {
+    outline: 3px solid var(--pgm-sys-color-secondary);
+    outline-offset: 2px;
+  }
+
+  .item {
+    flex: 0 0 var(--pgm-carousel-item-width, 100%);
+    box-sizing: border-box;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--pgm-carousel-shape, var(--pgm-sys-shape-corner-extra-large));
+    background: var(--pgm-carousel-item-color, var(--pgm-sys-color-surface-container-highest));
+    scroll-snap-align: start;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--pgm-sys-space-150);
+  }
+
+  .indicator {
+    display: flex;
+    align-items: center;
+    gap: var(--pgm-sys-space-50);
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--pgm-sys-shape-corner-full);
+    background: var(--pgm-sys-color-outline-variant);
+    cursor: pointer;
+    transition: width var(--pgm-sys-motion-expressive-fast-spatial-duration) var(--pgm-sys-motion-expressive-fast-spatial-easing);
+  }
+
+  .dot::after {
+    content: "";
+    display: block;
+    margin: -12px;
+    width: calc(100% + 24px);
+    height: 32px;
+  }
+
+  .dotActive {
+    width: 24px;
+    background: var(--pgm-sys-color-primary);
+  }
+
+  .dot:focus-visible {
+    outline: 3px solid var(--pgm-sys-color-secondary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dot {
+      transition: none;
+    }
+
+    .track {
+      scroll-behavior: auto;
+    }
+  }
+}

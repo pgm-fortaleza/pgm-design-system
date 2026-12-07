@@ -1,0 +1,168 @@
+@layer pgm.components {
+  .task {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: min(var(--pgm-task-progress-width, 360px), 100%);
+    min-width: 0;
+    padding: var(--pgm-sys-space-150) var(--pgm-sys-space-100) var(--pgm-sys-space-150) var(--pgm-sys-space-200);
+    border-radius: var(--pgm-task-progress-shape, var(--pgm-sys-shape-corner-medium));
+    background: var(--pgm-task-progress-container-color, var(--pgm-sys-color-surface-container-high));
+    box-shadow: var(--pgm-sys-elevation-level3);
+    color: var(--pgm-sys-color-on-surface);
+  }
+
+  .fixed {
+    position: fixed;
+    right: max(var(--pgm-sys-space-300), env(safe-area-inset-right, 0px));
+    bottom: max(var(--pgm-sys-space-300), env(safe-area-inset-bottom, 0px));
+    z-index: 900;
+    width: min(var(--pgm-task-progress-width, 360px), calc(100vw - 2 * var(--pgm-sys-space-200)));
+  }
+
+  @media (max-width: 599px) {
+    .fixed {
+      right: var(--pgm-sys-space-200);
+      bottom: var(--pgm-sys-space-200);
+    }
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    gap: var(--pgm-sys-space-150);
+  }
+
+  .stateIcon {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--pgm-sys-color-primary);
+  }
+
+  .done .stateIcon {
+    color: var(--pgm-sys-color-success);
+  }
+
+  .error .stateIcon {
+    color: var(--pgm-sys-color-error);
+  }
+
+  .running .stateIcon > :global(.material-symbols-rounded) {
+    animation: spin 1.6s linear infinite;
+  }
+
+  .titles {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .title {
+    font-family: var(--pgm-sys-typescale-label-large-font);
+    font-size: var(--pgm-sys-typescale-label-large-size);
+    font-weight: var(--pgm-sys-typescale-label-large-weight);
+    line-height: var(--pgm-sys-typescale-label-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-label-large-tracking);
+  }
+
+  .summary {
+    color: var(--pgm-sys-color-on-surface-variant);
+    font-family: var(--pgm-sys-typescale-body-small-font);
+    font-size: var(--pgm-sys-typescale-body-small-size);
+    line-height: var(--pgm-sys-typescale-body-small-line-height);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .progress {
+    margin: var(--pgm-sys-space-100) var(--pgm-sys-space-100) 0 0;
+  }
+
+  .items {
+    max-height: 240px;
+    margin: var(--pgm-sys-space-100) 0 0;
+    padding: 0 var(--pgm-sys-space-100) 0 0;
+    overflow-y: auto;
+    list-style: none;
+    border-top: 1px solid var(--pgm-sys-color-outline-variant);
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    gap: var(--pgm-sys-space-150);
+    min-height: 48px;
+  }
+
+  .itemIcon {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--pgm-sys-color-on-surface-variant);
+  }
+
+  .item-done .itemIcon {
+    color: var(--pgm-sys-color-success);
+  }
+
+  .item-error .itemIcon,
+  .item-error .itemStatus {
+    color: var(--pgm-sys-color-error);
+  }
+
+  .item-running .itemIcon {
+    color: var(--pgm-sys-color-primary);
+  }
+
+  .item-running .itemIcon > :global(.material-symbols-rounded) {
+    animation: spin 1.6s linear infinite;
+  }
+
+  .itemText {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .itemLabel {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--pgm-sys-typescale-body-medium-font);
+    font-size: var(--pgm-sys-typescale-body-medium-size);
+    line-height: var(--pgm-sys-typescale-body-medium-line-height);
+  }
+
+  .itemStatus {
+    color: var(--pgm-sys-color-on-surface-variant);
+    font-family: var(--pgm-sys-typescale-body-small-font);
+    font-size: var(--pgm-sys-typescale-body-small-size);
+    line-height: var(--pgm-sys-typescale-body-small-line-height);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--pgm-sys-space-100);
+    margin-top: var(--pgm-sys-space-100);
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .running .stateIcon > :global(.material-symbols-rounded),
+    .item-running .itemIcon > :global(.material-symbols-rounded) {
+      animation: none;
+    }
+  }
+}
+
+.stateIcon > :global(.material-symbols-rounded),
+.itemIcon > :global(.material-symbols-rounded) {
+  font-size: 20px;
+}
