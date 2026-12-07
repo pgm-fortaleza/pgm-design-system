@@ -94,6 +94,17 @@ export const CartesianChart = forwardRef<HTMLElement, InternalProps>(function Ca
     }
   };
 
+  const charWidth = 6.4;
+  const longest = Math.max(1, ...categories.map((category) => category.length));
+  const fits = Math.floor((group - 6) / charWidth);
+  const shortLabels = longest <= 4;
+  const every = shortLabels && fits < longest ? Math.ceil((longest * charWidth + 6) / group) : 1;
+  const shown = (category: string, index: number) => {
+    if (every > 1 && index !== highlight && (index % every !== 0 || (highlight !== undefined && Math.abs(index - highlight) < every))) return null;
+    if (shortLabels || category.length <= fits) return category;
+    return `${category.slice(0, Math.max(3, fits - 1))}…`;
+  };
+
   const tooltipRight = active !== null && center(active) + group / 2 + 200 > width;
   const tooltipLeft = active === null ? 0 : tooltipRight ? center(active) - group / 2 - 8 : center(active) + group / 2 + 8;
 
@@ -140,7 +151,7 @@ export const CartesianChart = forwardRef<HTMLElement, InternalProps>(function Ca
                   textAnchor="middle"
                   className={[style.categoryLabel, highlight === index ? style.highlight : undefined].filter(Boolean).join(" ")}
                 >
-                  {category}
+                  {shown(category, index)}
                 </text>
               </g>
             ))}

@@ -1,0 +1,27 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "rootDir": "src/agilis",
+    "outDir": "dist/agilis",
+    "paths": {
+      "@pgm/design-system/ui": [
+        "./dist/ui/index.d.ts"
+      ],
+      "@pgm/design-system/format": [
+        "./dist/format/index.d.ts"
+      ]
+    }
+  },
+  "include": [
+    "src/agilis"
+  ],
+  "exclude": [
+    "src/**/*.stories.tsx",
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/agilis/fixtures.ts"
+  ]
+}
