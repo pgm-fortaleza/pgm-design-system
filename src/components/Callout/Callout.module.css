@@ -1,0 +1,97 @@
+@layer pgm.components {
+  .callout {
+    --_container: var(--pgm-sys-color-surface-container-high);
+    --_content: var(--pgm-sys-color-on-surface);
+    --_icon: var(--pgm-sys-color-on-surface-variant);
+
+    display: flex;
+    align-items: flex-start;
+    gap: var(--pgm-sys-space-150);
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--pgm-callout-padding, var(--pgm-sys-space-200));
+    border-radius: var(--pgm-callout-shape, var(--pgm-sys-shape-corner-medium));
+    background: var(--pgm-callout-container-color, var(--_container));
+    color: var(--pgm-callout-content-color, var(--_content));
+  }
+
+  .info {
+    --_container: var(--pgm-sys-color-info-container);
+    --_content: var(--pgm-sys-color-on-info-container);
+    --_icon: var(--pgm-sys-color-info);
+  }
+
+  .success {
+    --_container: var(--pgm-sys-color-success-container);
+    --_content: var(--pgm-sys-color-on-success-container);
+    --_icon: var(--pgm-sys-color-success);
+  }
+
+  .warning {
+    --_container: var(--pgm-sys-color-warning-container);
+    --_content: var(--pgm-sys-color-on-warning-container);
+    --_icon: var(--pgm-sys-color-warning);
+  }
+
+  .error {
+    --_container: var(--pgm-sys-color-error-container);
+    --_content: var(--pgm-sys-color-on-error-container);
+    --_icon: var(--pgm-sys-color-error);
+  }
+
+  .icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--pgm-callout-icon-color, var(--_icon));
+  }
+
+  .body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--pgm-sys-space-50);
+    min-width: 0;
+  }
+
+  .title {
+    font-family: var(--pgm-sys-typescale-title-small-font);
+    font-size: var(--pgm-sys-typescale-title-small-size);
+    font-weight: var(--pgm-sys-typescale-title-small-weight);
+    line-height: var(--pgm-sys-typescale-title-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-title-small-tracking);
+  }
+
+  .text {
+    font-family: var(--pgm-sys-typescale-body-medium-font);
+    font-size: var(--pgm-sys-typescale-body-medium-size);
+    font-weight: var(--pgm-sys-typescale-body-medium-weight);
+    line-height: var(--pgm-sys-typescale-body-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-body-medium-tracking);
+  }
+
+  .text > :first-child {
+    margin-top: 0;
+  }
+
+  .text > :last-child {
+    margin-bottom: 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--pgm-sys-space-100);
+    margin-top: var(--pgm-sys-space-100);
+  }
+
+  .close {
+    flex-shrink: 0;
+    margin-block: -8px;
+    margin-inline-end: -8px;
+    color: inherit;
+  }
+}
+
+.icon > :global(.material-symbols-rounded) {
+  font-size: 24px;
+}
