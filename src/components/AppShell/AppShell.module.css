@@ -43,6 +43,9 @@
   }
 
   .content {
+    --pgm-app-shell-bleed-inline: var(--pgm-sys-space-400);
+    --pgm-app-shell-bleed-bottom: var(--pgm-sys-space-500);
+
     box-sizing: border-box;
     min-width: 0;
     padding: var(--pgm-app-shell-content-padding, var(--pgm-sys-space-300) var(--pgm-sys-space-400) var(--pgm-sys-space-500));
@@ -55,6 +58,9 @@
   }
 
   .compact .content {
+    --pgm-app-shell-bleed-inline: var(--pgm-sys-space-200);
+    --pgm-app-shell-bleed-bottom: var(--pgm-sys-space-200);
+
     padding: var(--pgm-app-shell-compact-content-padding, var(--pgm-sys-space-200));
   }
 
