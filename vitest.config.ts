@@ -7,6 +7,6 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: ["./vitest.setup.ts"],
     include: ["src/**/*.test.{ts,tsx}"],
-    css: { include: [/typescale\.css/, /Field\.module\.css/, /Button\.module\.css/, /popover\.module\.css/, /DatePicker\.module\.css/, /Menu\.module\.css/, /Select\.module\.css/], modules: { classNameStrategy: "non-scoped" } },
+    css: { include: [/typescale\.css/, /Field\.module\.css/, /Button\.module\.css/, /popover\.module\.css/, /DatePicker\.module\.css/, /Menu\.module\.css/, /Select\.module\.css/, /RichTooltip\.module\.css/, /Search\.module\.css/], modules: { classNameStrategy: "non-scoped" } },
   },
 });

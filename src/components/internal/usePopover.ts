@@ -8,7 +8,7 @@ export interface UsePopoverOptions {
   onOutside(event: PointerEvent): void;
   placement?: PopoverPlacement;
   offset?: number;
-  matchWidth?: boolean;
+  matchWidth?: boolean | "exact";
 }
 
 const MARGIN = 8;
@@ -34,6 +34,7 @@ export function usePopover<T extends HTMLElement>(options: UsePopoverOptions) {
 
     const rect = target.getBoundingClientRect();
     if (matchWidth) element.style.minWidth = `${rect.width}px`;
+    if (matchWidth === "exact") element.style.width = `${rect.width}px`;
     element.style.top = "0px";
     element.style.left = "0px";
 
