@@ -37,7 +37,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B release
-          git add -f dist/tokens dist/ui
+          DIST=$(node -p "require('./package.json').files.filter((f) => f.startsWith('dist/')).join(' ')")
+          for dir in $DIST; do
+            [ -e "$dir" ] || { echo "::error::$dir está em files, mas o build não gerou."; exit 1; }
+          done
+          git add -f $DIST
           git commit -m "Release v$VERSION"
           git tag "v$VERSION"
           git push --force origin HEAD:refs/heads/release

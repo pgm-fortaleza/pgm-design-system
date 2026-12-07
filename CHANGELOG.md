@@ -1,5 +1,11 @@
 # @pgm/design-system
 
+## 0.5.1
+
+### Patch Changes
+
+- Inclui o `dist/format` na tag de release. A v0.5.0 saiu sem ele, então `@pgm/design-system/format` não resolvia quando instalado por `github:pgm-fortaleza/pgm-design-system#v0.5.0`. O release agora versiona todas as pastas de `dist/` listadas em `files` no `package.json` e falha se alguma não for gerada pelo build.
+
 ## 0.5.0
 
 ### Minor Changes
