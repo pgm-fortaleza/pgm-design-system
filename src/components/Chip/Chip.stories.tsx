@@ -11,7 +11,7 @@ const meta: Meta<typeof Chip> = {
     docs: {
       description: {
         component:
-          "Chips do MD3. `assist` dispara uma ação (com ícone); `filter` liga e desliga um filtro (`aria-pressed`, check quando selecionado) ou, com `menu`, abre um `Menu` de opções; `input` representa um valor digitado ou escolhido, com botão de remover (Backspace e Delete também removem); `suggestion` oferece um texto pronto. `elevated` troca a borda por sombra. Variáveis: `--pgm-chip-container-color`, `--pgm-chip-label-color`, `--pgm-chip-outline-color`, `--pgm-chip-selected-container-color`, `--pgm-chip-selected-label-color`, `--pgm-chip-shape` e `--pgm-chip-icon-size`.",
+          "Chips do MD3. `assist` dispara uma ação (com ícone); `filter` liga e desliga um filtro (`aria-pressed`, check quando selecionado) ou, com `menu`, abre um `Menu` de opções; `input` representa um valor digitado ou escolhido, com botão de remover (Backspace e Delete também removem); `suggestion` oferece um texto pronto. `elevated` troca a borda por sombra. Variáveis: `--pgm-chip-container-color`, `--pgm-chip-label-color`, `--pgm-chip-outline-color`, `--pgm-chip-selected-container-color`, `--pgm-chip-selected-label-color`, `--pgm-chip-shape` e `--pgm-chip-icon-size`. `color` (1 a 9) usa as cores categóricas, para marcadores e lotes.",
       },
     },
   },
@@ -23,6 +23,7 @@ const meta: Meta<typeof Chip> = {
     elevated: { control: "boolean" },
     menu: { control: "boolean", description: "Seta de menu à direita (filtro que abre opções)" },
     removeLabel: { control: "text", description: "Rótulo do botão de remover (`input`)" },
+    color: { control: "select", options: [undefined, 1, 2, 3, 4, 5, 6, 7, 8, 9], description: "Cor categórica (1 a 9): ponto da cor e, selecionado ou `input`, fundo do container" },
     disabled: { control: "boolean" },
     onClick: { control: false },
     onSelectedChange: { control: false },
@@ -115,4 +116,33 @@ export const Sugestao: Story = {
       <Chip variant="suggestion">Arquive-se</Chip>
     </div>
   ),
+};
+
+export const CorCategorica: Story = {
+  name: "Cor categórica",
+  parameters: { controls: { disable: true } },
+  render: function Render() {
+    const [selected, setSelected] = useState<number[]>([1, 3]);
+    const marcadores = ["Urgente", "Aguardando parte", "Revisar cálculo", "Audiência marcada", "Sigiloso", "Prioridade legal", "Reunião", "Arquivo", "Outros"];
+    return (
+      <div style={{ display: "grid", gap: 16 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          {marcadores.map((nome, index) => {
+            const color = (index + 1) as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+            const on = selected.includes(color);
+            return (
+              <Chip key={nome} variant="filter" color={color} selected={on} onSelectedChange={(next) => setSelected((list) => (next ? [...list, color] : list.filter((n) => n !== color)))}>
+                {nome}
+              </Chip>
+            );
+          })}
+        </div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          <Chip variant="input" color={2} onRemove={() => {}}>Lote 2025.014</Chip>
+          <Chip variant="input" color={5} onRemove={() => {}}>Lote 2025.015</Chip>
+          <Chip variant="assist" color={8}>Arquivo</Chip>
+        </div>
+      </div>
+    );
+  },
 };

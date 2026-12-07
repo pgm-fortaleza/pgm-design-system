@@ -78,6 +78,10 @@ Todo componente repassa `ref`, `className`, `style` e os demais atributos (`data
 
 `@pgm/design-system/format` reúne a formatação em pt-BR, sem dependências: dinheiro, número, percentual, data e hora, CPF, CNPJ (inclusive o alfanumérico), telefone e CEP, com máscaras para digitação e validação dos dígitos verificadores. Veja Utilitários › Formatação.
 
+`chartColors()`, `chartTheme()` e `categoricalColor()` (em `@pgm/design-system/ui`) dão as cores dos gráficos e das cores categóricas como `var(--…)`, ou já resolvidas com `{ resolve: true }` para bibliotecas que desenham em canvas. `categoricalFromLegacy("var(--primary5)")` traduz a cor gravada no banco pelos Ágilis para o número da cor categórica. Veja Utilitários › Cores de gráfico.
+
+`@pgm/design-system/vendor/fullcalendar.css` aplica os tokens ao FullCalendar 6: importe depois do FullCalendar e use `classNames: ["pgm-fc-categorical-3"]` no evento para a cor categórica. Veja Utilitários › FullCalendar.
+
 ## Personalizar
 
 Os estilos dos componentes ficam na camada `@layer pgm.components`. Qualquer CSS da aplicação fora de camadas vence sem `!important`. Para mudar só uma parte, use as variáveis públicas do componente, como `--pgm-button-container-color` ou `--pgm-icon-button-shape`, listadas na página de cada componente.

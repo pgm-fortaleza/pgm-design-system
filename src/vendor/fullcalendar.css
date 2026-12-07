@@ -1,0 +1,288 @@
+.fc {
+  --fc-small-font-size: var(--pgm-sys-typescale-label-small-size);
+  --fc-page-bg-color: var(--pgm-sys-color-surface-container-lowest);
+  --fc-neutral-bg-color: var(--pgm-sys-color-surface-container-low);
+  --fc-neutral-text-color: var(--pgm-sys-color-on-surface-variant);
+  --fc-border-color: var(--pgm-sys-color-outline-variant);
+  --fc-button-text-color: var(--pgm-sys-color-on-surface-variant);
+  --fc-button-bg-color: transparent;
+  --fc-button-border-color: var(--pgm-sys-color-outline);
+  --fc-button-hover-bg-color: color-mix(in srgb, var(--pgm-sys-color-on-surface) 8%, transparent);
+  --fc-button-hover-border-color: var(--pgm-sys-color-outline);
+  --fc-button-active-bg-color: var(--pgm-sys-color-secondary-container);
+  --fc-button-active-border-color: var(--pgm-sys-color-outline);
+  --fc-event-bg-color: var(--pgm-sys-color-primary-container);
+  --fc-event-border-color: var(--pgm-sys-color-primary);
+  --fc-event-text-color: var(--pgm-sys-color-on-primary-container);
+  --fc-event-selected-overlay-color: color-mix(in srgb, var(--pgm-sys-color-on-surface) 12%, transparent);
+  --fc-more-link-bg-color: transparent;
+  --fc-more-link-text-color: var(--pgm-sys-color-primary);
+  --fc-non-business-color: color-mix(in srgb, var(--pgm-sys-color-surface-container-high) 60%, transparent);
+  --fc-bg-event-color: var(--pgm-sys-color-tertiary-container);
+  --fc-bg-event-opacity: 0.5;
+  --fc-highlight-color: color-mix(in srgb, var(--pgm-sys-color-primary) 12%, transparent);
+  --fc-today-bg-color: transparent;
+  --fc-now-indicator-color: var(--pgm-sys-color-error);
+  --fc-list-event-hover-bg-color: color-mix(in srgb, var(--pgm-sys-color-on-surface) 8%, transparent);
+  --pgm-fc-event-color: var(--pgm-sys-color-primary);
+
+  color: var(--pgm-sys-color-on-surface);
+  font-family: var(--pgm-sys-typescale-body-medium-font);
+  font-size: var(--pgm-sys-typescale-body-medium-size);
+  line-height: var(--pgm-sys-typescale-body-medium-line-height);
+}
+
+.fc.fc-theme-standard .fc-toolbar.fc-header-toolbar {
+  flex-wrap: wrap;
+  gap: var(--pgm-sys-space-150);
+  margin-bottom: var(--pgm-sys-space-200);
+}
+
+.fc.fc-theme-standard .fc-toolbar-title {
+  color: var(--pgm-sys-color-on-surface);
+  font-family: var(--pgm-sys-typescale-title-large-font);
+  font-size: var(--pgm-sys-typescale-title-large-size);
+  font-weight: var(--pgm-sys-typescale-title-large-weight);
+  line-height: var(--pgm-sys-typescale-title-large-line-height);
+}
+
+.fc.fc-theme-standard .fc-toolbar-title::first-letter,
+.fc.fc-theme-standard .fc-list-day-cushion a::first-letter {
+  text-transform: uppercase;
+}
+
+.fc.fc-theme-standard .fc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 var(--pgm-sys-space-200);
+  border-radius: var(--pgm-sys-shape-corner-full);
+  box-shadow: none;
+  font-family: var(--pgm-sys-typescale-label-large-font);
+  font-size: var(--pgm-sys-typescale-label-large-size);
+  font-weight: var(--pgm-sys-typescale-label-large-weight);
+  line-height: var(--pgm-sys-typescale-label-large-line-height);
+  letter-spacing: var(--pgm-sys-typescale-label-large-tracking);
+  text-transform: none;
+}
+
+.fc.fc-theme-standard .fc-button:focus-visible,
+.fc.fc-theme-standard .fc-button:focus {
+  outline: 3px solid var(--pgm-sys-color-secondary);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.fc.fc-theme-standard .fc-button-primary:not(:disabled).fc-button-active,
+.fc.fc-theme-standard .fc-button-primary:not(:disabled):active {
+  color: var(--pgm-sys-color-on-secondary-container);
+}
+
+.fc.fc-theme-standard .fc-button:disabled {
+  opacity: var(--pgm-sys-state-disabled-opacity);
+}
+
+.fc.fc-theme-standard .fc-prev-button,
+.fc.fc-theme-standard .fc-next-button {
+  width: 40px;
+  padding: 0;
+  border-color: transparent;
+}
+
+.fc.fc-theme-standard .fc-button-group > .fc-button {
+  border-radius: 0;
+}
+
+.fc.fc-theme-standard .fc-button-group > .fc-button:first-child {
+  border-start-start-radius: var(--pgm-sys-shape-corner-full);
+  border-end-start-radius: var(--pgm-sys-shape-corner-full);
+}
+
+.fc.fc-theme-standard .fc-button-group > .fc-button:last-child {
+  border-start-end-radius: var(--pgm-sys-shape-corner-full);
+  border-end-end-radius: var(--pgm-sys-shape-corner-full);
+}
+
+.fc.fc-theme-standard .fc-button-group > .fc-prev-button,
+.fc.fc-theme-standard .fc-button-group > .fc-next-button {
+  border-radius: var(--pgm-sys-shape-corner-full);
+}
+
+.fc.fc-theme-standard .fc-scrollgrid,
+.fc.fc-theme-standard .fc-list {
+  overflow: hidden;
+  border-radius: var(--pgm-sys-shape-corner-medium);
+  background: var(--fc-page-bg-color);
+}
+
+.fc.fc-theme-standard .fc-col-header-cell {
+  padding: var(--pgm-sys-space-100) 0;
+}
+
+.fc.fc-theme-standard .fc-col-header-cell-cushion {
+  color: var(--pgm-sys-color-on-surface-variant);
+  font-family: var(--pgm-sys-typescale-label-medium-font);
+  font-size: var(--pgm-sys-typescale-label-medium-size);
+  font-weight: var(--pgm-sys-typescale-label-medium-weight);
+  text-decoration: none;
+  text-transform: capitalize;
+}
+
+.fc.fc-theme-standard .fc-daygrid-day-number {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  margin: 4px;
+  padding: 0 4px;
+  border-radius: var(--pgm-sys-shape-corner-full);
+  color: var(--pgm-sys-color-on-surface);
+  font-family: var(--pgm-sys-typescale-label-medium-font);
+  font-size: var(--pgm-sys-typescale-label-medium-size);
+  font-weight: var(--pgm-sys-typescale-label-medium-weight);
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.fc.fc-theme-standard .fc-day-other .fc-daygrid-day-top {
+  opacity: 1;
+}
+
+.fc.fc-theme-standard .fc-day-other {
+  background: var(--fc-neutral-bg-color);
+}
+
+.fc.fc-theme-standard .fc-day-other .fc-daygrid-day-number {
+  color: var(--pgm-sys-color-outline);
+}
+
+.fc.fc-theme-standard .fc-day-today .fc-daygrid-day-number {
+  background: var(--pgm-sys-color-primary);
+  color: var(--pgm-sys-color-on-primary);
+}
+
+.fc.fc-theme-standard .fc-day-today .fc-col-header-cell-cushion,
+.fc.fc-theme-standard .fc-col-header-cell.fc-day-today .fc-col-header-cell-cushion {
+  color: var(--pgm-sys-color-primary);
+}
+
+.fc.fc-theme-standard .fc-daygrid-event,
+.fc.fc-theme-standard .fc-timegrid-event {
+  margin-top: 2px;
+  padding: 2px 6px;
+  border: 0;
+  border-inline-start: 3px solid var(--pgm-fc-event-color);
+  border-radius: var(--pgm-sys-shape-corner-extra-small);
+  background: color-mix(in srgb, var(--pgm-fc-event-color) 16%, var(--pgm-sys-color-surface));
+  color: color-mix(in srgb, var(--pgm-fc-event-color) 70%, var(--pgm-sys-color-on-surface));
+  font-family: var(--pgm-sys-typescale-label-small-font);
+  font-size: var(--pgm-sys-typescale-label-small-size);
+  font-weight: var(--pgm-sys-typescale-label-medium-weight);
+  line-height: 16px;
+}
+
+.fc.fc-theme-standard .fc-daygrid-event .fc-event-main,
+.fc.fc-theme-standard .fc-daygrid-event .fc-event-time,
+.fc.fc-theme-standard .fc-daygrid-event .fc-event-title,
+.fc.fc-theme-standard .fc-timegrid-event .fc-event-main {
+  color: inherit;
+}
+
+.fc.fc-theme-standard .fc-daygrid-dot-event .fc-daygrid-event-dot {
+  border-color: var(--pgm-fc-event-color);
+}
+
+.fc.fc-theme-standard .fc-daygrid-dot-event:hover,
+.fc.fc-theme-standard .fc-daygrid-event:hover {
+  background: color-mix(in srgb, var(--pgm-fc-event-color) 24%, var(--pgm-sys-color-surface));
+}
+
+.fc.fc-theme-standard .fc-event:focus-visible {
+  outline: 3px solid var(--pgm-sys-color-secondary);
+  outline-offset: 1px;
+}
+
+.fc.fc-theme-standard .fc-daygrid-more-link {
+  font-family: var(--pgm-sys-typescale-label-small-font);
+  font-size: var(--pgm-sys-typescale-label-small-size);
+  font-weight: var(--pgm-sys-typescale-label-medium-weight);
+}
+
+.fc.fc-theme-standard .fc-popover {
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--pgm-sys-shape-corner-medium);
+  background: var(--pgm-sys-color-surface-container);
+  box-shadow: var(--pgm-sys-elevation-level2);
+}
+
+.fc.fc-theme-standard .fc-popover-header {
+  padding: var(--pgm-sys-space-100) var(--pgm-sys-space-200);
+  background: transparent;
+  color: var(--pgm-sys-color-on-surface);
+  font-family: var(--pgm-sys-typescale-title-small-font);
+  font-size: var(--pgm-sys-typescale-title-small-size);
+  font-weight: var(--pgm-sys-typescale-title-small-weight);
+}
+
+.fc.fc-theme-standard .fc-timegrid-slot-label-cushion,
+.fc.fc-theme-standard .fc-timegrid-axis-cushion {
+  color: var(--pgm-sys-color-on-surface-variant);
+  font-family: var(--pgm-sys-typescale-label-small-font);
+  font-size: var(--pgm-sys-typescale-label-small-size);
+}
+
+.fc.fc-theme-standard .fc-list-day-cushion {
+  background: var(--pgm-sys-color-surface-container-low);
+  color: var(--pgm-sys-color-on-surface-variant);
+  font-family: var(--pgm-sys-typescale-label-large-font);
+  font-size: var(--pgm-sys-typescale-label-large-size);
+  font-weight: var(--pgm-sys-typescale-label-large-weight);
+}
+
+.fc.fc-theme-standard .fc-list-day-cushion a {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.fc.fc-theme-standard .fc-list-event td {
+  padding: var(--pgm-sys-space-150) var(--pgm-sys-space-200);
+}
+
+.fc.fc-theme-standard .fc-list-event-dot {
+  border-color: var(--pgm-fc-event-color);
+}
+
+.fc.fc-theme-standard .fc-list-event-time {
+  color: var(--pgm-sys-color-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+.fc.fc-theme-standard .fc-list-empty {
+  background: var(--fc-page-bg-color);
+  color: var(--pgm-sys-color-on-surface-variant);
+}
+
+.fc .pgm-fc-categorical-1 { --pgm-fc-event-color: var(--pgm-sys-color-categorical-1); }
+.fc .pgm-fc-categorical-2 { --pgm-fc-event-color: var(--pgm-sys-color-categorical-2); }
+.fc .pgm-fc-categorical-3 { --pgm-fc-event-color: var(--pgm-sys-color-categorical-3); }
+.fc .pgm-fc-categorical-4 { --pgm-fc-event-color: var(--pgm-sys-color-categorical-4); }
+.fc .pgm-fc-categorical-5 { --pgm-fc-event-color: var(--pgm-sys-color-categorical-5); }
+.fc .pgm-fc-categorical-6 { --pgm-fc-event-color: var(--pgm-sys-color-categorical-6); }
+.fc .pgm-fc-categorical-7 { --pgm-fc-event-color: var(--pgm-sys-color-categorical-7); }
+.fc .pgm-fc-categorical-8 { --pgm-fc-event-color: var(--pgm-sys-color-categorical-8); }
+.fc .pgm-fc-categorical-9 { --pgm-fc-event-color: var(--pgm-sys-color-categorical-9); }
+
+@media (max-width: 599px) {
+  .fc.fc-theme-standard .fc-toolbar.fc-header-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .fc.fc-theme-standard .fc-toolbar-chunk {
+    display: flex;
+    justify-content: space-between;
+  }
+}

@@ -1,5 +1,34 @@
 # @pgm/design-system
 
+## 0.7.0
+
+### Minor Changes
+
+- Fluxos e conteúdo da v0.7.0.
+
+  - `FileUpload`: área para arrastar ou botão "selecione no computador" (ou só o botão, com `variant="button"`). Confere `accept`, `maxSize` e `maxFiles` e chama `onFilesAdd` com os aceitos; os recusados vão para `onReject` e aparecem na tela, lidos pelo leitor de tela. A lista (`files`) é controlada pela tela, com tamanho, envio com progresso, erro com "enviar de novo", visualizar, remover e um campo extra por arquivo. `ref` e `inputProps` vão para o `<input type="file">`.
+  - `FileItem` (arquivo sozinho) e os utilitários `formatFileSize`, `acceptsFile`, `fileIcon` e `validateFiles`.
+  - `Stepper`: etapas horizontais ou verticais, com concluída, atual (`aria-current="step"`), com erro e opcional; `onStepClick` volta às concluídas. No celular, o horizontal mostra só a etapa atual e "Etapa 2 de 3".
+  - `Timeline`, `TimelineGroup` e `TimelineItem`: linha do tempo com ícone e tom, título, hora (`<time>`), texto de apoio, conteúdo e ações; agrupada por dia com título e densidade.
+  - `ExpandableSection` e `Accordion`: seção que expande com título em heading, `meta` e `actions` fora do botão, variantes `outlined`, `filled` e `plain`, seta no início ou no fim, `keepMounted` e `flush`. O `Accordion` controla várias seções (uma por vez com `multiple={false}`, ou todas com `expanded`).
+  - `Callout`: aviso dentro do conteúdo com tom (`neutral`, `info`, `success`, `warning`, `error`), ícone, título, texto, ações e fechar; com `live` é anunciado.
+
+- Superfícies e listas da v0.7.0.
+
+  - `SideSheet`: folha lateral do MD3. Modal (véu, foco preso, Esc, clique no véu, botão Fechar e deslizar para o lado) ou ao lado do conteúdo (`modal={false}`, como `aside`). Voltar (`onBack`), título, ações no cabeçalho e no rodapé, lado (`end`/`start`) e largura.
+  - `TaskProgress`: cartão de progresso de tarefa em lote, no canto da tela ou no fluxo, com título lido quando muda, resumo "8 de 12 concluídos · 1 com erro", barra, itens com estado e "tentar de novo", cancelar e fechar ao terminar. Aceita só contagens.
+  - `ReorderableList`: lista para reordenar arrastando a alça ou pelo teclado (espaço pega, setas movem, espaço solta, Esc cancela), com cada passo anunciado e a nova ordem em `onReorder`. Sem dependência.
+  - `Carousel` e `CarouselItem`: carrossel com rolagem nativa e encaixe por item, anterior e próximo, indicador por pontos, setas do teclado, slides nomeados "1 de 4" e os fora de vista inertes; `itemWidth` menor que 100% mostra o próximo espiando.
+  - `Dialog`, `BottomSheet`, `NavigationDrawer` modal e `SideSheet` abrem e fecham pelo atributo `open` quando o navegador não tem `showModal` (o jsdom do Jest 27 dos Ágilis), em vez de quebrar.
+
+- Impressão, cores de gráfico e calendário da v0.7.0.
+
+  - `PrintPage`: página A4 para extratos e simulações. Na tela mostra a folha; na impressão define `@page` (orientação e margem), repete cabeçalho e rodapé em cada folha, imprime só ela (`isolate`) e força o modo claro do tema em volta. `PrintSection` evita quebrar um bloco e `PrintPageBreak` força nova folha; `screenOnlyClassName` e `printOnlyClassName` escondem o que não vai para o papel. O total de uma `Table` dentro dela sai só no fim, sem repetir em cada folha.
+  - `chartColors()`, `chartColor()` e `chartTheme()`: cores de série na ordem que mais separa as vizinhas, como `var(--…)` ou resolvidas (`resolve`) para gráficos em canvas, e as cores de texto, eixo, grade e tooltip.
+  - `categoricalColor()`, `isCategoricalColor()` e `categoricalFromLegacy()`: os papéis de cada cor categórica e a tradução do `var(--primary5)` gravado no banco pelos Ágilis para o número da cor.
+  - `Chip` com `color` (1 a 9): ponto da cor categórica e, selecionado ou `input`, fundo do container. Na variante `input`, `style` passa a ir para o contêiner, junto com `className`.
+  - `@pgm/design-system/vendor/fullcalendar.css`: tema do FullCalendar 6 com os tokens (mês, semana e lista, claro e escuro), com cor do evento pelas classes `pgm-fc-categorical-1` a `pgm-fc-categorical-9`.
+
 ## 0.6.0
 
 ### Minor Changes

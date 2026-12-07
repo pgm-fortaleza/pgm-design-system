@@ -62,6 +62,9 @@ const CASES: Case[] = [
   ["ReorderableList", "root", (ref) => <ui.ReorderableList ref={ref} items={["a"]} getKey={(i: string) => i} getLabel={(i: string) => i} renderItem={(i: string) => i} onReorder={noop} {...PROPS} />],
   ["SideSheet", "root", (ref) => <ui.SideSheet ref={ref} open onClose={noop} title="Filtros" {...PROPS} />],
   ["TaskProgress", "root", (ref) => <ui.TaskProgress ref={ref} title="Tramitando" total={2} completed={1} {...PROPS} />],
+  ["PrintPage", "root", (ref) => <ui.PrintPage ref={ref} {...PROPS}>Extrato</ui.PrintPage>],
+  ["PrintPageBreak", "root", (ref) => <ui.PrintPageBreak ref={ref} {...PROPS} />],
+  ["PrintSection", "root", (ref) => <ui.PrintSection ref={ref} {...PROPS}>A</ui.PrintSection>],
   ["Dialog", "root", (ref) => <ui.Dialog ref={ref} open onClose={noop} title="Excluir" {...PROPS}>Conteúdo</ui.Dialog>],
   ["EmptyState", "root", (ref) => <ui.EmptyState ref={ref} title="Nada por aqui" {...PROPS} />],
   ["Icon", "root", (ref) => <ui.Icon ref={ref} name="search" {...PROPS} />],
@@ -97,7 +100,7 @@ describe("repasse de ref, className, style e atributos", () => {
       .filter(([name, value]) => /^[A-Z]/.test(name) && (typeof value === "function" || typeof value === "object"))
       .map(([name]) => name);
     const covered = new Set(CASES.map(([name]) => name));
-    const ignored = new Set(["MenuDivider", "MenuGroup", "NavigationDrawerDivider", "SnackbarProvider", "Tooltip"]);
+    const ignored = new Set(["CATEGORICAL_COLORS", "CHART_COLOR_FAMILIES", "LEGACY_CATEGORICAL_VARIABLES", "MenuDivider", "MenuGroup", "NavigationDrawerDivider", "SnackbarProvider", "Tooltip"]);
     expect(exported.filter((name) => !covered.has(name) && !ignored.has(name))).toEqual([]);
   });
 
