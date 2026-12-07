@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useId, useMemo, useRef, type DialogHTMLAttributes, type ReactNode } from "react";
 import { mergeRefs } from "../internal/mergeRefs";
+import { closeModal, openModal } from "../internal/useModalDialog";
 import { IconButton } from "../IconButton";
 import style from "./Dialog.module.css";
 
@@ -73,8 +74,8 @@ export const Dialog = forwardRef<HTMLDialogElement, DialogProps>(function Dialog
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return undefined;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
+    if (open) openModal(dialog);
+    else closeModal(dialog);
     if (!open) return undefined;
 
     const { overflow } = document.body.style;

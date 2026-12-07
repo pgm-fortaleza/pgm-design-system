@@ -4,7 +4,23 @@ export const CLOSING_ATTRIBUTE = "data-closing";
 
 function finishClose(dialog: HTMLDialogElement) {
   dialog.removeAttribute(CLOSING_ATTRIBUTE);
-  if (dialog.open) dialog.close();
+  closeModal(dialog);
+}
+
+export function isModalOpen(dialog: HTMLDialogElement) {
+  return typeof dialog.open === "boolean" ? dialog.open : dialog.hasAttribute("open");
+}
+
+export function closeModal(dialog: HTMLDialogElement) {
+  if (!isModalOpen(dialog)) return;
+  if (typeof dialog.close === "function") dialog.close();
+  else dialog.removeAttribute("open");
+}
+
+export function openModal(dialog: HTMLDialogElement) {
+  if (isModalOpen(dialog)) return;
+  if (typeof dialog.showModal === "function") dialog.showModal();
+  else dialog.setAttribute("open", "");
 }
 
 export function useModalDialog(open: boolean, onClose: () => void, dismissible = true) {
@@ -17,7 +33,7 @@ export function useModalDialog(open: boolean, onClose: () => void, dismissible =
 
     if (open) {
       dialog.removeAttribute(CLOSING_ATTRIBUTE);
-      if (!dialog.open) dialog.showModal();
+      openModal(dialog);
       const { overflow } = document.body.style;
       document.body.style.overflow = "hidden";
       return () => {
@@ -25,7 +41,7 @@ export function useModalDialog(open: boolean, onClose: () => void, dismissible =
       };
     }
 
-    if (!dialog.open) return undefined;
+    if (!isModalOpen(dialog)) return undefined;
     dialog.setAttribute(CLOSING_ATTRIBUTE, "");
     const animation = window.getComputedStyle(dialog).animationName;
     if (!animation || animation === "none") {
