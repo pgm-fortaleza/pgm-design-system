@@ -141,7 +141,7 @@ describe("DatePicker", () => {
   });
 });
 
-function Range(props: { maxDays?: number; spy?(value: DateRange): void; disabledWeekdays?: number[] }) {
+function Range(props: { maxDays?: number; spy?(value: DateRange): void; disabledWeekdays?: number[]; withTime?: boolean }) {
   const [value, setValue] = useState<DateRange>({ start: null, end: null });
   return (
     <DateRangePicker
@@ -149,6 +149,7 @@ function Range(props: { maxDays?: number; spy?(value: DateRange): void; disabled
       min="2026-12-01"
       maxDays={props.maxDays}
       disabledWeekdays={props.disabledWeekdays}
+      withTime={props.withTime}
       value={value}
       onChange={(next) => {
         setValue(next);
@@ -190,5 +191,42 @@ describe("DateRangePicker", () => {
     await user.click(screen.getByRole("gridcell", { name: /, 4 de dezembro/ }));
     expect(spy).toHaveBeenLastCalledWith({ start: "2026-12-02", end: "2026-12-04" });
     expect(screen.getByRole("textbox", { name: "Período" })).toHaveValue("02/12/2026 – 04/12/2026");
+  });
+
+  it("types a range with time", async () => {
+    const user = userEvent.setup();
+    const spy = vi.fn();
+    render(<Range spy={spy} withTime />);
+    const input = screen.getByRole("textbox", { name: "Período" });
+    await user.type(input, "011220260800051220261830");
+    expect(input).toHaveValue("01/12/2026 08:00 – 05/12/2026 18:30");
+    expect(spy).toHaveBeenLastCalledWith({ start: "2026-12-01T08:00", end: "2026-12-05T18:30" });
+  });
+
+  it("rejects an end time before the start time on the same day", async () => {
+    const user = userEvent.setup();
+    const spy = vi.fn();
+    render(<Range spy={spy} withTime />);
+    const input = screen.getByRole("textbox", { name: "Período" });
+    await user.type(input, "021220261400021220260900");
+    expect(input).toHaveAccessibleDescription("Período inválido");
+    expect(spy).not.toHaveBeenCalledWith(expect.objectContaining({ end: "2026-12-02T09:00" }));
+  });
+
+  it("picks days and times in the panel and confirms with OK", async () => {
+    const user = userEvent.setup();
+    const spy = vi.fn();
+    render(<Range spy={spy} withTime />);
+    await user.click(screen.getByRole("button", { name: "Abrir calendário" }));
+    await user.click(screen.getByRole("gridcell", { name: /, 2 de dezembro/ }));
+    await user.click(screen.getByRole("gridcell", { name: /, 4 de dezembro/ }));
+    expect(spy).not.toHaveBeenCalled();
+    const start = screen.getByRole("group", { name: "Horário de início" });
+    const hours = within(start).getByRole("textbox", { name: "Hora" });
+    await user.clear(hours);
+    await user.type(hours, "09");
+    await user.click(screen.getByRole("button", { name: "OK" }));
+    expect(spy).toHaveBeenLastCalledWith({ start: "2026-12-02T09:00", end: "2026-12-04T23:59" });
+    expect(screen.getByRole("textbox", { name: "Período" })).toHaveValue("02/12/2026 09:00 – 04/12/2026 23:59");
   });
 });

@@ -88,10 +88,11 @@ export function maskDate(text: string, withTime = false) {
   return out;
 }
 
-export function maskRange(text: string) {
-  const raw = digits(text).slice(0, 16);
-  const start = maskDate(raw.slice(0, 8));
-  return raw.length > 8 ? `${start} – ${maskDate(raw.slice(8))}` : start;
+export function maskRange(text: string, withTime = false) {
+  const size = withTime ? 12 : 8;
+  const raw = digits(text).slice(0, size * 2);
+  const start = maskDate(raw.slice(0, size), withTime);
+  return raw.length > size ? `${start} – ${maskDate(raw.slice(size), withTime)}` : start;
 }
 
 export function displayToIso(text: string, withTime = false): string | null {

@@ -228,6 +228,17 @@
     border-top: 1px solid var(--pgm-sys-color-outline-variant);
   }
 
+  .timeRange {
+    display: flex;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--pgm-sys-color-outline-variant);
+  }
+
+  .timeRange > .time {
+    flex: 1 1 140px;
+    border-top: 0;
+  }
+
   .timeLabel {
     color: var(--pgm-sys-color-on-surface-variant);
     font-family: var(--pgm-sys-typescale-label-medium-font);

@@ -1,0 +1,52 @@
+@layer pgm.components {
+  .range {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pgm-sys-space-50);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    border: 0;
+    white-space: nowrap;
+  }
+
+  .fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--pgm-sys-space-200);
+  }
+
+  .field {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+
+  .helper {
+    padding: 0 var(--pgm-sys-space-200);
+    color: var(--pgm-sys-color-on-surface-variant);
+    font-family: var(--pgm-sys-typescale-body-small-font);
+    font-size: var(--pgm-sys-typescale-body-small-size);
+    font-weight: var(--pgm-sys-typescale-body-small-weight);
+    line-height: var(--pgm-sys-typescale-body-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-body-small-tracking);
+  }
+
+  .invalid .helper {
+    color: var(--pgm-sys-color-error);
+  }
+
+  .range:disabled .helper {
+    color: color-mix(in srgb, var(--pgm-sys-color-on-surface) calc(var(--pgm-sys-state-disabled-opacity) * 100%), transparent);
+  }
+}

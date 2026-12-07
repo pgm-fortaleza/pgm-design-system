@@ -30,6 +30,7 @@ import {
 } from "./dates";
 import { Surface, isCoarsePointer } from "./Surface";
 import { TimeInput, type TimeValue } from "./TimeInput";
+import style from "./DatePicker.module.css";
 
 interface CommonProps
   extends DateRules,
@@ -71,6 +72,12 @@ export interface DateRangePickerProps extends CommonProps {
   onChange(value: DateRange): void;
   minDays?: number;
   maxDays?: number;
+  withTime?: boolean;
+  minuteStep?: number;
+  defaultStartTime?: string;
+  defaultEndTime?: string;
+  startTimeLabel?: string;
+  endTimeLabel?: string;
 }
 
 type Problem = "invalid" | "unavailable" | null;
@@ -334,6 +341,12 @@ export const DateRangePicker = forwardRef<HTMLInputElement, DateRangePickerProps
     onChange,
     minDays,
     maxDays,
+    withTime = false,
+    minuteStep = 1,
+    defaultStartTime = "00:00",
+    defaultEndTime = "23:59",
+    startTimeLabel = "Horário de início",
+    endTimeLabel = "Horário do fim",
     required,
     disabled,
     readOnly,
@@ -359,7 +372,9 @@ export const DateRangePicker = forwardRef<HTMLInputElement, DateRangePickerProps
   const id = useStableId(idProp);
   const input = useRef<HTMLInputElement>(null);
   const container = useRef<HTMLDivElement | null>(null);
+  const startHours = useRef<HTMLInputElement>(null);
   const last = useRef(value);
+  const size = withTime ? 12 : 8;
   const display = (range: DateRange) =>
     range.start ? `${isoToDisplay(range.start)}${range.end ? ` – ${isoToDisplay(range.end)}` : ""}` : "";
   const [text, setText] = useState(() => display(value));
@@ -367,6 +382,9 @@ export const DateRangePicker = forwardRef<HTMLInputElement, DateRangePickerProps
   const [open, setOpen] = useState(false);
   const [modal, setModal] = useState(false);
   const [draft, setDraft] = useState<DateRange>({ start: null, end: null });
+  const [startTime, setStartTime] = useState<TimeValue>({ hours: 0, minutes: 0 });
+  const [endTime, setEndTime] = useState<TimeValue>({ hours: 23, minutes: 59 });
+  const [timeError, setTimeError] = useState<string | undefined>();
 
   useEffect(() => {
     if (value.start === last.current.start && value.end === last.current.end) return;
@@ -388,24 +406,27 @@ export const DateRangePicker = forwardRef<HTMLInputElement, DateRangePickerProps
     return true;
   };
 
+  const timesOk = (start: string, end: string) =>
+    !withTime || (timeAllowed(start, { min: props.min, max: props.max }) && timeAllowed(end, { min: props.min, max: props.max }));
+
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const masked = maskRange(event.target.value);
+    const masked = maskRange(event.target.value, withTime);
     setText(masked);
     const raw = digits(masked);
-    const start = raw.length >= 8 ? displayToIso(raw.slice(0, 8)) : null;
-    const end = raw.length === 16 ? displayToIso(raw.slice(8, 16)) : null;
+    const start = raw.length >= size ? displayToIso(raw.slice(0, size), withTime) : null;
+    const end = raw.length === size * 2 ? displayToIso(raw.slice(size, size * 2), withTime) : null;
 
-    if (raw.length < 8) {
+    if (raw.length < size) {
       setProblem(null);
       emit({ start: null, end: null });
       return;
     }
-    if (!start || (raw.length === 16 && !end)) {
+    if (!start || (raw.length === size * 2 && !end)) {
       setProblem("invalid");
       emit({ start: null, end: null });
       return;
     }
-    if (isDisabled(start, rules) || (end && isDisabled(end, rules))) {
+    if (isDisabled(start.slice(0, 10), rules) || (end && isDisabled(end.slice(0, 10), rules))) {
       setProblem("unavailable");
       emit({ start: null, end: null });
       return;
@@ -415,7 +436,7 @@ export const DateRangePicker = forwardRef<HTMLInputElement, DateRangePickerProps
       emit({ start: null, end: null });
       return;
     }
-    if (end && !rangeOk(start, end)) {
+    if (end && (!rangeOk(start, end) || !timesOk(start, end))) {
       setProblem("unavailable");
       emit({ start: null, end: null });
       return;
@@ -426,13 +447,16 @@ export const DateRangePicker = forwardRef<HTMLInputElement, DateRangePickerProps
 
   const handleBlur = (event: FocusEvent<HTMLInputElement>) => {
     const count = digits(text).length;
-    if ((count > 0 && count < 8) || (count > 8 && count < 16)) setProblem("invalid");
+    if ((count > 0 && count < size) || (count > size && count < size * 2)) setProblem("invalid");
     onBlur?.(event);
   };
 
   const openPicker = () => {
     if (disabled || readOnly) return;
-    setDraft(value);
+    setDraft({ start: value.start?.slice(0, 10) ?? null, end: value.end?.slice(0, 10) ?? null });
+    setStartTime(timeOf(value.start) ?? parseTime(defaultStartTime) ?? { hours: 0, minutes: 0 });
+    setEndTime(timeOf(value.end) ?? parseTime(defaultEndTime) ?? { hours: 23, minutes: 59 });
+    setTimeError(undefined);
     setModal(isCoarsePointer());
     setOpen(true);
   };
@@ -457,17 +481,42 @@ export const DateRangePicker = forwardRef<HTMLInputElement, DateRangePickerProps
       }
     : rules;
 
-  const selectDay = (iso: string) => {
-    if (!draft.start || draft.end || iso < draft.start) {
-      setDraft({ start: iso, end: null });
-      return;
-    }
-    const next = { start: draft.start, end: iso };
+  const accept = (next: DateRange) => {
     setDraft(next);
     emit(next);
     setText(display(next));
     setProblem(null);
     close(true);
+  };
+
+  const selectDay = (iso: string) => {
+    setTimeError(undefined);
+    if (!draft.start || draft.end || iso < draft.start) {
+      setDraft({ start: iso, end: null });
+      return;
+    }
+    const next = { start: draft.start, end: iso };
+    if (!withTime) {
+      accept(next);
+      return;
+    }
+    setDraft(next);
+    requestAnimationFrame(() => startHours.current?.focus());
+  };
+
+  const confirm = () => {
+    if (!draft.start || !draft.end) return;
+    const start = joinTime(draft.start, startTime.hours, startTime.minutes);
+    const end = joinTime(draft.end, endTime.hours, endTime.minutes);
+    if (end < start) {
+      setTimeError(invalidText);
+      return;
+    }
+    if (!timesOk(start, end)) {
+      setTimeError(unavailableText);
+      return;
+    }
+    accept({ start, end });
   };
 
   return (
@@ -479,7 +528,7 @@ export const DateRangePicker = forwardRef<HTMLInputElement, DateRangePickerProps
         disabled={disabled}
         error={shownError(error, problem, invalidText, unavailableText)}
         supportingText={supportingText}
-        placeholder={placeholder ?? "dd/mm/aaaa – dd/mm/aaaa"}
+        placeholder={placeholder ?? (withTime ? "dd/mm/aaaa hh:mm – dd/mm/aaaa hh:mm" : "dd/mm/aaaa – dd/mm/aaaa")}
         density={density}
         className={className}
         style={inline}
@@ -528,7 +577,25 @@ export const DateRangePicker = forwardRef<HTMLInputElement, DateRangePickerProps
           <input type="hidden" name={`${name}[end]`} value={value.end ?? ""} />
         </>
       )}
-      <Surface open={open} modal={modal} anchor={container} title="Escolher período" onClose={close}>
+      <Surface
+        open={open}
+        modal={modal}
+        anchor={container}
+        title={withTime ? "Escolher período e horários" : "Escolher período"}
+        onClose={close}
+        actions={
+          withTime ? (
+            <>
+              <Button variant="text" onClick={() => close(true)}>
+                Cancelar
+              </Button>
+              <Button variant="text" disabled={!draft.start || !draft.end} onClick={confirm}>
+                OK
+              </Button>
+            </>
+          ) : undefined
+        }
+      >
         <Calendar
           rules={calendarRules}
           label={choosingEnd ? "Escolha o fim do período" : "Escolha o início do período"}
@@ -538,6 +605,30 @@ export const DateRangePicker = forwardRef<HTMLInputElement, DateRangePickerProps
           autoFocus
           onSelect={selectDay}
         />
+        {withTime && (
+          <div className={style.timeRange}>
+            <TimeInput
+              ref={startHours}
+              label={startTimeLabel}
+              value={startTime}
+              minuteStep={minuteStep}
+              onChange={(next) => {
+                setStartTime(next);
+                setTimeError(undefined);
+              }}
+            />
+            <TimeInput
+              label={endTimeLabel}
+              value={endTime}
+              minuteStep={minuteStep}
+              error={timeError}
+              onChange={(next) => {
+                setEndTime(next);
+                setTimeError(undefined);
+              }}
+            />
+          </div>
+        )}
       </Surface>
     </>
   );

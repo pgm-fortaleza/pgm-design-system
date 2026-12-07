@@ -50,6 +50,7 @@ const CASES: Case[] = [
   ["Pill", "root", (ref) => <ui.Pill ref={ref} selected={false} onChange={noop} {...PROPS}>Urgente</ui.Pill>],
   ["Radio", "control", (ref) => <ui.Radio ref={ref} label="Sim" value="s" {...PROPS} />],
   ["RadioGroup", "group", (ref) => <ui.RadioGroup ref={ref} label="Tipo" name="tipo" options={[{ value: "a", label: "A" }]} {...PROPS} />],
+  ["RangeField", "group", (ref) => <ui.RangeField ref={ref} label="Valores" value={{ from: null, to: null }} onChange={noop} {...PROPS} />],
   ["SegmentedButton", "root", (ref) => <ui.SegmentedButton ref={ref} label="Escopo" value="a" onChange={noop} options={[{ value: "a", label: "A" }, { value: "b", label: "B" }]} {...PROPS} />],
   ["Select", "control", (ref) => <ui.Select ref={ref} label="Assunto" value={null} onChange={noop} options={["A", "B"]} {...PROPS} />],
   ["Skeleton", "root", (ref) => <ui.Skeleton ref={ref} {...PROPS} />],

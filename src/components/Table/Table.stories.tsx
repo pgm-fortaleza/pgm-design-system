@@ -141,11 +141,21 @@ export const ComPaginacao: Story = {
   name: "Com paginação",
   render: function Render({ rowCount: _rowCount, compact: _compact, ...args }) {
     const [page, setPage] = useState(1);
-    const perPage = 5;
+    const [perPage, setPerPage] = useState(5);
     return (
       <div>
         <Table {...args} rows={CONTACTS.slice((page - 1) * perPage, page * perPage)} />
-        <Pagination page={page} perPage={perPage} total={CONTACTS.length} onChange={setPage} />
+        <Pagination
+          page={page}
+          perPage={perPage}
+          total={CONTACTS.length}
+          onChange={setPage}
+          perPageOptions={[5, 10, 20]}
+          onPerPageChange={(next, nextPage) => {
+            setPerPage(next);
+            setPage(nextPage);
+          }}
+        />
       </div>
     );
   },

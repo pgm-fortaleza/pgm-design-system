@@ -20,6 +20,11 @@ const meta: Meta<typeof Button> = {
   },
   argTypes: {
     variant: { control: "inline-radio", options: ["filled", "tonal", "outlined", "text", "elevated"] },
+    tone: {
+      control: "inline-radio",
+      options: ["default", "error"],
+      description: "Cor da ação. `error` é para ações destrutivas, como excluir ou cancelar uma inscrição.",
+    },
     size: { control: "inline-radio", options: ["extra-small", "small", "medium", "large", "extra-large"] },
     density: { control: "inline-radio", options: [0, -1, -2] },
     selected: { control: "select", options: [undefined, false, true] },
@@ -36,6 +41,7 @@ const meta: Meta<typeof Button> = {
   args: {
     children: "Consultar débitos",
     variant: "filled",
+    tone: "default",
     size: "small",
     shape: "round",
     disabled: false,
@@ -58,6 +64,32 @@ export const Variantes: Story = {
       <Button {...args} variant="outlined">Outlined</Button>
       <Button {...args} variant="text">Text</Button>
       <Button {...args} variant="elevated">Elevated</Button>
+    </div>
+  ),
+};
+
+export const Destrutivo: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "`tone=\"error\"` nas cinco variantes. Na confirmação de exclusão, o botão principal fica `filled` e o cancelar fica `text`.",
+      },
+    },
+  },
+  render: (args) => (
+    <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+      <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+        <Button {...args} tone="error" variant="filled" icon={symbol("delete")}>Excluir</Button>
+        <Button {...args} tone="error" variant="tonal">Tonal</Button>
+        <Button {...args} tone="error" variant="outlined">Outlined</Button>
+        <Button {...args} tone="error" variant="text">Text</Button>
+        <Button {...args} tone="error" variant="elevated">Elevated</Button>
+      </div>
+      <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", maxWidth: 400 }}>
+        <Button {...args} variant="text">Cancelar</Button>
+        <Button {...args} tone="error" variant="filled">Excluir</Button>
+      </div>
     </div>
   ),
 };

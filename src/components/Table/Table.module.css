@@ -123,9 +123,23 @@
   .pagination {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     justify-content: flex-end;
     gap: var(--pgm-sys-space-50);
     padding: var(--pgm-sys-space-100) 0;
+  }
+
+  .perPage {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pgm-sys-space-50);
+    margin-right: var(--pgm-sys-space-200);
+  }
+
+  .paginationControls {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pgm-sys-space-50);
   }
 
   .paginationRange {

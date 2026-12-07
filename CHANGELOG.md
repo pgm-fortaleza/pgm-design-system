@@ -1,5 +1,39 @@
 # @pgm/design-system
 
+## 0.5.0
+
+### Minor Changes
+
+- Fundação da v0.5.0 para os dois Ágilis.
+
+  - `typesVersions` no pacote: `@pgm/design-system/ui`, `/format` e `/tokens` funcionam com TypeScript 4 e `moduleResolution: "node"` (Create React App).
+  - Novo subcaminho `@pgm/design-system/format`: dinheiro, número, percentual, compacto, data e hora, CPF, CNPJ (inclusive o alfanumérico), telefone e CEP, com máscaras de digitação, leitura e validação dos dígitos verificadores.
+  - Novo componente `Icon` (Material Symbols Rounded): tamanho em pixels ou pelo papel tipográfico, preenchimento, peso e grau; decorativo por padrão, com `label` vira imagem; herda o tamanho dentro dos componentes.
+  - Cores categóricas `categorical-1` a `categorical-9` (cor, container e texto sobre elas), iguais em todos os temas, com contraste conferido; nova família `chart-teal`.
+  - Todos os componentes repassam `ref`, `className`, `style` e atributos (`data-cy`, `aria-*`). Passaram a repassar: Badge, BottomSheet, Breadcrumb, DatePicker, DateRangePicker, Dialog, Menu, MenuLinkItem, NavigationDrawer, NavigationDrawerItem, NavigationDrawerSection, NavigationRail, Pagination, SegmentedButton, Select, Skeleton, Snackbar, StatusTag, Table e Tabs. Nos campos, `style` agora vai para o contêiner, junto com `className`.
+  - `ref` do `TextField` aceita `HTMLInputElement` ou `HTMLTextAreaElement`.
+  - `onClick` e `onMouseDown` passados ao `BottomSheet` e à `NavigationDrawer` modal não são mais descartados.
+  - Storybook: controles completos em todos os componentes, página Utilitários › Formatação e cores categóricas em Fundações › Cores.
+
+- Componentes de estrutura da v0.5.0.
+
+  - `AppShell` e `AppShellMenuButton`: esqueleto dos Ágilis e do Portal Admin, com barra superior, gaveta de navegação de 280px (fixa nas telas largas e modal abaixo de `compactBreakpoint`), conteúdo com canto de 28px, link "Pular para o conteúdo" e o hook `useAppShell()`.
+  - `FAB`: botão de ação flutuante em três tamanhos e sete cores, estendido ou só com ícone (com tooltip), fixo no canto com `position="fixed"`.
+  - `Card`, `CardHeader` e `CardActions`: cartão `outlined`, `filled` ou `elevated`, clicável com `onClick` ou `href` e selecionável.
+  - `List` e `ListItem`: lista com ícone em círculo, avatar ou checkbox à esquerda, texto de apoio, meta, ações à direita, não lido e selecionado, com a área principal como botão ou link.
+  - `DescriptionList`: pares rótulo-valor em grade que reduz as colunas sozinha, empilhados ou lado a lado, com valor vazio padrão.
+  - `FormGrid`, `FormGridItem` e `FormSection`: grade de 12 colunas que responde à largura do próprio formulário e seções com título, descrição e ações.
+  - Ícone em `<span class="material-symbols-rounded">` não força mais o tamanho de outros filhos dos encaixes de `Button`, `IconButton`, `Avatar` e `Dialog` (um `Avatar` dentro de um `IconButton` ficava com as iniciais grandes demais).
+
+- Ajustes nos componentes da v0.5.0.
+
+  - `Button` com `tone="error"` para ações destrutivas, nas cinco variantes.
+  - `Dialog` com `size="fullscreen"`: ocupa a tela toda, com o X no início da barra, ações de cabeçalho no fim e o conteúdo rolando entre a barra e as ações (um `iframe` com `height: 100%` preenche a área).
+  - `Pagination` com primeira e última página (`showFirstLast`, ligado por padrão) e seletor de itens por página (`perPageOptions` e `onPerPageChange`, que recebe a nova quantidade e a página que mantém visível o primeiro item da faixa).
+  - `DateRangePicker` com `withTime`: início e fim com data e hora (`dd/mm/aaaa hh:mm – dd/mm/aaaa hh:mm`), escolhidos no calendário com os dois horários antes do OK; `defaultStartTime` (00:00) e `defaultEndTime` (23:59) quando não há hora.
+  - `Select` com `creatable` e `onCreateOption` ("Criar …" quando o texto digitado não existe, aceitando Promise) e com `optionActions` (menu ⋮ em cada opção; seta para a direita abre pelo teclado, seta para a esquerda ou Esc volta à lista).
+  - `RangeField`: par "de / até" para intervalos de valores em `currency`, `number` ou `integer`, com erro quando o início passa do fim ou sai de `min`/`max`.
+
 ## 0.4.1
 
 ### Patch Changes

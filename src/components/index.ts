@@ -22,6 +22,7 @@ export * from "./NavigationRail";
 export * from "./Pill";
 export * from "./Progress";
 export * from "./RadioGroup";
+export * from "./RangeField";
 export * from "./SegmentedButton";
 export * from "./Select";
 export * from "./Skeleton";

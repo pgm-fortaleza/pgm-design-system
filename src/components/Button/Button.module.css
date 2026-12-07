@@ -136,6 +136,43 @@
     --_outline-width: 0px;
   }
 
+  .error.filled,
+  .error.filled.selected,
+  .error.elevated.selected {
+    --_container: var(--pgm-sys-color-error);
+    --_content: var(--pgm-sys-color-on-error);
+  }
+
+  .error.tonal,
+  .error.filled.unselected {
+    --_container: var(--pgm-sys-color-error-container);
+    --_content: var(--pgm-sys-color-on-error-container);
+  }
+
+  .error.tonal.selected {
+    --_container: var(--pgm-sys-color-error);
+    --_content: var(--pgm-sys-color-on-error);
+  }
+
+  .error.outlined {
+    --_content: var(--pgm-sys-color-error);
+    --_outline: var(--pgm-sys-color-error);
+  }
+
+  .error.outlined.selected {
+    --_container: var(--pgm-sys-color-error);
+    --_content: var(--pgm-sys-color-on-error);
+  }
+
+  .error.text,
+  .error.elevated {
+    --_content: var(--pgm-sys-color-error);
+  }
+
+  .error:focus-visible {
+    outline-color: var(--pgm-sys-color-error);
+  }
+
   .extraSmall {
     --_vpad: 6px;
     --_hpad: 12px;

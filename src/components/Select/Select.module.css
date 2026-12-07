@@ -147,6 +147,50 @@
     letter-spacing: var(--pgm-sys-typescale-body-small-tracking);
   }
 
+  .optionActions {
+    --_state-layer: 0;
+
+    position: relative;
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin-inline-end: calc(-1 * var(--pgm-sys-space-50));
+    border-radius: var(--pgm-sys-shape-corner-full);
+    color: var(--pgm-sys-color-on-surface-variant);
+    font-size: 20px;
+    isolation: isolate;
+  }
+
+  .optionActions::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: currentColor;
+    opacity: var(--_state-layer);
+  }
+
+  .optionActions:hover {
+    --_state-layer: var(--pgm-sys-state-hover-opacity);
+  }
+
+  .optionActionsOpen {
+    --_state-layer: var(--pgm-sys-state-pressed-opacity);
+    color: var(--pgm-sys-color-on-surface);
+  }
+
+  .create {
+    color: var(--pgm-sys-color-primary);
+  }
+
+  .createIcon {
+    flex-shrink: 0;
+    font-size: 20px;
+  }
+
   .box {
     position: relative;
     flex-shrink: 0;
@@ -200,4 +244,12 @@
 
 .select .arrowOpen {
   transform: rotate(180deg);
+}
+
+.optionActions > :global(.material-symbols-rounded) {
+  font-size: inherit;
+}
+
+:global(.material-symbols-rounded).createIcon {
+  font-size: 20px;
 }
