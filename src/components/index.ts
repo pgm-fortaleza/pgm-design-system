@@ -1,3 +1,4 @@
+export * from "./ActionBar";
 export * from "./AppShell";
 export * from "./Avatar";
 export * from "./Badge";

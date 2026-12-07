@@ -12,6 +12,15 @@ type Case = [name: string, kind: Kind, build: (ref: Ref<never>) => ReactElement]
 const anchor = { current: document.createElement("button") };
 
 const CASES: Case[] = [
+  ["ActionBar", "root", (ref) => <ui.ActionBar ref={ref} title="2 selecionados" {...PROPS} />],
+  ["TableContainer", "root", (ref) => <ui.TableContainer ref={ref} caption="Processos" {...PROPS}><tbody /></ui.TableContainer>],
+  ["TableToolbar", "root", (ref) => <ui.TableToolbar ref={ref} {...PROPS} />],
+  ["TableHead", "root", (ref) => <table><ui.TableHead ref={ref} {...PROPS} /></table>],
+  ["TableBody", "root", (ref) => <table><ui.TableBody ref={ref} {...PROPS} /></table>],
+  ["TableFooter", "root", (ref) => <table><ui.TableFooter ref={ref} {...PROPS} /></table>],
+  ["TableRow", "root", (ref) => <table><tbody><ui.TableRow ref={ref} {...PROPS} /></tbody></table>],
+  ["TableCell", "root", (ref) => <table><tbody><tr><ui.TableCell ref={ref} {...PROPS}>1</ui.TableCell></tr></tbody></table>],
+  ["TableCheckboxCell", "root", (ref) => <table><tbody><tr><ui.TableCheckboxCell ref={ref} label="Selecionar" checked={false} onChange={noop} {...PROPS} /></tr></tbody></table>],
   ["AppShell", "root", (ref) => <ui.AppShell ref={ref} compact={false} {...PROPS}>Conteúdo</ui.AppShell>],
   ["AppShellMenuButton", "root", (ref) => <ui.AppShell compact navigation={<ui.NavigationDrawerItem href="/">Início</ui.NavigationDrawerItem>} topBar={<ui.AppShellMenuButton ref={ref} {...PROPS} />}>Conteúdo</ui.AppShell>],
   ["Card", "root", (ref) => <ui.Card ref={ref} {...PROPS}>Conteúdo</ui.Card>],

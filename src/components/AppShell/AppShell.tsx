@@ -15,6 +15,7 @@ import { NavigationDrawer, type NavigationDrawerLinkProps } from "../NavigationD
 import style from "./AppShell.module.css";
 
 export interface AppShellContextValue {
+  inside: boolean;
   compact: boolean;
   hasNavigation: boolean;
   navigationOpen: boolean;
@@ -24,6 +25,7 @@ export interface AppShellContextValue {
 }
 
 const AppShellContext = createContext<AppShellContextValue>({
+  inside: false,
   compact: false,
   hasNavigation: false,
   navigationOpen: false,
@@ -91,6 +93,7 @@ export const AppShell = forwardRef<HTMLDivElement, AppShellProps>(function AppSh
 
   const context = useMemo<AppShellContextValue>(
     () => ({
+      inside: true,
       compact,
       hasNavigation,
       navigationOpen,
