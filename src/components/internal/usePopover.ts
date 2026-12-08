@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, type RefObject } from "react";
 
-export type PopoverPlacement = "bottom-start" | "bottom-end" | "top-start" | "top-end";
+export type PopoverPlacement = "bottom" | "bottom-start" | "bottom-end" | "top" | "top-start" | "top-end";
 
 export interface UsePopoverOptions {
   open: boolean;
   anchor: RefObject<HTMLElement | null>;
-  onOutside(event: PointerEvent): void;
+  onOutside?(event: PointerEvent): void;
   placement?: PopoverPlacement;
   offset?: number;
   matchWidth?: boolean | "exact";
@@ -49,7 +49,7 @@ export function usePopover<T extends HTMLElement>(options: UsePopoverOptions) {
     let top = side === "bottom" ? (fitsBelow || !fitsAbove ? below : above) : (fitsAbove || !fitsBelow ? above : below);
     top = Math.max(MARGIN, Math.min(top, window.innerHeight - height - MARGIN));
 
-    let left = align === "start" ? rect.left : rect.right - width;
+    let left = align === "start" ? rect.left : align === "end" ? rect.right - width : rect.left + (rect.width - width) / 2;
     left = Math.max(MARGIN, Math.min(left, window.innerWidth - width - MARGIN));
 
     element.style.top = `${top}px`;
@@ -76,7 +76,7 @@ export function usePopover<T extends HTMLElement>(options: UsePopoverOptions) {
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target as Node;
       if (ref.current?.contains(target) || anchor.current?.contains(target)) return;
-      outside.current(event);
+      outside.current?.(event);
     };
 
     const observer = typeof ResizeObserver === "function" ? new ResizeObserver(() => position()) : null;

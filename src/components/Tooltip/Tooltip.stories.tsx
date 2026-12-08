@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "../Button";
+import { IconButton } from "../IconButton";
 import { Tooltip } from "./Tooltip";
 
 const meta: Meta<typeof Tooltip> = {
@@ -10,7 +11,7 @@ const meta: Meta<typeof Tooltip> = {
     docs: {
       description: {
         component:
-          "Dica curta que aparece ao passar o mouse ou focar o elemento, e some com Esc. O texto é ligado ao elemento por `aria-describedby`; com `describes={false}` (quando a dica só repete o nome do elemento, como no `IconButton`), fica fora da árvore de acessibilidade para não ser lida duas vezes.",
+          "Dica curta que aparece ao passar o mouse ou focar o elemento, e some com Esc. `placement` é a preferência: sem espaço, a dica abre do lado oposto e é empurrada para dentro da tela, e fica acima de tudo, sem ser cortada por `overflow`. O texto é ligado ao elemento por `aria-describedby`; com `describes={false}` (quando a dica só repete o nome do elemento, como no `IconButton`), fica fora da árvore de acessibilidade para não ser lida duas vezes.",
       },
     },
   },
@@ -51,5 +52,30 @@ export const TextoLongo: Story = {
   args: {
     text: "O comprovante fica disponível por 30 dias depois do pagamento e pode ser baixado quantas vezes for preciso.",
     children: <Button variant="text">Saiba mais</Button>,
+  },
+};
+
+export const NasBordas: Story = {
+  name: "Nas bordas da tela",
+  parameters: { layout: "fullscreen" },
+  render: () => {
+    const corner = (position: Record<string, number>) => ({ position: "absolute" as const, ...position });
+    const icon = <span className="material-symbols-rounded">dark_mode</span>;
+    return (
+      <div style={{ position: "fixed", inset: 0, overflow: "hidden" }}>
+        <span style={corner({ top: 8, left: 8 })}>
+          <IconButton label="Topo à esquerda" tooltip icon={icon} />
+        </span>
+        <span style={corner({ top: 8, right: 8 })}>
+          <IconButton label="Topo à direita, abre para baixo" tooltip icon={icon} />
+        </span>
+        <span style={corner({ bottom: 8, left: 8 })}>
+          <IconButton label="Embaixo à esquerda" tooltip="bottom" icon={icon} />
+        </span>
+        <span style={corner({ bottom: 8, right: 8 })}>
+          <IconButton label="Embaixo à direita, abre para cima" tooltip="bottom" icon={icon} />
+        </span>
+      </div>
+    );
   },
 };
