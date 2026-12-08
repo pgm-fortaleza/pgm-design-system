@@ -1,0 +1,33 @@
+@mixin pgm-window-down($window) {
+  @if $window == compact {
+    @media (max-width: 599.98px) {
+      @content;
+    }
+  } @else if $window == medium {
+    @media (max-width: 839.98px) {
+      @content;
+    }
+  } @else if $window == expanded {
+    @media (max-width: 1199.98px) {
+      @content;
+    }
+  } @else if $window == large {
+    @media (max-width: 1599.98px) {
+      @content;
+    }
+  } @else {
+    @error "pgm-window-down: use compact, medium, expanded, large; recebido #{$window}";
+  }
+}
+
+@mixin pgm-typescale($role, $emphasized: false) {
+  $variant: "";
+  @if $emphasized {
+    $variant: "emphasized-";
+  }
+  font-family: var(--pgm-sys-typescale-#{$role}-#{$variant}font);
+  font-weight: var(--pgm-sys-typescale-#{$role}-#{$variant}weight);
+  font-size: var(--pgm-sys-typescale-#{$role}-size);
+  line-height: var(--pgm-sys-typescale-#{$role}-line-height);
+  letter-spacing: var(--pgm-sys-typescale-#{$role}-tracking);
+}
