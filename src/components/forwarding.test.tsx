@@ -80,6 +80,7 @@ const CASES: Case[] = [
   ["MenuLinkItem", "root", (ref) => <ui.Menu open onClose={noop} anchor={anchor}><ui.MenuLinkItem ref={ref} href="/a" {...PROPS}>Abrir</ui.MenuLinkItem></ui.Menu>],
   ["NavigationDrawer", "root", (ref) => <ui.NavigationDrawer ref={ref} label="Menu" {...PROPS}><ui.NavigationDrawerItem href="/">Início</ui.NavigationDrawerItem></ui.NavigationDrawer>],
   ["NavigationDrawerItem", "root", (ref) => <ui.NavigationDrawer label="Menu"><ui.NavigationDrawerItem ref={ref} href="/" {...PROPS}>Início</ui.NavigationDrawerItem></ui.NavigationDrawer>],
+  ["NavigationDrawerGroup", "root", (ref) => <ui.NavigationDrawer label="Menu"><ui.NavigationDrawerGroup ref={ref} label="Grupo" {...PROPS}><ui.NavigationDrawerItem href="/">Início</ui.NavigationDrawerItem></ui.NavigationDrawerGroup></ui.NavigationDrawer>],
   ["NavigationDrawerSection", "root", (ref) => <ui.NavigationDrawer label="Menu"><ui.NavigationDrawerSection ref={ref} label="Seção" {...PROPS}><ui.NavigationDrawerItem href="/">Início</ui.NavigationDrawerItem></ui.NavigationDrawerSection></ui.NavigationDrawer>],
   ["NavigationRail", "root", (ref) => <ui.NavigationRail ref={ref} label="Menu" sections={[{ key: "s", label: "Seção", items: [{ key: "i", label: "Início", href: "/", icon: "home" }] }]} {...PROPS} />],
   ["Pagination", "root", (ref) => <ui.Pagination ref={ref} page={1} perPage={10} total={30} onChange={noop} {...PROPS} />],

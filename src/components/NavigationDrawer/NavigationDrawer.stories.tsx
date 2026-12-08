@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 import { fn } from "storybook/test";
 import { useState } from "react";
 import { Button } from "../Button";
-import { NavigationDrawer, NavigationDrawerDivider, NavigationDrawerItem, NavigationDrawerSection } from "./NavigationDrawer";
+import { NavigationDrawer, NavigationDrawerDivider, NavigationDrawerGroup, NavigationDrawerItem, NavigationDrawerSection } from "./NavigationDrawer";
 
 type Args = ComponentProps<typeof NavigationDrawer> & { width: number; showFooter: boolean };
 
@@ -14,7 +14,7 @@ const meta: Meta<Args> = {
     docs: {
       description: {
         component:
-          "Gaveta de navegação do MD3. `standard` fica no fluxo da página (telas largas); `modal` abre por cima com fundo escurecido, sobre o `<dialog>` nativo: foco preso, Esc, clique no fundo e deslizar para a esquerda fecham, e seguir um link também fecha. Itens com `active` recebem `aria-current=\"page\"`. Para o React Router, passe `renderLink` (na gaveta ou no item). Variáveis: `--pgm-navigation-drawer-width`, `--pgm-navigation-drawer-container-color`, `--pgm-navigation-drawer-shape`, `--pgm-navigation-drawer-item-height` e `--pgm-navigation-drawer-active-indicator-color`.",
+          "Gaveta de navegação do MD3. `standard` fica no fluxo da página (telas largas); `modal` abre por cima com fundo escurecido, sobre o `<dialog>` nativo: foco preso, Esc, clique no fundo e deslizar para a esquerda fecham, e seguir um link também fecha. Itens com `active` recebem `aria-current=\"page\"`. Para menus longos, `NavigationDrawerGroup` junta itens num grupo que abre e fecha: abre sozinho quando tem a página atual e, fechado, destaca o cabeçalho; aceita `defaultOpen` ou `open` + `onOpenChange`. Para o React Router, passe `renderLink` (na gaveta ou no item). Variáveis: `--pgm-navigation-drawer-width`, `--pgm-navigation-drawer-container-color`, `--pgm-navigation-drawer-shape`, `--pgm-navigation-drawer-item-height` e `--pgm-navigation-drawer-active-indicator-color`.",
       },
     },
   },
@@ -185,4 +185,54 @@ export const Badges: Story = {
       </NavigationDrawerItem>
     </NavigationDrawer>
   ),
+};
+
+const groups = [
+  { label: "Pedidos", icon: "inventory_2", items: [["#novo-pedido", "Novo pedido"], ["#acompanhar", "Acompanhar pedidos"], ["#aprovar", "Aprovar pedidos"]] },
+  {
+    label: "Cadastros",
+    icon: "folder_open",
+    items: [["#pessoas", "Pessoas"], ["#enderecos", "Endereços"], ["#documentos", "Tipos de documento"], ["#setores", "Setores"], ["#feriados", "Feriados"]],
+  },
+  { label: "Relatórios", icon: "bar_chart", items: [["#mensal", "Relatório mensal"], ["#anual", "Relatório anual"]] },
+] as const;
+
+export const Groups: Story = {
+  name: "Com grupos",
+  render: function Render() {
+    const [active, setActive] = useState("#acompanhar");
+    const item = (href: string, label: string, icon?: string) => (
+      <NavigationDrawerItem
+        key={href}
+        href={href}
+        icon={icon}
+        active={active === href}
+        onClick={(event) => {
+          event.preventDefault();
+          setActive(href);
+        }}
+      >
+        {label}
+      </NavigationDrawerItem>
+    );
+    return (
+      <div style={{ display: "flex", gap: 24, minHeight: 640, background: "var(--pgm-sys-color-surface-container)", padding: 8 }}>
+        <NavigationDrawer label="Navegação principal" style={{ ["--pgm-navigation-drawer-width" as string]: "300px" }}>
+          {item("#inicio", "Início", "home")}
+          {item("#caixa", "Caixa de entrada", "inbox")}
+          {groups.map((group) => (
+            <NavigationDrawerGroup key={group.label} label={group.label} icon={group.icon}>
+              {group.items.map(([href, label]) => item(href, label))}
+            </NavigationDrawerGroup>
+          ))}
+          <NavigationDrawerDivider />
+          <NavigationDrawerSection label="Suporte">
+            {item("#duvidas", "Dúvidas", "help")}
+            {item("#contato", "Fale conosco", "chat")}
+          </NavigationDrawerSection>
+        </NavigationDrawer>
+        <main style={{ flex: 1, borderRadius: 20, background: "var(--pgm-sys-color-surface)" }} />
+      </div>
+    );
+  },
 };

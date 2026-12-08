@@ -1,6 +1,16 @@
 # @pgm/design-system
 
-## 0.9.1
+## 0.10.0
+
+### Minor Changes
+
+- `NavigationDrawerGroup`: grupo de itens que abre e fecha na gaveta de navegação, para menus longos.
+
+  - O cabeçalho é um botão com ícone, nome e seta, com `aria-expanded` e `aria-controls`; os itens ficam num `role="group"` com o nome do cabeçalho, recuados até o texto do cabeçalho.
+  - Abre sozinho quando um item de dentro está com `active`. Fechado sobre a página atual, o cabeçalho recebe o indicador de ativo.
+  - Sem estado, aceita `defaultOpen`; controlado, `open` + `onOpenChange`. Funciona nas variantes `standard` e `modal` e dentro do `AppShell`.
+  - Itens fechados ficam fora do teclado e da árvore de acessibilidade. A animação de abrir e fechar some com `prefers-reduced-motion`.
+  - Storybook: história Com grupos.
 
 ### Patch Changes
 

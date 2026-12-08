@@ -1,5 +1,6 @@
-export { NavigationDrawer, NavigationDrawerDivider, NavigationDrawerItem, NavigationDrawerSection } from "./NavigationDrawer";
+export { NavigationDrawer, NavigationDrawerDivider, NavigationDrawerGroup, NavigationDrawerItem, NavigationDrawerSection } from "./NavigationDrawer";
 export type {
+  NavigationDrawerGroupProps,
   NavigationDrawerItemProps,
   NavigationDrawerLinkProps,
   NavigationDrawerProps,
