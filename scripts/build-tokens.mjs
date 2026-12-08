@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import StyleDictionary from "style-dictionary";
+import { typescaleClasses, typescaleMixins } from "./typescale.mjs";
 
 const OUT = "dist/tokens";
 const BASE = ["tokens/base/*.json"];
@@ -50,27 +51,6 @@ function typescaleCss() {
   ].join("\n");
 }
 
-function typescaleClasses() {
-  return ROLES.map((role) => {
-    const v = (prop) => `var(--pgm-sys-typescale-${role}-${prop})`;
-    return [
-      `.pgm-${role} {`,
-      `  font-family: ${v("font")};`,
-      `  font-weight: ${v("weight")};`,
-      `  font-size: ${v("size")};`,
-      `  line-height: ${v("line-height")};`,
-      `  letter-spacing: ${v("tracking")};`,
-      "}",
-      "",
-      `.pgm-${role}--emphasized {`,
-      `  font-family: ${v("emphasized-font")};`,
-      `  font-weight: ${v("emphasized-weight")};`,
-      "}",
-      "",
-    ].join("\n");
-  }).join("\n");
-}
-
 const fromBase = (token) => token.filePath.includes("tokens/base/");
 const fromTheme = (token) => token.filePath.includes("tokens/themes/");
 
@@ -103,6 +83,7 @@ const base = await build(
 writeFileSync(`${OUT}/scss/_base.scss`, scss(base));
 writeFileSync(`${OUT}/css/base.css`, `${readFileSync(`${OUT}/css/base.css`, "utf8")}\n${typescaleCss()}`);
 writeFileSync(`${OUT}/css/typescale.css`, typescaleClasses());
+writeFileSync(`${OUT}/scss/_mixins.scss`, typescaleMixins());
 
 const themes = {};
 const themesCss = [];
