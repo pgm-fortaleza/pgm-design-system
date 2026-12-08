@@ -1,6 +1,6 @@
 {
   "name": "@pgm/design-system",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "description": "Tokens Material Design 3, componentes React e Storybook do design system da PGM Fortaleza.",
   "private": true,
   "license": "Apache-2.0",

@@ -1,9 +1,13 @@
 import {
   createContext,
   forwardRef,
+  useCallback,
   useContext,
   useId,
+  useLayoutEffect,
   useMemo,
+  useRef,
+  useState,
   type AnchorHTMLAttributes,
   type HTMLAttributes,
   type MouseEvent,
@@ -128,10 +132,24 @@ export interface NavigationDrawerItemProps extends Omit<AnchorHTMLAttributes<HTM
 
 const defaultLink = ({ children, ...props }: NavigationDrawerLinkProps) => <a {...props}>{children}</a>;
 
+interface GroupContextValue {
+  report(key: string, active: boolean): void;
+}
+
+const GroupContext = createContext<GroupContextValue | null>(null);
+
 export const NavigationDrawerItem = forwardRef<HTMLAnchorElement, NavigationDrawerItemProps>(function NavigationDrawerItem(props, ref) {
   const { href, icon, active = false, badge, renderLink, onClick, className, children, ...rest } = props;
   const drawer = useContext(DrawerContext);
+  const group = useContext(GroupContext);
+  const key = useId();
   const render = renderLink ?? drawer.renderLink ?? defaultLink;
+
+  useLayoutEffect(() => {
+    if (!group) return undefined;
+    group.report(key, active);
+    return () => group.report(key, false);
+  }, [group, key, active]);
 
   return render({
     ...rest,
@@ -171,6 +189,75 @@ export const NavigationDrawerSection = forwardRef<HTMLDivElement, NavigationDraw
         {label}
       </span>
       {children}
+    </div>
+  );
+});
+
+export interface NavigationDrawerGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
+  label: ReactNode;
+  icon?: string;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?(open: boolean): void;
+  children: ReactNode;
+}
+
+export const NavigationDrawerGroup = forwardRef<HTMLDivElement, NavigationDrawerGroupProps>(function NavigationDrawerGroup(props, ref) {
+  const { label, icon, open: controlled, defaultOpen = false, onOpenChange, className, children, ...rest } = props;
+  const id = useId();
+  const actives = useRef(new Set<string>());
+  const [hasActive, setHasActive] = useState(false);
+  const [internal, setInternal] = useState(defaultOpen);
+  const open = controlled ?? internal;
+
+  const change = (next: boolean) => {
+    if (controlled === undefined) setInternal(next);
+    onOpenChange?.(next);
+  };
+
+  const report = useCallback(
+    (key: string, active: boolean) => {
+      if (active) actives.current.add(key);
+      else actives.current.delete(key);
+      const next = actives.current.size > 0;
+      setHasActive(next);
+      if (next && controlled === undefined) setInternal(true);
+    },
+    [controlled],
+  );
+
+  const context = useMemo(() => ({ report }), [report]);
+
+  return (
+    <div {...rest} ref={ref} className={[style.group, open ? style.groupOpen : undefined, className].filter(Boolean).join(" ")}>
+      <button
+        type="button"
+        id={`${id}-button`}
+        aria-expanded={open}
+        aria-controls={`${id}-items`}
+        className={[style.item, style.groupHeader, hasActive && !open ? style.active : undefined].filter(Boolean).join(" ")}
+        onClick={() => change(!open)}
+      >
+        {icon && (
+          <span aria-hidden="true" className={`material-symbols-rounded ${style.icon}`}>
+            {icon}
+          </span>
+        )}
+        <span className={style.label}>{label}</span>
+        <span aria-hidden="true" className={`material-symbols-rounded ${style.chevron}`}>
+          expand_more
+        </span>
+      </button>
+      <div
+        id={`${id}-items`}
+        role="group"
+        aria-labelledby={`${id}-button`}
+        className={[style.groupItems, icon ? style.groupItemsIndented : undefined].filter(Boolean).join(" ")}
+      >
+        <div className={style.groupInner}>
+          <GroupContext.Provider value={context}>{children}</GroupContext.Provider>
+        </div>
+      </div>
     </div>
   );
 });
