@@ -44,7 +44,7 @@ import { Button, Icon, StatusTag, Table } from "@pgm/design-system/ui";
 import { formatCurrency, formatCpfCnpj, formatDate } from "@pgm/design-system/format";
 ```
 
-O pacote declara `exports` e também `typesVersions`, então os subcaminhos `ui`, `format` e `tokens` funcionam com TypeScript 4 e `moduleResolution: "node"` (o padrão do Create React App).
+O pacote declara `exports` e também `typesVersions`, então os subcaminhos `ui`, `agilis`, `format` e `tokens` funcionam com TypeScript 4 e `moduleResolution: "node"` (o padrão do Create React App).
 
 **Jest 27 (Create React App).** O Jest dessa versão não lê `exports` e não transforma ESM dentro de `node_modules`. No `package.json` da aplicação:
 
@@ -52,6 +52,7 @@ O pacote declara `exports` e também `typesVersions`, então os subcaminhos `ui`
 "jest": {
   "moduleNameMapper": {
     "^@pgm/design-system/ui$": "<rootDir>/node_modules/@pgm/design-system/dist/ui/index.js",
+    "^@pgm/design-system/agilis$": "<rootDir>/node_modules/@pgm/design-system/dist/agilis/index.js",
     "^@pgm/design-system/format$": "<rootDir>/node_modules/@pgm/design-system/dist/format/index.js",
     "^@pgm/design-system/tokens$": "<rootDir>/node_modules/@pgm/design-system/dist/tokens/js/index.cjs",
     "^@pgm/design-system/.+\\.css$": "identity-obj-proxy"
@@ -79,6 +80,8 @@ Todo componente repassa `ref`, `className`, `style` e os demais atributos (`data
 `@pgm/design-system/format` reúne a formatação em pt-BR, sem dependências: dinheiro, número, percentual, data e hora, CPF, CNPJ (inclusive o alfanumérico), telefone e CEP, com máscaras para digitação e validação dos dígitos verificadores. Veja Utilitários › Formatação.
 
 `chartColors()`, `chartTheme()` e `categoricalColor()` (em `@pgm/design-system/ui`) dão as cores dos gráficos e das cores categóricas como `var(--…)`, ou já resolvidas com `{ resolve: true }` para bibliotecas que desenham em canvas. `categoricalFromLegacy("var(--primary5)")` traduz a cor gravada no banco pelos Ágilis para o número da cor categórica. Veja Utilitários › Cores de gráfico.
+
+`@pgm/design-system/agilis` traz os painéis compartilhados pelos dois Ágilis (`DebtCollection`, `DebtNegotiations`, `DebtPrescriptions`, `DebtProgress`, `DashboardPanel` e `DebtDashboardGrid`), que recebem os dados por prop com os tipos de `@types/debtDashboard.ts`. Importe também `@pgm/design-system/agilis/style.css`. Veja Ágilis › Painéis da dívida.
 
 `@pgm/design-system/vendor/fullcalendar.css` aplica os tokens ao FullCalendar 6: importe depois do FullCalendar e use `classNames: ["pgm-fc-categorical-3"]` no evento para a cor categórica. Veja Utilitários › FullCalendar.
 

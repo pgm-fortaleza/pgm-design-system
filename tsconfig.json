@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2020",
-    "lib": ["DOM", "DOM.Iterable", "ES2020"],
+    "lib": [
+      "DOM",
+      "DOM.Iterable",
+      "ES2020"
+    ],
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "jsx": "react-jsx",
@@ -11,7 +15,21 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
-    "types": ["vite/client"]
+    "types": [
+      "vite/client"
+    ],
+    "paths": {
+      "@pgm/design-system/ui": [
+        "./src/components/index.ts"
+      ],
+      "@pgm/design-system/format": [
+        "./src/format/index.ts"
+      ]
+    }
   },
-  "include": ["src", ".storybook", "vitest.setup.ts"]
+  "include": [
+    "src",
+    ".storybook",
+    "vitest.setup.ts"
+  ]
 }

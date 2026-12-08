@@ -204,8 +204,8 @@
   }
 
   .barList {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(120px, 1.2fr) minmax(60px, 2fr) auto;
     gap: var(--pgm-sys-space-150);
     margin: 0;
     padding: 0;
@@ -214,9 +214,9 @@
 
   .barRow {
     display: grid;
-    grid-template-columns: minmax(120px, 1.2fr) minmax(60px, 2fr) minmax(96px, auto);
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
     align-items: center;
-    gap: var(--pgm-sys-space-150);
   }
 
   .barLabel {
@@ -260,8 +260,13 @@
   }
 
   @media (max-width: 599px) {
-    .barRow {
+    .barList {
       grid-template-columns: minmax(0, 1fr) auto;
+      row-gap: var(--pgm-sys-space-200);
+    }
+
+    .barRow {
+      row-gap: var(--pgm-sys-space-100);
     }
 
     .barTrack {

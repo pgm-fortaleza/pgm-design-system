@@ -1,5 +1,24 @@
 # @pgm/design-system
 
+## 0.8.0
+
+### Minor Changes
+
+- Gráficos da v0.8.0, em SVG e sem dependência.
+
+  - `BarChart`: colunas agrupadas ou empilhadas (`stacked`), destaque de uma categoria (`highlight`), eixo com passos redondos, dica ao passar o mouse ou com as setas do teclado e tabela oculta com os dados para leitor de tela.
+  - `LineChart`: a mesma API, com área (`area`), linha tracejada (`dashed`) e valores ausentes pulados.
+  - `DonutChart`: rosca para distribuições, com texto no centro que mostra o segmento sob o mouse, legenda com percentuais e tabela oculta.
+  - `BarList`: barras horizontais proporcionais, com rótulo, texto de apoio e valor; no celular a barra desce para baixo do rótulo.
+  - `ChartLegend` e `formatCompactNumber`. Os gráficos usam `chartColors()` e os tokens de grade e texto, então seguem o tema e o modo escuro.
+
+- Painéis compartilhados dos dois Ágilis em `@pgm/design-system/agilis`.
+
+  - Novo subcaminho `@pgm/design-system/agilis`, com `style.css` próprio e tipos para TypeScript 4 (`typesVersions`). Importa `@pgm/design-system/ui` e `@pgm/design-system/format` sem duplicar os componentes.
+  - `DebtCollection` (acervo da dívida ativa), `DebtNegotiations` (arrecadação mensal e negociações, com troca de ano), `DebtPrescriptions` (prescrito e a prescrever por mês) e `DebtProgress` (andamento por fase comparado a outro ano). Recebem os dados por prop com os mesmos tipos de `@types/debtDashboard.ts` dos dois Ágilis e trocam o Recharts pelos gráficos da lib. Textos em pt-BR por padrão, trocáveis por `labels`.
+  - `DashboardPanel` (cartão de painel com título, subtítulo, ajuda em `RichTooltip` e ações), `DebtDashboardGrid`, `YearMenu`, `DEBT_STATE_LABELS`, `debtStateLabel()`, `recentYears()` e os nomes dos meses.
+  - Gráficos: em telas estreitas, os nomes do eixo encurtam com reticências ou pulam um sim, um não, sem sobrepor; o `BarList` alinha as barras de todas as linhas.
+
 ## 0.7.0
 
 ### Minor Changes

@@ -137,3 +137,27 @@ describe("BarList e ChartLegend", () => {
     expect(screen.getByRole("listitem")).toHaveTextContent("2025R$ 1");
   });
 });
+
+describe("rótulos do eixo em telas estreitas", () => {
+  it("shortens long labels and skips short ones that do not fit", () => {
+    const original = Element.prototype.getBoundingClientRect;
+    Element.prototype.getBoundingClientRect = function rect() {
+      return { width: 260, height: 240, top: 0, left: 0, right: 260, bottom: 240, x: 0, y: 0, toJSON: () => ({}) };
+    };
+    try {
+      const { container, unmount } = render(
+        <BarChart label="Fases" categories={["Protestado", "Ajuizado", "Cancelado", "Prescrito", "Quitado"]} series={[{ key: "a", label: "A", data: [1, 2, 3, 4, 5] }]} />,
+      );
+      const labels = Array.from(container.querySelectorAll("text")).map((node) => node.textContent).filter((text) => text && /[a-z]/i.test(text));
+      expect(labels.every((text) => text!.endsWith("…"))).toBe(true);
+      expect(screen.getByRole("table")).toHaveTextContent("Protestado");
+      unmount();
+      const months = render(<BarChart label="Meses" highlight={10} categories={["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"]} series={[{ key: "a", label: "A", data: Array(12).fill(1) }]} />);
+      const shown = Array.from(months.container.querySelectorAll("text")).map((node) => node.textContent).filter((text) => text && /^[A-Z][a-z]{2}$/.test(text));
+      expect(shown.length).toBeLessThan(12);
+      expect(shown).toContain("Nov");
+    } finally {
+      Element.prototype.getBoundingClientRect = original;
+    }
+  });
+});
