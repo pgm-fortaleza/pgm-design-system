@@ -1,5 +1,16 @@
 # @pgm/design-system
 
+## 0.9.1
+
+### Patch Changes
+
+- `Tooltip` se ajusta ao espaço disponível.
+
+  - A dica abre na camada mais alta da página (`popover`), então não é mais cortada por `overflow` nem fica atrás de outros elementos.
+  - `placement` passa a ser a preferência: sem espaço, a dica abre do lado oposto e é empurrada para dentro da tela, como `Menu`, `Select` e `RichTooltip`. O `tooltip` do `IconButton` na barra do topo agora abre para baixo.
+  - A API não muda. `IconButton`, `Button` e `Pagination` recebem a correção sem mudança.
+  - Storybook: história Nas bordas da tela.
+
 ## 0.9.0
 
 ### Minor Changes

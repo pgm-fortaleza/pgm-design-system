@@ -1,4 +1,6 @@
-import { cloneElement, useId, useState, type FocusEvent, type KeyboardEvent, type ReactElement, type ReactNode } from "react";
+import { cloneElement, useId, useRef, useState, type FocusEvent, type KeyboardEvent, type ReactElement, type ReactNode } from "react";
+import popover from "../internal/popover.module.css";
+import { usePopover } from "../internal/usePopover";
 import style from "./Tooltip.module.css";
 
 export type TooltipPlacement = "top" | "top-start" | "top-end" | "bottom" | "bottom-start" | "bottom-end";
@@ -11,23 +13,16 @@ export interface TooltipProps {
   className?: string;
 }
 
-const placements: Record<TooltipPlacement, string> = {
-  top: style.top,
-  "top-start": style.topStart,
-  "top-end": style.topEnd,
-  bottom: style.bottom,
-  "bottom-start": style.bottomStart,
-  "bottom-end": style.bottomEnd,
-};
-
 export function Tooltip({ children, text, placement = "top", describes = true, className }: TooltipProps) {
   const [open, setOpen] = useState(false);
   const id = useId();
+  const anchor = useRef<HTMLSpanElement>(null);
+  const { ref } = usePopover<HTMLSpanElement>({ open, anchor, placement, offset: 4 });
   const describedBy = describes
     ? [children.props["aria-describedby"], id].filter(Boolean).join(" ")
     : children.props["aria-describedby"];
 
-  const classes = [style.tooltip, placements[placement], open ? style.open : undefined, className].filter(Boolean).join(" ");
+  const classes = [style.tooltip, open ? style.open : undefined, className].filter(Boolean).join(" ");
 
   const handleBlur = (event: FocusEvent<HTMLSpanElement>) => {
     if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
@@ -39,6 +34,7 @@ export function Tooltip({ children, text, placement = "top", describes = true, c
 
   return (
     <span
+      ref={anchor}
       className={classes}
       onBlur={handleBlur}
       onFocus={() => setOpen(true)}
@@ -47,7 +43,13 @@ export function Tooltip({ children, text, placement = "top", describes = true, c
       onMouseLeave={() => setOpen(false)}
     >
       {cloneElement(children, { "aria-describedby": describedBy || undefined })}
-      <span className={style.surface} id={id} role="tooltip" aria-hidden={!describes || !open}>
+      <span
+        ref={ref}
+        className={[popover.popover, style.surface].join(" ")}
+        id={id}
+        role="tooltip"
+        aria-hidden={!describes || !open}
+      >
         {text}
       </span>
     </span>
