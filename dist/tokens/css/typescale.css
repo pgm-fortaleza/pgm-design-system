@@ -1,0 +1,982 @@
+.pgm-display-large {
+  font-family: var(--pgm-sys-typescale-display-large-font);
+  font-weight: var(--pgm-sys-typescale-display-large-weight);
+  font-size: var(--pgm-sys-typescale-display-large-size);
+  line-height: var(--pgm-sys-typescale-display-large-line-height);
+  letter-spacing: var(--pgm-sys-typescale-display-large-tracking);
+}
+
+.pgm-display-large--emphasized {
+  font-family: var(--pgm-sys-typescale-display-large-emphasized-font);
+  font-weight: var(--pgm-sys-typescale-display-large-emphasized-weight);
+}
+
+.pgm-display-medium {
+  font-family: var(--pgm-sys-typescale-display-medium-font);
+  font-weight: var(--pgm-sys-typescale-display-medium-weight);
+  font-size: var(--pgm-sys-typescale-display-medium-size);
+  line-height: var(--pgm-sys-typescale-display-medium-line-height);
+  letter-spacing: var(--pgm-sys-typescale-display-medium-tracking);
+}
+
+.pgm-display-medium--emphasized {
+  font-family: var(--pgm-sys-typescale-display-medium-emphasized-font);
+  font-weight: var(--pgm-sys-typescale-display-medium-emphasized-weight);
+}
+
+.pgm-display-small {
+  font-family: var(--pgm-sys-typescale-display-small-font);
+  font-weight: var(--pgm-sys-typescale-display-small-weight);
+  font-size: var(--pgm-sys-typescale-display-small-size);
+  line-height: var(--pgm-sys-typescale-display-small-line-height);
+  letter-spacing: var(--pgm-sys-typescale-display-small-tracking);
+}
+
+.pgm-display-small--emphasized {
+  font-family: var(--pgm-sys-typescale-display-small-emphasized-font);
+  font-weight: var(--pgm-sys-typescale-display-small-emphasized-weight);
+}
+
+.pgm-headline-large {
+  font-family: var(--pgm-sys-typescale-headline-large-font);
+  font-weight: var(--pgm-sys-typescale-headline-large-weight);
+  font-size: var(--pgm-sys-typescale-headline-large-size);
+  line-height: var(--pgm-sys-typescale-headline-large-line-height);
+  letter-spacing: var(--pgm-sys-typescale-headline-large-tracking);
+}
+
+.pgm-headline-large--emphasized {
+  font-family: var(--pgm-sys-typescale-headline-large-emphasized-font);
+  font-weight: var(--pgm-sys-typescale-headline-large-emphasized-weight);
+}
+
+.pgm-headline-medium {
+  font-family: var(--pgm-sys-typescale-headline-medium-font);
+  font-weight: var(--pgm-sys-typescale-headline-medium-weight);
+  font-size: var(--pgm-sys-typescale-headline-medium-size);
+  line-height: var(--pgm-sys-typescale-headline-medium-line-height);
+  letter-spacing: var(--pgm-sys-typescale-headline-medium-tracking);
+}
+
+.pgm-headline-medium--emphasized {
+  font-family: var(--pgm-sys-typescale-headline-medium-emphasized-font);
+  font-weight: var(--pgm-sys-typescale-headline-medium-emphasized-weight);
+}
+
+.pgm-headline-small {
+  font-family: var(--pgm-sys-typescale-headline-small-font);
+  font-weight: var(--pgm-sys-typescale-headline-small-weight);
+  font-size: var(--pgm-sys-typescale-headline-small-size);
+  line-height: var(--pgm-sys-typescale-headline-small-line-height);
+  letter-spacing: var(--pgm-sys-typescale-headline-small-tracking);
+}
+
+.pgm-headline-small--emphasized {
+  font-family: var(--pgm-sys-typescale-headline-small-emphasized-font);
+  font-weight: var(--pgm-sys-typescale-headline-small-emphasized-weight);
+}
+
+.pgm-title-large {
+  font-family: var(--pgm-sys-typescale-title-large-font);
+  font-weight: var(--pgm-sys-typescale-title-large-weight);
+  font-size: var(--pgm-sys-typescale-title-large-size);
+  line-height: var(--pgm-sys-typescale-title-large-line-height);
+  letter-spacing: var(--pgm-sys-typescale-title-large-tracking);
+}
+
+.pgm-title-large--emphasized {
+  font-family: var(--pgm-sys-typescale-title-large-emphasized-font);
+  font-weight: var(--pgm-sys-typescale-title-large-emphasized-weight);
+}
+
+.pgm-title-medium {
+  font-family: var(--pgm-sys-typescale-title-medium-font);
+  font-weight: var(--pgm-sys-typescale-title-medium-weight);
+  font-size: var(--pgm-sys-typescale-title-medium-size);
+  line-height: var(--pgm-sys-typescale-title-medium-line-height);
+  letter-spacing: var(--pgm-sys-typescale-title-medium-tracking);
+}
+
+.pgm-title-medium--emphasized {
+  font-family: var(--pgm-sys-typescale-title-medium-emphasized-font);
+  font-weight: var(--pgm-sys-typescale-title-medium-emphasized-weight);
+}
+
+.pgm-title-small {
+  font-family: var(--pgm-sys-typescale-title-small-font);
+  font-weight: var(--pgm-sys-typescale-title-small-weight);
+  font-size: var(--pgm-sys-typescale-title-small-size);
+  line-height: var(--pgm-sys-typescale-title-small-line-height);
+  letter-spacing: var(--pgm-sys-typescale-title-small-tracking);
+}
+
+.pgm-title-small--emphasized {
+  font-family: var(--pgm-sys-typescale-title-small-emphasized-font);
+  font-weight: var(--pgm-sys-typescale-title-small-emphasized-weight);
+}
+
+.pgm-body-large {
+  font-family: var(--pgm-sys-typescale-body-large-font);
+  font-weight: var(--pgm-sys-typescale-body-large-weight);
+  font-size: var(--pgm-sys-typescale-body-large-size);
+  line-height: var(--pgm-sys-typescale-body-large-line-height);
+  letter-spacing: var(--pgm-sys-typescale-body-large-tracking);
+}
+
+.pgm-body-large--emphasized {
+  font-family: var(--pgm-sys-typescale-body-large-emphasized-font);
+  font-weight: var(--pgm-sys-typescale-body-large-emphasized-weight);
+}
+
+.pgm-body-medium {
+  font-family: var(--pgm-sys-typescale-body-medium-font);
+  font-weight: var(--pgm-sys-typescale-body-medium-weight);
+  font-size: var(--pgm-sys-typescale-body-medium-size);
+  line-height: var(--pgm-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--pgm-sys-typescale-body-medium-tracking);
+}
+
+.pgm-body-medium--emphasized {
+  font-family: var(--pgm-sys-typescale-body-medium-emphasized-font);
+  font-weight: var(--pgm-sys-typescale-body-medium-emphasized-weight);
+}
+
+.pgm-body-small {
+  font-family: var(--pgm-sys-typescale-body-small-font);
+  font-weight: var(--pgm-sys-typescale-body-small-weight);
+  font-size: var(--pgm-sys-typescale-body-small-size);
+  line-height: var(--pgm-sys-typescale-body-small-line-height);
+  letter-spacing: var(--pgm-sys-typescale-body-small-tracking);
+}
+
+.pgm-body-small--emphasized {
+  font-family: var(--pgm-sys-typescale-body-small-emphasized-font);
+  font-weight: var(--pgm-sys-typescale-body-small-emphasized-weight);
+}
+
+.pgm-label-large {
+  font-family: var(--pgm-sys-typescale-label-large-font);
+  font-weight: var(--pgm-sys-typescale-label-large-weight);
+  font-size: var(--pgm-sys-typescale-label-large-size);
+  line-height: var(--pgm-sys-typescale-label-large-line-height);
+  letter-spacing: var(--pgm-sys-typescale-label-large-tracking);
+}
+
+.pgm-label-large--emphasized {
+  font-family: var(--pgm-sys-typescale-label-large-emphasized-font);
+  font-weight: var(--pgm-sys-typescale-label-large-emphasized-weight);
+}
+
+.pgm-label-medium {
+  font-family: var(--pgm-sys-typescale-label-medium-font);
+  font-weight: var(--pgm-sys-typescale-label-medium-weight);
+  font-size: var(--pgm-sys-typescale-label-medium-size);
+  line-height: var(--pgm-sys-typescale-label-medium-line-height);
+  letter-spacing: var(--pgm-sys-typescale-label-medium-tracking);
+}
+
+.pgm-label-medium--emphasized {
+  font-family: var(--pgm-sys-typescale-label-medium-emphasized-font);
+  font-weight: var(--pgm-sys-typescale-label-medium-emphasized-weight);
+}
+
+.pgm-label-small {
+  font-family: var(--pgm-sys-typescale-label-small-font);
+  font-weight: var(--pgm-sys-typescale-label-small-weight);
+  font-size: var(--pgm-sys-typescale-label-small-size);
+  line-height: var(--pgm-sys-typescale-label-small-line-height);
+  letter-spacing: var(--pgm-sys-typescale-label-small-tracking);
+}
+
+.pgm-label-small--emphasized {
+  font-family: var(--pgm-sys-typescale-label-small-emphasized-font);
+  font-weight: var(--pgm-sys-typescale-label-small-emphasized-weight);
+}
+
+@media (max-width: 1599.98px) {
+  .pgm-large\:display-large {
+    font-family: var(--pgm-sys-typescale-display-large-font);
+    font-weight: var(--pgm-sys-typescale-display-large-weight);
+    font-size: var(--pgm-sys-typescale-display-large-size);
+    line-height: var(--pgm-sys-typescale-display-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-display-large-tracking);
+  }
+
+  .pgm-large\:display-large--emphasized {
+    font-family: var(--pgm-sys-typescale-display-large-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-display-large-emphasized-weight);
+  }
+
+  .pgm-large\:display-medium {
+    font-family: var(--pgm-sys-typescale-display-medium-font);
+    font-weight: var(--pgm-sys-typescale-display-medium-weight);
+    font-size: var(--pgm-sys-typescale-display-medium-size);
+    line-height: var(--pgm-sys-typescale-display-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-display-medium-tracking);
+  }
+
+  .pgm-large\:display-medium--emphasized {
+    font-family: var(--pgm-sys-typescale-display-medium-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-display-medium-emphasized-weight);
+  }
+
+  .pgm-large\:display-small {
+    font-family: var(--pgm-sys-typescale-display-small-font);
+    font-weight: var(--pgm-sys-typescale-display-small-weight);
+    font-size: var(--pgm-sys-typescale-display-small-size);
+    line-height: var(--pgm-sys-typescale-display-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-display-small-tracking);
+  }
+
+  .pgm-large\:display-small--emphasized {
+    font-family: var(--pgm-sys-typescale-display-small-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-display-small-emphasized-weight);
+  }
+
+  .pgm-large\:headline-large {
+    font-family: var(--pgm-sys-typescale-headline-large-font);
+    font-weight: var(--pgm-sys-typescale-headline-large-weight);
+    font-size: var(--pgm-sys-typescale-headline-large-size);
+    line-height: var(--pgm-sys-typescale-headline-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-headline-large-tracking);
+  }
+
+  .pgm-large\:headline-large--emphasized {
+    font-family: var(--pgm-sys-typescale-headline-large-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-headline-large-emphasized-weight);
+  }
+
+  .pgm-large\:headline-medium {
+    font-family: var(--pgm-sys-typescale-headline-medium-font);
+    font-weight: var(--pgm-sys-typescale-headline-medium-weight);
+    font-size: var(--pgm-sys-typescale-headline-medium-size);
+    line-height: var(--pgm-sys-typescale-headline-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-headline-medium-tracking);
+  }
+
+  .pgm-large\:headline-medium--emphasized {
+    font-family: var(--pgm-sys-typescale-headline-medium-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-headline-medium-emphasized-weight);
+  }
+
+  .pgm-large\:headline-small {
+    font-family: var(--pgm-sys-typescale-headline-small-font);
+    font-weight: var(--pgm-sys-typescale-headline-small-weight);
+    font-size: var(--pgm-sys-typescale-headline-small-size);
+    line-height: var(--pgm-sys-typescale-headline-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-headline-small-tracking);
+  }
+
+  .pgm-large\:headline-small--emphasized {
+    font-family: var(--pgm-sys-typescale-headline-small-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-headline-small-emphasized-weight);
+  }
+
+  .pgm-large\:title-large {
+    font-family: var(--pgm-sys-typescale-title-large-font);
+    font-weight: var(--pgm-sys-typescale-title-large-weight);
+    font-size: var(--pgm-sys-typescale-title-large-size);
+    line-height: var(--pgm-sys-typescale-title-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-title-large-tracking);
+  }
+
+  .pgm-large\:title-large--emphasized {
+    font-family: var(--pgm-sys-typescale-title-large-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-title-large-emphasized-weight);
+  }
+
+  .pgm-large\:title-medium {
+    font-family: var(--pgm-sys-typescale-title-medium-font);
+    font-weight: var(--pgm-sys-typescale-title-medium-weight);
+    font-size: var(--pgm-sys-typescale-title-medium-size);
+    line-height: var(--pgm-sys-typescale-title-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-title-medium-tracking);
+  }
+
+  .pgm-large\:title-medium--emphasized {
+    font-family: var(--pgm-sys-typescale-title-medium-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-title-medium-emphasized-weight);
+  }
+
+  .pgm-large\:title-small {
+    font-family: var(--pgm-sys-typescale-title-small-font);
+    font-weight: var(--pgm-sys-typescale-title-small-weight);
+    font-size: var(--pgm-sys-typescale-title-small-size);
+    line-height: var(--pgm-sys-typescale-title-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-title-small-tracking);
+  }
+
+  .pgm-large\:title-small--emphasized {
+    font-family: var(--pgm-sys-typescale-title-small-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-title-small-emphasized-weight);
+  }
+
+  .pgm-large\:body-large {
+    font-family: var(--pgm-sys-typescale-body-large-font);
+    font-weight: var(--pgm-sys-typescale-body-large-weight);
+    font-size: var(--pgm-sys-typescale-body-large-size);
+    line-height: var(--pgm-sys-typescale-body-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-body-large-tracking);
+  }
+
+  .pgm-large\:body-large--emphasized {
+    font-family: var(--pgm-sys-typescale-body-large-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-body-large-emphasized-weight);
+  }
+
+  .pgm-large\:body-medium {
+    font-family: var(--pgm-sys-typescale-body-medium-font);
+    font-weight: var(--pgm-sys-typescale-body-medium-weight);
+    font-size: var(--pgm-sys-typescale-body-medium-size);
+    line-height: var(--pgm-sys-typescale-body-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-body-medium-tracking);
+  }
+
+  .pgm-large\:body-medium--emphasized {
+    font-family: var(--pgm-sys-typescale-body-medium-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-body-medium-emphasized-weight);
+  }
+
+  .pgm-large\:body-small {
+    font-family: var(--pgm-sys-typescale-body-small-font);
+    font-weight: var(--pgm-sys-typescale-body-small-weight);
+    font-size: var(--pgm-sys-typescale-body-small-size);
+    line-height: var(--pgm-sys-typescale-body-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-body-small-tracking);
+  }
+
+  .pgm-large\:body-small--emphasized {
+    font-family: var(--pgm-sys-typescale-body-small-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-body-small-emphasized-weight);
+  }
+
+  .pgm-large\:label-large {
+    font-family: var(--pgm-sys-typescale-label-large-font);
+    font-weight: var(--pgm-sys-typescale-label-large-weight);
+    font-size: var(--pgm-sys-typescale-label-large-size);
+    line-height: var(--pgm-sys-typescale-label-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-label-large-tracking);
+  }
+
+  .pgm-large\:label-large--emphasized {
+    font-family: var(--pgm-sys-typescale-label-large-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-label-large-emphasized-weight);
+  }
+
+  .pgm-large\:label-medium {
+    font-family: var(--pgm-sys-typescale-label-medium-font);
+    font-weight: var(--pgm-sys-typescale-label-medium-weight);
+    font-size: var(--pgm-sys-typescale-label-medium-size);
+    line-height: var(--pgm-sys-typescale-label-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-label-medium-tracking);
+  }
+
+  .pgm-large\:label-medium--emphasized {
+    font-family: var(--pgm-sys-typescale-label-medium-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-label-medium-emphasized-weight);
+  }
+
+  .pgm-large\:label-small {
+    font-family: var(--pgm-sys-typescale-label-small-font);
+    font-weight: var(--pgm-sys-typescale-label-small-weight);
+    font-size: var(--pgm-sys-typescale-label-small-size);
+    line-height: var(--pgm-sys-typescale-label-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-label-small-tracking);
+  }
+
+  .pgm-large\:label-small--emphasized {
+    font-family: var(--pgm-sys-typescale-label-small-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-label-small-emphasized-weight);
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .pgm-expanded\:display-large {
+    font-family: var(--pgm-sys-typescale-display-large-font);
+    font-weight: var(--pgm-sys-typescale-display-large-weight);
+    font-size: var(--pgm-sys-typescale-display-large-size);
+    line-height: var(--pgm-sys-typescale-display-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-display-large-tracking);
+  }
+
+  .pgm-expanded\:display-large--emphasized {
+    font-family: var(--pgm-sys-typescale-display-large-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-display-large-emphasized-weight);
+  }
+
+  .pgm-expanded\:display-medium {
+    font-family: var(--pgm-sys-typescale-display-medium-font);
+    font-weight: var(--pgm-sys-typescale-display-medium-weight);
+    font-size: var(--pgm-sys-typescale-display-medium-size);
+    line-height: var(--pgm-sys-typescale-display-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-display-medium-tracking);
+  }
+
+  .pgm-expanded\:display-medium--emphasized {
+    font-family: var(--pgm-sys-typescale-display-medium-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-display-medium-emphasized-weight);
+  }
+
+  .pgm-expanded\:display-small {
+    font-family: var(--pgm-sys-typescale-display-small-font);
+    font-weight: var(--pgm-sys-typescale-display-small-weight);
+    font-size: var(--pgm-sys-typescale-display-small-size);
+    line-height: var(--pgm-sys-typescale-display-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-display-small-tracking);
+  }
+
+  .pgm-expanded\:display-small--emphasized {
+    font-family: var(--pgm-sys-typescale-display-small-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-display-small-emphasized-weight);
+  }
+
+  .pgm-expanded\:headline-large {
+    font-family: var(--pgm-sys-typescale-headline-large-font);
+    font-weight: var(--pgm-sys-typescale-headline-large-weight);
+    font-size: var(--pgm-sys-typescale-headline-large-size);
+    line-height: var(--pgm-sys-typescale-headline-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-headline-large-tracking);
+  }
+
+  .pgm-expanded\:headline-large--emphasized {
+    font-family: var(--pgm-sys-typescale-headline-large-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-headline-large-emphasized-weight);
+  }
+
+  .pgm-expanded\:headline-medium {
+    font-family: var(--pgm-sys-typescale-headline-medium-font);
+    font-weight: var(--pgm-sys-typescale-headline-medium-weight);
+    font-size: var(--pgm-sys-typescale-headline-medium-size);
+    line-height: var(--pgm-sys-typescale-headline-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-headline-medium-tracking);
+  }
+
+  .pgm-expanded\:headline-medium--emphasized {
+    font-family: var(--pgm-sys-typescale-headline-medium-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-headline-medium-emphasized-weight);
+  }
+
+  .pgm-expanded\:headline-small {
+    font-family: var(--pgm-sys-typescale-headline-small-font);
+    font-weight: var(--pgm-sys-typescale-headline-small-weight);
+    font-size: var(--pgm-sys-typescale-headline-small-size);
+    line-height: var(--pgm-sys-typescale-headline-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-headline-small-tracking);
+  }
+
+  .pgm-expanded\:headline-small--emphasized {
+    font-family: var(--pgm-sys-typescale-headline-small-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-headline-small-emphasized-weight);
+  }
+
+  .pgm-expanded\:title-large {
+    font-family: var(--pgm-sys-typescale-title-large-font);
+    font-weight: var(--pgm-sys-typescale-title-large-weight);
+    font-size: var(--pgm-sys-typescale-title-large-size);
+    line-height: var(--pgm-sys-typescale-title-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-title-large-tracking);
+  }
+
+  .pgm-expanded\:title-large--emphasized {
+    font-family: var(--pgm-sys-typescale-title-large-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-title-large-emphasized-weight);
+  }
+
+  .pgm-expanded\:title-medium {
+    font-family: var(--pgm-sys-typescale-title-medium-font);
+    font-weight: var(--pgm-sys-typescale-title-medium-weight);
+    font-size: var(--pgm-sys-typescale-title-medium-size);
+    line-height: var(--pgm-sys-typescale-title-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-title-medium-tracking);
+  }
+
+  .pgm-expanded\:title-medium--emphasized {
+    font-family: var(--pgm-sys-typescale-title-medium-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-title-medium-emphasized-weight);
+  }
+
+  .pgm-expanded\:title-small {
+    font-family: var(--pgm-sys-typescale-title-small-font);
+    font-weight: var(--pgm-sys-typescale-title-small-weight);
+    font-size: var(--pgm-sys-typescale-title-small-size);
+    line-height: var(--pgm-sys-typescale-title-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-title-small-tracking);
+  }
+
+  .pgm-expanded\:title-small--emphasized {
+    font-family: var(--pgm-sys-typescale-title-small-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-title-small-emphasized-weight);
+  }
+
+  .pgm-expanded\:body-large {
+    font-family: var(--pgm-sys-typescale-body-large-font);
+    font-weight: var(--pgm-sys-typescale-body-large-weight);
+    font-size: var(--pgm-sys-typescale-body-large-size);
+    line-height: var(--pgm-sys-typescale-body-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-body-large-tracking);
+  }
+
+  .pgm-expanded\:body-large--emphasized {
+    font-family: var(--pgm-sys-typescale-body-large-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-body-large-emphasized-weight);
+  }
+
+  .pgm-expanded\:body-medium {
+    font-family: var(--pgm-sys-typescale-body-medium-font);
+    font-weight: var(--pgm-sys-typescale-body-medium-weight);
+    font-size: var(--pgm-sys-typescale-body-medium-size);
+    line-height: var(--pgm-sys-typescale-body-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-body-medium-tracking);
+  }
+
+  .pgm-expanded\:body-medium--emphasized {
+    font-family: var(--pgm-sys-typescale-body-medium-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-body-medium-emphasized-weight);
+  }
+
+  .pgm-expanded\:body-small {
+    font-family: var(--pgm-sys-typescale-body-small-font);
+    font-weight: var(--pgm-sys-typescale-body-small-weight);
+    font-size: var(--pgm-sys-typescale-body-small-size);
+    line-height: var(--pgm-sys-typescale-body-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-body-small-tracking);
+  }
+
+  .pgm-expanded\:body-small--emphasized {
+    font-family: var(--pgm-sys-typescale-body-small-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-body-small-emphasized-weight);
+  }
+
+  .pgm-expanded\:label-large {
+    font-family: var(--pgm-sys-typescale-label-large-font);
+    font-weight: var(--pgm-sys-typescale-label-large-weight);
+    font-size: var(--pgm-sys-typescale-label-large-size);
+    line-height: var(--pgm-sys-typescale-label-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-label-large-tracking);
+  }
+
+  .pgm-expanded\:label-large--emphasized {
+    font-family: var(--pgm-sys-typescale-label-large-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-label-large-emphasized-weight);
+  }
+
+  .pgm-expanded\:label-medium {
+    font-family: var(--pgm-sys-typescale-label-medium-font);
+    font-weight: var(--pgm-sys-typescale-label-medium-weight);
+    font-size: var(--pgm-sys-typescale-label-medium-size);
+    line-height: var(--pgm-sys-typescale-label-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-label-medium-tracking);
+  }
+
+  .pgm-expanded\:label-medium--emphasized {
+    font-family: var(--pgm-sys-typescale-label-medium-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-label-medium-emphasized-weight);
+  }
+
+  .pgm-expanded\:label-small {
+    font-family: var(--pgm-sys-typescale-label-small-font);
+    font-weight: var(--pgm-sys-typescale-label-small-weight);
+    font-size: var(--pgm-sys-typescale-label-small-size);
+    line-height: var(--pgm-sys-typescale-label-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-label-small-tracking);
+  }
+
+  .pgm-expanded\:label-small--emphasized {
+    font-family: var(--pgm-sys-typescale-label-small-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-label-small-emphasized-weight);
+  }
+}
+
+@media (max-width: 839.98px) {
+  .pgm-medium\:display-large {
+    font-family: var(--pgm-sys-typescale-display-large-font);
+    font-weight: var(--pgm-sys-typescale-display-large-weight);
+    font-size: var(--pgm-sys-typescale-display-large-size);
+    line-height: var(--pgm-sys-typescale-display-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-display-large-tracking);
+  }
+
+  .pgm-medium\:display-large--emphasized {
+    font-family: var(--pgm-sys-typescale-display-large-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-display-large-emphasized-weight);
+  }
+
+  .pgm-medium\:display-medium {
+    font-family: var(--pgm-sys-typescale-display-medium-font);
+    font-weight: var(--pgm-sys-typescale-display-medium-weight);
+    font-size: var(--pgm-sys-typescale-display-medium-size);
+    line-height: var(--pgm-sys-typescale-display-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-display-medium-tracking);
+  }
+
+  .pgm-medium\:display-medium--emphasized {
+    font-family: var(--pgm-sys-typescale-display-medium-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-display-medium-emphasized-weight);
+  }
+
+  .pgm-medium\:display-small {
+    font-family: var(--pgm-sys-typescale-display-small-font);
+    font-weight: var(--pgm-sys-typescale-display-small-weight);
+    font-size: var(--pgm-sys-typescale-display-small-size);
+    line-height: var(--pgm-sys-typescale-display-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-display-small-tracking);
+  }
+
+  .pgm-medium\:display-small--emphasized {
+    font-family: var(--pgm-sys-typescale-display-small-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-display-small-emphasized-weight);
+  }
+
+  .pgm-medium\:headline-large {
+    font-family: var(--pgm-sys-typescale-headline-large-font);
+    font-weight: var(--pgm-sys-typescale-headline-large-weight);
+    font-size: var(--pgm-sys-typescale-headline-large-size);
+    line-height: var(--pgm-sys-typescale-headline-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-headline-large-tracking);
+  }
+
+  .pgm-medium\:headline-large--emphasized {
+    font-family: var(--pgm-sys-typescale-headline-large-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-headline-large-emphasized-weight);
+  }
+
+  .pgm-medium\:headline-medium {
+    font-family: var(--pgm-sys-typescale-headline-medium-font);
+    font-weight: var(--pgm-sys-typescale-headline-medium-weight);
+    font-size: var(--pgm-sys-typescale-headline-medium-size);
+    line-height: var(--pgm-sys-typescale-headline-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-headline-medium-tracking);
+  }
+
+  .pgm-medium\:headline-medium--emphasized {
+    font-family: var(--pgm-sys-typescale-headline-medium-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-headline-medium-emphasized-weight);
+  }
+
+  .pgm-medium\:headline-small {
+    font-family: var(--pgm-sys-typescale-headline-small-font);
+    font-weight: var(--pgm-sys-typescale-headline-small-weight);
+    font-size: var(--pgm-sys-typescale-headline-small-size);
+    line-height: var(--pgm-sys-typescale-headline-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-headline-small-tracking);
+  }
+
+  .pgm-medium\:headline-small--emphasized {
+    font-family: var(--pgm-sys-typescale-headline-small-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-headline-small-emphasized-weight);
+  }
+
+  .pgm-medium\:title-large {
+    font-family: var(--pgm-sys-typescale-title-large-font);
+    font-weight: var(--pgm-sys-typescale-title-large-weight);
+    font-size: var(--pgm-sys-typescale-title-large-size);
+    line-height: var(--pgm-sys-typescale-title-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-title-large-tracking);
+  }
+
+  .pgm-medium\:title-large--emphasized {
+    font-family: var(--pgm-sys-typescale-title-large-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-title-large-emphasized-weight);
+  }
+
+  .pgm-medium\:title-medium {
+    font-family: var(--pgm-sys-typescale-title-medium-font);
+    font-weight: var(--pgm-sys-typescale-title-medium-weight);
+    font-size: var(--pgm-sys-typescale-title-medium-size);
+    line-height: var(--pgm-sys-typescale-title-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-title-medium-tracking);
+  }
+
+  .pgm-medium\:title-medium--emphasized {
+    font-family: var(--pgm-sys-typescale-title-medium-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-title-medium-emphasized-weight);
+  }
+
+  .pgm-medium\:title-small {
+    font-family: var(--pgm-sys-typescale-title-small-font);
+    font-weight: var(--pgm-sys-typescale-title-small-weight);
+    font-size: var(--pgm-sys-typescale-title-small-size);
+    line-height: var(--pgm-sys-typescale-title-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-title-small-tracking);
+  }
+
+  .pgm-medium\:title-small--emphasized {
+    font-family: var(--pgm-sys-typescale-title-small-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-title-small-emphasized-weight);
+  }
+
+  .pgm-medium\:body-large {
+    font-family: var(--pgm-sys-typescale-body-large-font);
+    font-weight: var(--pgm-sys-typescale-body-large-weight);
+    font-size: var(--pgm-sys-typescale-body-large-size);
+    line-height: var(--pgm-sys-typescale-body-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-body-large-tracking);
+  }
+
+  .pgm-medium\:body-large--emphasized {
+    font-family: var(--pgm-sys-typescale-body-large-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-body-large-emphasized-weight);
+  }
+
+  .pgm-medium\:body-medium {
+    font-family: var(--pgm-sys-typescale-body-medium-font);
+    font-weight: var(--pgm-sys-typescale-body-medium-weight);
+    font-size: var(--pgm-sys-typescale-body-medium-size);
+    line-height: var(--pgm-sys-typescale-body-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-body-medium-tracking);
+  }
+
+  .pgm-medium\:body-medium--emphasized {
+    font-family: var(--pgm-sys-typescale-body-medium-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-body-medium-emphasized-weight);
+  }
+
+  .pgm-medium\:body-small {
+    font-family: var(--pgm-sys-typescale-body-small-font);
+    font-weight: var(--pgm-sys-typescale-body-small-weight);
+    font-size: var(--pgm-sys-typescale-body-small-size);
+    line-height: var(--pgm-sys-typescale-body-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-body-small-tracking);
+  }
+
+  .pgm-medium\:body-small--emphasized {
+    font-family: var(--pgm-sys-typescale-body-small-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-body-small-emphasized-weight);
+  }
+
+  .pgm-medium\:label-large {
+    font-family: var(--pgm-sys-typescale-label-large-font);
+    font-weight: var(--pgm-sys-typescale-label-large-weight);
+    font-size: var(--pgm-sys-typescale-label-large-size);
+    line-height: var(--pgm-sys-typescale-label-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-label-large-tracking);
+  }
+
+  .pgm-medium\:label-large--emphasized {
+    font-family: var(--pgm-sys-typescale-label-large-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-label-large-emphasized-weight);
+  }
+
+  .pgm-medium\:label-medium {
+    font-family: var(--pgm-sys-typescale-label-medium-font);
+    font-weight: var(--pgm-sys-typescale-label-medium-weight);
+    font-size: var(--pgm-sys-typescale-label-medium-size);
+    line-height: var(--pgm-sys-typescale-label-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-label-medium-tracking);
+  }
+
+  .pgm-medium\:label-medium--emphasized {
+    font-family: var(--pgm-sys-typescale-label-medium-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-label-medium-emphasized-weight);
+  }
+
+  .pgm-medium\:label-small {
+    font-family: var(--pgm-sys-typescale-label-small-font);
+    font-weight: var(--pgm-sys-typescale-label-small-weight);
+    font-size: var(--pgm-sys-typescale-label-small-size);
+    line-height: var(--pgm-sys-typescale-label-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-label-small-tracking);
+  }
+
+  .pgm-medium\:label-small--emphasized {
+    font-family: var(--pgm-sys-typescale-label-small-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-label-small-emphasized-weight);
+  }
+}
+
+@media (max-width: 599.98px) {
+  .pgm-compact\:display-large {
+    font-family: var(--pgm-sys-typescale-display-large-font);
+    font-weight: var(--pgm-sys-typescale-display-large-weight);
+    font-size: var(--pgm-sys-typescale-display-large-size);
+    line-height: var(--pgm-sys-typescale-display-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-display-large-tracking);
+  }
+
+  .pgm-compact\:display-large--emphasized {
+    font-family: var(--pgm-sys-typescale-display-large-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-display-large-emphasized-weight);
+  }
+
+  .pgm-compact\:display-medium {
+    font-family: var(--pgm-sys-typescale-display-medium-font);
+    font-weight: var(--pgm-sys-typescale-display-medium-weight);
+    font-size: var(--pgm-sys-typescale-display-medium-size);
+    line-height: var(--pgm-sys-typescale-display-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-display-medium-tracking);
+  }
+
+  .pgm-compact\:display-medium--emphasized {
+    font-family: var(--pgm-sys-typescale-display-medium-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-display-medium-emphasized-weight);
+  }
+
+  .pgm-compact\:display-small {
+    font-family: var(--pgm-sys-typescale-display-small-font);
+    font-weight: var(--pgm-sys-typescale-display-small-weight);
+    font-size: var(--pgm-sys-typescale-display-small-size);
+    line-height: var(--pgm-sys-typescale-display-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-display-small-tracking);
+  }
+
+  .pgm-compact\:display-small--emphasized {
+    font-family: var(--pgm-sys-typescale-display-small-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-display-small-emphasized-weight);
+  }
+
+  .pgm-compact\:headline-large {
+    font-family: var(--pgm-sys-typescale-headline-large-font);
+    font-weight: var(--pgm-sys-typescale-headline-large-weight);
+    font-size: var(--pgm-sys-typescale-headline-large-size);
+    line-height: var(--pgm-sys-typescale-headline-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-headline-large-tracking);
+  }
+
+  .pgm-compact\:headline-large--emphasized {
+    font-family: var(--pgm-sys-typescale-headline-large-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-headline-large-emphasized-weight);
+  }
+
+  .pgm-compact\:headline-medium {
+    font-family: var(--pgm-sys-typescale-headline-medium-font);
+    font-weight: var(--pgm-sys-typescale-headline-medium-weight);
+    font-size: var(--pgm-sys-typescale-headline-medium-size);
+    line-height: var(--pgm-sys-typescale-headline-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-headline-medium-tracking);
+  }
+
+  .pgm-compact\:headline-medium--emphasized {
+    font-family: var(--pgm-sys-typescale-headline-medium-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-headline-medium-emphasized-weight);
+  }
+
+  .pgm-compact\:headline-small {
+    font-family: var(--pgm-sys-typescale-headline-small-font);
+    font-weight: var(--pgm-sys-typescale-headline-small-weight);
+    font-size: var(--pgm-sys-typescale-headline-small-size);
+    line-height: var(--pgm-sys-typescale-headline-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-headline-small-tracking);
+  }
+
+  .pgm-compact\:headline-small--emphasized {
+    font-family: var(--pgm-sys-typescale-headline-small-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-headline-small-emphasized-weight);
+  }
+
+  .pgm-compact\:title-large {
+    font-family: var(--pgm-sys-typescale-title-large-font);
+    font-weight: var(--pgm-sys-typescale-title-large-weight);
+    font-size: var(--pgm-sys-typescale-title-large-size);
+    line-height: var(--pgm-sys-typescale-title-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-title-large-tracking);
+  }
+
+  .pgm-compact\:title-large--emphasized {
+    font-family: var(--pgm-sys-typescale-title-large-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-title-large-emphasized-weight);
+  }
+
+  .pgm-compact\:title-medium {
+    font-family: var(--pgm-sys-typescale-title-medium-font);
+    font-weight: var(--pgm-sys-typescale-title-medium-weight);
+    font-size: var(--pgm-sys-typescale-title-medium-size);
+    line-height: var(--pgm-sys-typescale-title-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-title-medium-tracking);
+  }
+
+  .pgm-compact\:title-medium--emphasized {
+    font-family: var(--pgm-sys-typescale-title-medium-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-title-medium-emphasized-weight);
+  }
+
+  .pgm-compact\:title-small {
+    font-family: var(--pgm-sys-typescale-title-small-font);
+    font-weight: var(--pgm-sys-typescale-title-small-weight);
+    font-size: var(--pgm-sys-typescale-title-small-size);
+    line-height: var(--pgm-sys-typescale-title-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-title-small-tracking);
+  }
+
+  .pgm-compact\:title-small--emphasized {
+    font-family: var(--pgm-sys-typescale-title-small-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-title-small-emphasized-weight);
+  }
+
+  .pgm-compact\:body-large {
+    font-family: var(--pgm-sys-typescale-body-large-font);
+    font-weight: var(--pgm-sys-typescale-body-large-weight);
+    font-size: var(--pgm-sys-typescale-body-large-size);
+    line-height: var(--pgm-sys-typescale-body-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-body-large-tracking);
+  }
+
+  .pgm-compact\:body-large--emphasized {
+    font-family: var(--pgm-sys-typescale-body-large-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-body-large-emphasized-weight);
+  }
+
+  .pgm-compact\:body-medium {
+    font-family: var(--pgm-sys-typescale-body-medium-font);
+    font-weight: var(--pgm-sys-typescale-body-medium-weight);
+    font-size: var(--pgm-sys-typescale-body-medium-size);
+    line-height: var(--pgm-sys-typescale-body-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-body-medium-tracking);
+  }
+
+  .pgm-compact\:body-medium--emphasized {
+    font-family: var(--pgm-sys-typescale-body-medium-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-body-medium-emphasized-weight);
+  }
+
+  .pgm-compact\:body-small {
+    font-family: var(--pgm-sys-typescale-body-small-font);
+    font-weight: var(--pgm-sys-typescale-body-small-weight);
+    font-size: var(--pgm-sys-typescale-body-small-size);
+    line-height: var(--pgm-sys-typescale-body-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-body-small-tracking);
+  }
+
+  .pgm-compact\:body-small--emphasized {
+    font-family: var(--pgm-sys-typescale-body-small-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-body-small-emphasized-weight);
+  }
+
+  .pgm-compact\:label-large {
+    font-family: var(--pgm-sys-typescale-label-large-font);
+    font-weight: var(--pgm-sys-typescale-label-large-weight);
+    font-size: var(--pgm-sys-typescale-label-large-size);
+    line-height: var(--pgm-sys-typescale-label-large-line-height);
+    letter-spacing: var(--pgm-sys-typescale-label-large-tracking);
+  }
+
+  .pgm-compact\:label-large--emphasized {
+    font-family: var(--pgm-sys-typescale-label-large-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-label-large-emphasized-weight);
+  }
+
+  .pgm-compact\:label-medium {
+    font-family: var(--pgm-sys-typescale-label-medium-font);
+    font-weight: var(--pgm-sys-typescale-label-medium-weight);
+    font-size: var(--pgm-sys-typescale-label-medium-size);
+    line-height: var(--pgm-sys-typescale-label-medium-line-height);
+    letter-spacing: var(--pgm-sys-typescale-label-medium-tracking);
+  }
+
+  .pgm-compact\:label-medium--emphasized {
+    font-family: var(--pgm-sys-typescale-label-medium-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-label-medium-emphasized-weight);
+  }
+
+  .pgm-compact\:label-small {
+    font-family: var(--pgm-sys-typescale-label-small-font);
+    font-weight: var(--pgm-sys-typescale-label-small-weight);
+    font-size: var(--pgm-sys-typescale-label-small-size);
+    line-height: var(--pgm-sys-typescale-label-small-line-height);
+    letter-spacing: var(--pgm-sys-typescale-label-small-tracking);
+  }
+
+  .pgm-compact\:label-small--emphasized {
+    font-family: var(--pgm-sys-typescale-label-small-emphasized-font);
+    font-weight: var(--pgm-sys-typescale-label-small-emphasized-weight);
+  }
+}
