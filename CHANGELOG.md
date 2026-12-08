@@ -1,5 +1,15 @@
 # @pgm/design-system
 
+## 0.9.0
+
+### Minor Changes
+
+- Tipografia por tamanho de tela.
+
+  - `typescale.css` ganha as classes `pgm-compact:`, `pgm-medium:`, `pgm-expanded:` e `pgm-large:` para cada papel (`pgm-expanded:title-medium`, `pgm-expanded:body-medium--emphasized`…). Cada uma vale naquela janela e nas menores (abaixo de 600, 840, 1200 e 1600px, os limites de `--pgm-sys-window-*`), e a da janela menor ganha quando mais de uma vale. A troca é escolhida texto a texto, e os componentes não mudam.
+  - Novo `@pgm/design-system/tokens/scss/mixins` com `pgm-window-down($window)` e `pgm-typescale($role, $emphasized: false)`, para os mesmos limites em SCSS. Compila no Sass 1.49 ou mais novo.
+  - Storybook: seção "Tipografia por tamanho de tela" em Fundações › Tipografia e a história Por tamanho de tela, com a troca em cada janela, destaque e um campo e um botão para ver que eles não mudam.
+
 ## 0.8.0
 
 ### Minor Changes

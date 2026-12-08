@@ -63,7 +63,20 @@ O pacote declara `exports` e também `typesVersions`, então os subcaminhos `ui`
 
 O jsdom do Jest 27 não abre `<dialog>`. Para testar `Dialog`, `BottomSheet` e a `NavigationDrawer` modal, defina `HTMLDialogElement.prototype.showModal` e `close` no `setupTests` (basta marcar e desmarcar o atributo `open`).
 
-`typescale.css` traz as classes de tipografia (`pgm-title-large`, `pgm-body-medium`…); veja Fundações › Tipografia.
+`typescale.css` traz as classes de tipografia (`pgm-title-large`, `pgm-body-medium`…) e as que trocam o papel conforme o tamanho da tela (`pgm-expanded:title-medium` vale abaixo de 1200px). Para trocar a tipografia de um texto em telas menores, use essas classes no próprio texto; não redefina os tokens `--pgm-sys-typescale-*` num bloco da página, porque os componentes dentro dele também mudariam. Em SCSS, os mesmos limites estão nos mixins `pgm-window-down` e `pgm-typescale`:
+
+```scss
+@use "@pgm/design-system/tokens/scss/mixins" as *;
+
+.title {
+  @include pgm-typescale(title-large);
+  @include pgm-window-down(expanded) {
+    @include pgm-typescale(title-medium);
+  }
+}
+```
+
+Veja Fundações › Tipografia.
 
 Fontes (Google Fonts): Montserrat; Lora, Roboto, Roboto Serif e Google Sans Flex nos Ágilis; ícones Material Symbols Rounded, pelo componente `Icon` ou pela classe `material-symbols-rounded`.
 
